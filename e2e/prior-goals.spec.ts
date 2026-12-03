@@ -57,7 +57,7 @@ test('observed before with nothing set says so instead of showing nothing', asyn
   await openFeedbackForm(page);
   const panel = page.getByTestId('prior-goals');
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText(/1 frühere Beobachtung — keine Ziele notiert|1 earlier observation — no goals noted/);
+  await expect(panel).toContainText(/1 frühere Beobachtung, keine Ziele notiert|1 earlier observation, no goals noted/);
   await expect(panel.getByTestId('prior-goal')).toHaveCount(0);
 });
 
@@ -214,7 +214,7 @@ test("a colleague's full report opens read-only: no PDF, no note to the chair", 
   const dialog = page.getByRole('dialog');
   const theirs = dialog.getByTestId('history-colleague');
   await expect(theirs).toContainText('#77 · C vs D');
-  await expect(theirs).toContainText(/Bericht von Beat Brunner — nur lesen|Report by Beat Brunner — read only/);
+  await expect(theirs).toContainText(/Bericht von Beat Brunner \(nur lesen\)|Report by Beat Brunner \(read only\)/);
   // The PDF stays the author's: one button, the own report's.
   await expect(dialog.getByTestId('history-sent-pdf')).toHaveCount(1);
   await theirs.click();

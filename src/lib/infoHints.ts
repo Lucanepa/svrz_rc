@@ -40,8 +40,8 @@ export const INFO_HINTS: Record<InfoHintId, InfoHint> = {
   },
   motivation: {
     ref: '4.4',
-    DE: 'Die Motivation füllt der Schiedsrichter selbst aus — nicht der RC.',
-    EN: 'The referee fills this in themselves — not the coach.',
+    DE: 'Die Motivation füllt der Schiedsrichter selbst aus, nicht der RC.',
+    EN: 'The referee fills this in themselves, not the coach.',
   },
   rating: {
     ref: '4.4',
@@ -55,13 +55,13 @@ export const INFO_HINTS: Record<InfoHintId, InfoHint> = {
   },
   refGoal: {
     ref: '4.4.3 / 4.4.8',
-    DE: 'Das Ziel, das der Schiedsrichter selbst verfolgt. Mit ihm besprechen — besonders bei Neu-SR im zweiten Jahr und bei Schiedsrichtern, die seit mindestens zwei Jahren nicht besucht wurden.',
-    EN: "The referee's own goal. To be discussed with them — especially with second-year new referees and with anyone not visited for two years or more.",
+    DE: 'Das Ziel, das der Schiedsrichter selbst verfolgt. Mit ihm besprechen, besonders bei Neu-SR im zweiten Jahr und bei Schiedsrichtern, die seit mindestens zwei Jahren nicht besucht wurden.',
+    EN: "The referee's own goal. To be discussed with them, especially with second-year new referees and with anyone not visited for two years or more.",
   },
   goal: {
     ref: '6.2',
-    DE: 'Ein Pflichtmandat sind rund 10 Spiele pro Saison. Vergütet werden maximal 12 Spiele pro RC — mehr coachen ist möglich, wird aber nicht abgerechnet.',
-    EN: 'A full mandate is around 10 matches a season. At most 12 per coach are reimbursed — coaching more is possible but is not claimed.',
+    DE: 'Ein Pflichtmandat sind rund 10 Spiele pro Saison. Vergütet werden maximal 12 Spiele pro RC. Mehr coachen ist möglich, wird aber nicht abgerechnet.',
+    EN: 'A full mandate is around 10 matches a season. At most 12 per coach are reimbursed. Coaching more is possible but is not claimed.',
   },
   srGame: {
     ref: '4.4.10',

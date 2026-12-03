@@ -66,7 +66,7 @@ const STR = {
     empty: 'Sobald ein Bericht mit Noten abgelegt ist, siehst du hier deine Zahlen.',
     emptySeason: 'In dieser Saison gibt es noch keinen Bericht mit Noten.',
     methodTitle: 'So zählen wir',
-    method: 'Gezählt werden alle deine Berichte ausser Testspielen. Eine Ø Note ist der Durchschnitt aller Noten auf der Skala von E bis A und wird als Buchstabe angezeigt; ein C− oder C+ zählt als C. Eine Saison dauert von September bis April. Die Zahlen kommen nur aus deinen eigenen Berichten — mit anderen Schiedsrichterinnen und Schiedsrichtern wird nichts verglichen.',
+    method: 'Gezählt werden alle deine Berichte ausser Testspielen. Eine Ø Note ist der Durchschnitt aller Noten auf der Skala von E bis A und wird als Buchstabe angezeigt; ein C− oder C+ zählt als C. Eine Saison dauert von September bis April. Die Zahlen kommen nur aus deinen eigenen Berichten. Mit anderen Schiedsrichterinnen und Schiedsrichtern wird nichts verglichen.',
   },
   EN: {
     seasonPick: 'Pick a season',
@@ -110,7 +110,7 @@ const STR = {
     empty: 'As soon as a report with grades is filed, your numbers show here.',
     emptySeason: 'There is no report with grades in this season yet.',
     methodTitle: 'How we count',
-    method: 'Every report of yours counts except test games. An average is the mean of all grades on the scale from E to A and is shown as a letter; a C− or C+ counts as a C. A season runs from September to April. The numbers come from your own reports only — nothing is compared with other referees.',
+    method: 'Every report of yours counts except test games. An average is the mean of all grades on the scale from E to A and is shown as a letter; a C− or C+ counts as a C. A season runs from September to April. The numbers come from your own reports only. Nothing is compared with other referees.',
   },
 };
 

@@ -128,7 +128,7 @@ test('a send that fails keeps the strokes, and Confirm again sends them', async 
   await mouseStroke(page);
   const before = await inkCount(page);
   await confirmButton(page).click();
-  await expect(page.getByText(/Could not save — please confirm again\./)).toBeVisible();
+  await expect(page.getByText(/Could not save\. Please confirm again\./)).toBeVisible();
   expect(await inkCount(page)).toBe(before);
   await expect(confirmButton(page)).toBeEnabled();
 
@@ -149,7 +149,7 @@ test('after a pen, the page says only the pen draws, and "Finger too" above the 
   await expect(toggle).toHaveCount(0);
   const before = (await pad(page).boundingBox())!;
   await penStroke(page);
-  await expect(page.getByText(/Stift erkannt — nur der Stift zeichnet\.\s*Pen detected — only the pen draws\./)).toBeVisible();
+  await expect(page.getByText(/Stift erkannt: Nur der Stift zeichnet\.\s*Pen detected: only the pen draws\./)).toBeVisible();
   await expect(toggle).toBeVisible();
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await expect(toggle).toHaveAttribute('title', 'Finger zeichnet auch / Finger draws too');

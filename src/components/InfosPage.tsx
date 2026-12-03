@@ -42,14 +42,14 @@ const STR = {
   DE: {
     kicker: 'SVRZ · Schiedsrichterwesen',
     title: 'Nützliche Infos & Dokumente',
-    lead: 'Reglemente, Regeln, Leitfäden und Kontakte für Schiedsrichter:innen im SVRZ — an einem Ort.',
+    lead: 'Reglemente, Regeln, Leitfäden und Kontakte für Schiedsrichter:innen im SVRZ, an einem Ort.',
     search: 'Dokumente suchen…',
     none: 'Nichts gefunden.',
   },
   EN: {
     kicker: 'SVRZ · Refereeing',
     title: 'Useful info & documents',
-    lead: 'Regulations, rules, guides and contacts for referees in the SVRZ — in one place.',
+    lead: 'Regulations, rules, guides and contacts for referees in the SVRZ, in one place.',
     search: 'Search documents…',
     none: 'Nothing found.',
   },

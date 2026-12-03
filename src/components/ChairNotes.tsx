@@ -28,7 +28,7 @@ type Tick = '' | 'up' | 'check' | 'down';
 
 const STR = {
   DE: {
-    hint: 'Vertrauliche Notizen der Referee Coaches zu abgeschickten Feedbacks — nur hier sichtbar. Der Schiedsrichter erfährt nichts davon. Neueste Spiele zuerst.',
+    hint: 'Vertrauliche Notizen der Referee Coaches zu abgeschickten Feedbacks, nur hier sichtbar. Der Schiedsrichter erfährt nichts davon. Neueste Spiele zuerst.',
     tabNotes: 'Notizen',
     tabOverview: 'Übersicht pro SR',
     motivation: 'Motivation',
@@ -51,9 +51,9 @@ const STR = {
     emptyFiltered: 'Keine Notiz passt zu diesen Filtern.',
     by: (author: string, rc: string) => `${author} (zu ${rc}s Beobachtung)`,
     srNotes: 'Rückmeldungen aus SR-Spielen (4.4.10)',
-    srNotesHint: 'Hat ein Referee Coach neben einem Coachee gepfiffen, wird kein Feedbackformular ausgefüllt — stattdessen diese kurze Rückmeldung. Sie geht nur ans RC-Präsidium und zählt nicht ans Saisonziel.',
+    srNotesHint: 'Hat ein Referee Coach neben einem Coachee gepfiffen, wird statt des Feedbackformulars diese kurze Rückmeldung ausgefüllt. Sie geht nur ans RC-Präsidium und zählt nicht ans Saisonziel.',
     srEmpty: 'Noch keine Rückmeldungen.',
-    swapped: '1. und 2. SR wurden getauscht (Ziff. 7.3) — die Rollen oben sind die tatsächlich gepfiffenen. Im VolleyManager ist es noch andersherum erfasst.',
+    swapped: '1. und 2. SR wurden getauscht (Ziff. 7.3). Die Rollen oben sind die tatsächlich gepfiffenen. Im VolleyManager ist es noch andersherum erfasst.',
     markRead: 'Als gelesen markieren',
     read: 'Gelesen',
     unread: 'ungelesen',
@@ -81,7 +81,7 @@ const STR = {
     loadFailed: 'Konnte nicht geladen werden.',
   },
   EN: {
-    hint: 'Confidential notes referee coaches wrote on feedback they have sent — visible only here. The referee is never told about them. Newest games first.',
+    hint: 'Confidential notes referee coaches wrote on feedback they have sent, visible only here. The referee is never told about them. Newest games first.',
     tabNotes: 'Notes',
     tabOverview: 'Overview per referee',
     motivation: 'Motivation',
@@ -104,9 +104,9 @@ const STR = {
     emptyFiltered: 'No note matches these filters.',
     by: (author: string, rc: string) => `${author} (on ${rc}'s observation)`,
     srNotes: 'Notes from games a coach refereed (4.4.10)',
-    srNotesHint: 'When a referee coach whistled next to a coachee no feedback form is filled in — this short note takes its place. It reaches the RC chair only and never counts toward a season target.',
+    srNotesHint: 'When a referee coach whistled next to a coachee, this short note takes the place of the feedback form. It reaches the RC chair only and never counts toward a season target.',
     srEmpty: 'No notes yet.',
-    swapped: '1st and 2nd referee were swapped (section 7.3) — the roles above are the ones actually whistled. VolleyManager still has it the other way round.',
+    swapped: '1st and 2nd referee were swapped (section 7.3). The roles above are the ones actually whistled. VolleyManager still has it the other way round.',
     markRead: 'Mark as read',
     read: 'Read',
     unread: 'unread',

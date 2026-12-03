@@ -44,11 +44,11 @@ export default function PushOption({ lang }: { lang: 'DE' | 'EN' }) {
     if (state === 'denied') {
       toast.info(IS_NATIVE
         ? (de
-          ? 'Benachrichtigungen sind für die App blockiert — in den Android-Einstellungen unter Apps → SVRZ RC erlauben, dann hier einschalten.'
-          : 'Notifications are blocked for the app — allow them in Android\'s settings under Apps → SVRZ RC, then switch them on here.')
+          ? 'Benachrichtigungen sind für die App blockiert. In den Android-Einstellungen unter Apps → SVRZ RC erlauben, dann hier einschalten.'
+          : 'Notifications are blocked for the app. Allow them in Android\'s settings under Apps → SVRZ RC, then switch them on here.')
         : (de
-          ? 'Benachrichtigungen sind für diese Seite im Browser blockiert — in den Website-Einstellungen erlauben, dann hier einschalten.'
-          : 'Notifications are blocked for this site in the browser — allow them in the site settings, then switch them on here.'));
+          ? 'Benachrichtigungen sind für diese Seite im Browser blockiert. In den Website-Einstellungen erlauben, dann hier einschalten.'
+          : 'Notifications are blocked for this site in the browser. Allow them in the site settings, then switch them on here.'));
       return;
     }
     if (state === 'on') {
@@ -70,7 +70,7 @@ export default function PushOption({ lang }: { lang: 'DE' | 'EN' }) {
       } else {
         await enablePush();
         setState('on');
-        toast.success(de ? 'Benachrichtigungen an — eine Testnachricht ist unterwegs.' : 'Notifications on — a test message is on its way.');
+        toast.success(de ? 'Benachrichtigungen an. Eine Testnachricht ist unterwegs.' : 'Notifications on. A test message is on its way.');
       }
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
@@ -88,7 +88,7 @@ export default function PushOption({ lang }: { lang: 'DE' | 'EN' }) {
         return;
       }
       toast.error(msg === 'denied' || msg === 'dismissed'
-        ? (de ? 'Nicht erlaubt — der Browser hat keine Benachrichtigungen zugelassen.' : 'Not allowed — the browser did not permit notifications.')
+        ? (de ? 'Nicht erlaubt: Der Browser hat keine Benachrichtigungen zugelassen.' : 'Not allowed: the browser did not permit notifications.')
         : (de ? `Konnte nicht eingeschaltet werden: ${msg}` : `Could not be switched on: ${msg}`));
     } finally {
       setBusy(false);
@@ -103,8 +103,8 @@ export default function PushOption({ lang }: { lang: 'DE' | 'EN' }) {
       onClick={() => void tap()}
       className="w-full min-h-12 inline-flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
       title={de
-        ? 'Spieländerungen und Tauschanfragen als Benachrichtigung auf diesem Gerät — zusätzlich zur E-Mail.'
-        : 'Game changes and switch requests as notifications on this device — besides the e-mail.'}
+        ? 'Spieländerungen und Tauschanfragen als Benachrichtigung auf diesem Gerät, zusätzlich zur E-Mail.'
+        : 'Game changes and switch requests as notifications on this device, besides the e-mail.'}
     >
       {busy ? <Loader2 size={18} className="animate-spin" /> : state === 'on' ? <Bell size={18} /> : <BellOff size={18} />}
       <span className="flex-1 text-left">{de ? 'Benachrichtigungen' : 'Notifications'}</span>

@@ -30,7 +30,7 @@ const STR = {
   DE: {
     kicker: 'Referee Coaching',
     title: 'Video-Anleitung',
-    lead: 'Wie du als Referee Coach eine Beobachtung erfasst, unterschreiben lässt und absendest — vom Öffnen des Spiels bis zur E-Mail an den Schiedsrichter.',
+    lead: 'Wie du als Referee Coach eine Beobachtung erfasst, unterschreiben lässt und absendest, vom Öffnen des Spiels bis zur E-Mail an den Schiedsrichter.',
     compareTitle: 'Was sich ändert',
     beforeLabel: 'Bisher',
     beforeSub: 'Von Hand, in vier Werkzeugen',
@@ -44,10 +44,10 @@ const STR = {
       'Die E-Mail an den Schiedsrichter selber schreiben',
     ],
     nowSteps: [
-      'Spiel antippen — deine Spiele stehen schon in der App',
+      'Spiel antippen: Deine Spiele stehen schon in der App',
       'Formular ausfüllen; Liga, Halle, Teams und Resultat sind bereits drin',
       'Der Schiedsrichter unterschreibt in der Halle auf deinem Handy',
-      'Senden — E-Mail mit PDF, Kopie ans RC Präsidium, Statistik nachgeführt',
+      'Senden: E-Mail mit PDF, Kopie ans RC Präsidium, Statistik nachgeführt',
     ],
     compareFoot: 'Nichts wird zweimal erfasst: was du in der Halle einträgst, ist genau das, was der Schiedsrichter bekommt.',
     chapters: 'Inhalt',
@@ -73,7 +73,7 @@ const STR = {
   EN: {
     kicker: 'Referee Coaching',
     title: 'Video guide',
-    lead: 'How you record an observation as a referee coach, get it signed and send it — from opening the game to the email the referee receives.',
+    lead: 'How you record an observation as a referee coach, get it signed and send it, from opening the game to the email the referee receives.',
     compareTitle: 'What changes',
     beforeLabel: 'Until now',
     beforeSub: 'By hand, across four tools',
@@ -87,10 +87,10 @@ const STR = {
       'Write the email to the referee yourself',
     ],
     nowSteps: [
-      'Tap the game — your games are already in the app',
+      'Tap the game: your games are already in the app',
       'Fill in the form; league, venue, teams and result are already there',
       'The referee signs on your phone, in the gym',
-      'Send — email with the PDF, copy to the RC Präsidium, statistics updated',
+      'Send: email with the PDF, copy to the RC Präsidium, statistics updated',
     ],
     compareFoot: 'Nothing is recorded twice: what you enter in the gym is exactly what the referee receives.',
     chapters: 'Contents',
@@ -127,7 +127,7 @@ export default function GuidePage() {
 
   useEffect(() => {
     document.documentElement.lang = code;
-    document.title = lang === 'DE' ? 'Video-Anleitung — SR-Coaching' : 'Video guide — Referee Coaching';
+    document.title = lang === 'DE' ? 'Video-Anleitung · SR-Coaching' : 'Video guide · Referee Coaching';
   }, [lang, code]);
 
   const choose = (next: Lang) => {

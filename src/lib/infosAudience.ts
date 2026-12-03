@@ -29,8 +29,8 @@ export const INFOS_AUDIENCES: Record<InfosAudience, { DE: { title: string; note:
     EN: { title: 'Regional referees', note: 'Regulations, the season, pay and further training in the SVRZ.' },
   },
   all: {
-    DE: { title: 'Alle Schiedsrichter:innen · nationale Stufe', note: 'Swiss Volley, nationale Ligen und Kader — vor allem für SR, die national pfeifen.' },
-    EN: { title: 'All referees · national level', note: 'Swiss Volley, the national leagues and the panel — mostly for referees officiating nationally.' },
+    DE: { title: 'Alle Schiedsrichter:innen · nationale Stufe', note: 'Swiss Volley, nationale Ligen und Kader: vor allem für SR, die national pfeifen.' },
+    EN: { title: 'All referees · national level', note: 'Swiss Volley, the national leagues and the panel: mostly for referees officiating nationally.' },
   },
 };
 

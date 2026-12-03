@@ -55,11 +55,11 @@ export default function SignaturePage() {
         <div className="bg-white rounded-2xl shadow-card border border-stone-200/70 p-5">
           {state === 'loading' && <div className="py-10 flex justify-center"><Loader2 className="h-6 w-6 animate-spin text-stone-300" /></div>}
           {state === 'error' && <p className="py-8 text-center text-sm text-red-600">Link ungültig oder abgelaufen.<br />Invalid or expired link.</p>}
-          {state === 'done' && <div className="py-8 text-center"><div className="mx-auto w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-3"><Check className="text-green-600" /></div><p className="text-sm font-medium text-stone-800">Unterschrift gespeichert.</p><p className="text-xs text-stone-400 mt-1">Signature saved — you can close this page.</p></div>}
+          {state === 'done' && <div className="py-8 text-center"><div className="mx-auto w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-3"><Check className="text-green-600" /></div><p className="text-sm font-medium text-stone-800">Unterschrift gespeichert.</p><p className="text-xs text-stone-400 mt-1">Signature saved. You can close this page.</p></div>}
           {(state === 'ready' || state === 'saving') && ctx && (
             <>
               {ctx.context && <p className="text-xs text-stone-500 mb-3 leading-snug">{ctx.context}</p>}
-              {saveError && <p className="text-xs text-red-600 mb-3">Speichern fehlgeschlagen – bitte erneut bestätigen.<br />Could not save — please confirm again.</p>}
+              {saveError && <p className="text-xs text-red-600 mb-3">Speichern fehlgeschlagen. Bitte erneut bestätigen.<br />Could not save. Please confirm again.</p>}
               {/* mb-4: the Name field is the one editable element near the
                   pad, and iPadOS Scribble claims Pencil strokes that start
                   close to an editable element. */}
@@ -82,7 +82,7 @@ export default function SignaturePage() {
               {/* Text only: nothing to press where the writing hand rests. */}
               <p className="text-[11px] text-stone-400 mt-1.5">
                 {penLock
-                  ? <>Stift erkannt — nur der Stift zeichnet.<br />Pen detected — only the pen draws.</>
+                  ? <>Stift erkannt: Nur der Stift zeichnet.<br />Pen detected: only the pen draws.</>
                   : 'Im Feld oben unterschreiben / Sign in the box above.'}
               </p>
             </>

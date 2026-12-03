@@ -20,19 +20,19 @@ type Lang = 'DE' | 'EN';
 const STR = {
   DE: {
     title: 'RC-Sitzungen',
-    hint: 'Erscheinen bei allen Referee Coaches auf der Startseite und im Kalender-Abo. Wer teilgenommen hat, hakst du oben pro Coach ab — das gibt eine Zeile auf der Spesenabrechnung.',
+    hint: 'Erscheinen bei allen Referee Coaches auf der Startseite und im Kalender-Abo. Wer teilgenommen hat, hakst du oben pro Coach ab. Das gibt eine Zeile auf der Spesenabrechnung.',
     add: 'RC-Sitzung hinzufügen',
     none: 'Für diese Saison ist noch keine RC-Sitzung erfasst.',
     fTitle: 'Titel', fDate: 'Datum', fStart: 'Beginn', fEnd: 'Ende', fLink: 'Videocall-Link (optional)',
     fNotes: 'Notizen / Traktanden (optional)', fRate: 'Ansatz pro Teilnahme (CHF)',
-    linkHint: 'https://… — Teams, Zoom, Meet',
+    linkHint: 'https://… (Teams, Zoom, Meet)',
     save: 'Speichern', cancel: 'Abbrechen', edit: 'Bearbeiten', del: 'Löschen',
     saved: 'RC-Sitzung gespeichert.', deleted: 'RC-Sitzung gelöscht.',
     needDate: 'Bitte ein Datum wählen.',
     badLink: 'Der Link muss mit https:// beginnen.',
     delTitle: (d: string) => `RC-Sitzung vom ${d} löschen?`,
     delBody: (n: number) => n > 0
-      ? `${n} Coach${n === 1 ? '' : 'es'} ${n === 1 ? 'ist' : 'sind'} als Teilnehmer:in erfasst — die Zeile verschwindet von ${n === 1 ? 'seiner/ihrer' : 'ihren'} Spesenabrechnung${n === 1 ? '' : 'en'}.`
+      ? `${n} Coach${n === 1 ? '' : 'es'} ${n === 1 ? 'ist' : 'sind'} als Teilnehmer:in erfasst. Die Zeile verschwindet von ${n === 1 ? 'seiner/ihrer' : 'ihren'} Spesenabrechnung${n === 1 ? '' : 'en'}.`
       : 'Sie verschwindet von der Startseite und aus dem Kalender aller Coaches.',
     attended: (n: number) => `${n} teilgenommen`,
     noTime: 'ohne Uhrzeit',
@@ -40,19 +40,19 @@ const STR = {
   },
   EN: {
     title: 'RC meetings',
-    hint: 'Shown to every referee coach on Home and in their calendar feed. Tick who attended per coach above — that puts a line on their expense sheet.',
+    hint: 'Shown to every referee coach on Home and in their calendar feed. Tick who attended per coach above. That puts a line on their expense sheet.',
     add: 'Add RC meeting',
     none: 'No RC meeting recorded for this season yet.',
     fTitle: 'Title', fDate: 'Date', fStart: 'Start', fEnd: 'End', fLink: 'Video-call link (optional)',
     fNotes: 'Notes / agenda (optional)', fRate: 'Rate per attendee (CHF)',
-    linkHint: 'https://… — Teams, Zoom, Meet',
+    linkHint: 'https://… (Teams, Zoom, Meet)',
     save: 'Save', cancel: 'Cancel', edit: 'Edit', del: 'Delete',
     saved: 'RC meeting saved.', deleted: 'RC meeting deleted.',
     needDate: 'Please pick a date.',
     badLink: 'The link must start with https://.',
     delTitle: (d: string) => `Delete the RC meeting of ${d}?`,
     delBody: (n: number) => n > 0
-      ? `${n} coach${n === 1 ? ' is' : 'es are'} recorded as attending — the line disappears from their expense sheet${n === 1 ? '' : 's'}.`
+      ? `${n} coach${n === 1 ? ' is' : 'es are'} recorded as attending. The line disappears from their expense sheet${n === 1 ? '' : 's'}.`
       : 'It disappears from every coach’s Home and calendar.',
     attended: (n: number) => `${n} attended`,
     noTime: 'no time set',

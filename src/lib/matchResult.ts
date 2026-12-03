@@ -169,7 +169,7 @@ export function validateResult(value: string, lang: 'DE' | 'EN'): string | null 
     if (sets.length > 0) {
       return de
         ? `Die Satzresultate ergeben erst ${h}:${a}. Alle Sätze eintragen – oder die Sätze leeren und nur das Endergebnis eintragen.`
-        : `The set scores only add up to ${h}:${a}. Enter every set — or clear them and enter just the final result.`;
+        : `The set scores only add up to ${h}:${a}. Enter every set, or clear them and enter just the final result.`;
     }
     return de
       ? `Ergebnis ${h}:${a} ist nicht möglich: Der Sieger braucht 3 Sätze (Best-of-3: 2).`

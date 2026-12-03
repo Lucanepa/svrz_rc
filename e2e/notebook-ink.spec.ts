@@ -42,7 +42,7 @@ const pad = (page: Page) => sheet(page).getByTestId('ink-page');
 /** The grey area the pad fills; the canvases are its children. */
 const stage = (page: Page) => sheet(page).getByTestId('ink-stage');
 /** The zoom level button while a tap on it shows the whole page. */
-const toWholePage = (page: Page) => sheet(page).getByRole('button', { name: /^\d+ % — (Ganze Seite|Whole page)$/ });
+const toWholePage = (page: Page) => sheet(page).getByRole('button', { name: /^\d+ %, (Ganze Seite|Whole page)$/ });
 
 /** A new page on its handwritten side: one button makes a page, the switch on
  *  it turns to Handschrift (a no-op once this device remembers that side). */

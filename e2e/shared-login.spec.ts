@@ -76,7 +76,7 @@ test.describe('Team login', () => {
     await expect(page.locator('h1')).toContainText('Coaching Feedback');
     // The app came up as the name that was picked, not merely as "signed in".
     await openOptions(page);
-    await expect(page.getByTitle(new RegExp(`${RC.name} — (wechseln|switch)`))).toBeVisible();
+    await expect(page.getByTitle(new RegExp(`${RC.name} \\((wechseln|switch)\\)`))).toBeVisible();
   });
 
   test('a session that signed in but never picked lands on the picker, not the login', async ({ page }) => {
@@ -129,7 +129,7 @@ test.describe('Team login', () => {
     await expect(page.locator('h1')).toContainText('Coaching Feedback');
 
     await openOptions(page);
-    await page.getByTitle(new RegExp(`${RC.name} — (wechseln|switch)`)).click();
+    await page.getByTitle(new RegExp(`${RC.name} \\((wechseln|switch)\\)`)).click();
 
     await expect(page.getByRole('heading', { name: /Wer bist du\?|Who are you\?/ })).toBeVisible();
     await expect(page.getByRole('button', { name: OTHER_RC.fullName })).toBeVisible();

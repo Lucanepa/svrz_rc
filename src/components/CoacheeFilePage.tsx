@@ -35,7 +35,7 @@ const STR = {
   DE: {
     kicker: 'SVRZ · Referee Coaching',
     title: 'Mein Coaching-Dossier',
-    lead: 'Alle Coaching-Berichte, die du von uns erhalten hast — auch aus früheren Saisons.',
+    lead: 'Alle Coaching-Berichte, die du von uns erhalten hast, auch aus früheren Saisons.',
     sv: 'SV-Nr.',
     pin: 'PIN (6 Ziffern)',
     pinHint: 'Deinen persönlichen PIN erhältst du vom SVRZ Referee Coaching. PIN verloren? schiricoaching@svrz.ch',
@@ -69,7 +69,7 @@ const STR = {
   EN: {
     kicker: 'SVRZ · Referee Coaching',
     title: 'My coaching file',
-    lead: 'Every coaching report you have received from us — earlier seasons included.',
+    lead: 'Every coaching report you have received from us, earlier seasons included.',
     sv: 'SV no.',
     pin: 'PIN (6 digits)',
     pinHint: 'Your personal PIN comes from SVRZ Referee Coaching. Lost it? schiricoaching@svrz.ch',

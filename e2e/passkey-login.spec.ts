@@ -104,7 +104,7 @@ async function signInWithTeamCredential(page: Page): Promise<void> {
 async function expectAppAsRc(page: Page): Promise<void> {
   await expect(page.locator('h1')).toContainText('Coaching Feedback');
   await openOptions(page);
-  await expect(page.getByTitle(new RegExp(`${RC.name} — (wechseln|switch)`))).toBeVisible();
+  await expect(page.getByTitle(new RegExp(`${RC.name} \\((wechseln|switch)\\)`))).toBeVisible();
 }
 
 test.describe('Fingerprint sign-in', () => {

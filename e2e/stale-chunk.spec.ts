@@ -79,7 +79,7 @@ test('mid-form there is no reload: the notice says the entries are kept', async 
 
   const notice = page.getByTestId('stale-build');
   await expect(notice).toBeVisible();
-  await expect(notice).toContainText(/deine Eingaben bleiben erhalten/);
+  await expect(notice).toContainText(/Deine Eingaben bleiben erhalten/);
   expect(await page.evaluate((k) => sessionStorage.getItem(k), STALE_CHUNK_STATE_KEY)).toBeNull();
   await expect(page.getByText(/Da ist etwas schiefgelaufen|Something went wrong/)).toHaveCount(0);
 });

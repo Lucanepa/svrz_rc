@@ -231,7 +231,7 @@ test.describe('the outbox row', () => {
     await page.getByRole('dialog').getByRole('button', { name: /^(Save|Speichern)$/ }).click();
     // The PDF is built on the main thread before the send is even attempted;
     // on the runner that alone can take longer than the default expect budget.
-    await expect(page.getByText(/Being sent — waiting in the queue|Wird gesendet — wartet in der Warteschlange/).first()).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText(/Being sent, waiting in the queue|Wird gesendet, wartet in der Warteschlange/).first()).toBeVisible({ timeout: 15000 });
 
     // Back online, the server now answers — and refuses: a 422 is a permanent
     // failure, which is what puts the item on the failed list with its label.

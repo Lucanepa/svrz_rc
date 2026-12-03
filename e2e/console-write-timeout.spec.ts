@@ -15,7 +15,7 @@ import { stubSignedInApp } from './support/app';
  */
 
 const WRITE_TIMEOUT_MS = 20_000;
-const NO_ANSWER = /Keine Antwort vom Server – nicht gespeichert\.|No answer from the server – not saved\./;
+const NO_ANSWER = /Keine Antwort vom Server, nicht gespeichert\.|No answer from the server, not saved\./;
 
 const status = { needsObservation: true, count: 0 };
 const COACHEES = [

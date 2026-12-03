@@ -15,7 +15,7 @@ import { pinClock } from './support/app';
 
 const enterDemo = async (page: Page) => {
   await page.goto('/demo');
-  await expect(page.getByText(/^DEMO — /)).toBeVisible();
+  await expect(page.getByText(/^DEMO: /)).toBeVisible();
   await expect(page).toHaveURL(/\/home$/);
 };
 

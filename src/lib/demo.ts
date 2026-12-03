@@ -76,11 +76,11 @@ const SURVEY_URL = 'https://svrz-rc.openvolley.app/#/survey/demo0000000000000000
 // Sample "Tipps & Tricks" — the free-text block an RC writes for the coachee.
 // Pre-filled in the demo so the section (and the part of the feedback mail that
 // carries it) is visible without the visitor having to type anything.
-export const DEMO_TIPS = `Positionierung beim Angriff: Stell dich einen halben Schritt weiter vom Netz weg — du siehst die Blockhand dann früher und musst den Kopf nicht mitdrehen.
+export const DEMO_TIPS = `Positionierung beim Angriff: Stell dich einen halben Schritt weiter vom Netz weg. Dann siehst du die Blockhand früher und musst den Kopf nicht mitdrehen.
 
 Handzeichen: Erst pfeifen, kurz absetzen, dann anzeigen. Das wirkt ruhiger und die Teams folgen dir besser.
 
-Zusammenarbeit 2. SR: Vor dem Spiel drei Punkte abmachen (Netzberührung, Aufstellung, Time-outs) — im Satz reicht dann ein Blick.`;
+Zusammenarbeit 2. SR: Vor dem Spiel drei Punkte abmachen (Netzberührung, Aufstellung, Time-outs), dann reicht im Satz ein Blick.`;
 
 // Empty outside the demo, so the same call site works in the real app.
 export function demoTips(): string {
@@ -572,7 +572,7 @@ let demoRcNotes: RcGameNote[] = [{
   id: 'demo-note-1', gameId: 'demo-g-rc-earlier',
   rcId: 'demo-rc-2', rcName: 'Andrea Bianchi', rcRole: '1. SR',
   coacheeId: 'demo-c-luca', coacheeName: 'Luca Ferrari', coacheeRole: '2. SR',
-  note: 'Ruhig und aufmerksam am zweiten Pfiff, gute Zusammenarbeit. Beim Aufstellungswechsel darf er sich mehr Zeit nehmen — zweimal zu früh freigegeben.',
+  note: 'Ruhig und aufmerksam am zweiten Pfiff, gute Zusammenarbeit. Beim Aufstellungswechsel darf er sich mehr Zeit nehmen: zweimal zu früh freigegeben.',
   submittedAt: seasonDate(9, 14), matchNo: '2140590', league: '3L ♂',
   gameDate: seasonDate(9, 14), teams: 'TSV Jona vs VBC Einsiedeln',
 }];

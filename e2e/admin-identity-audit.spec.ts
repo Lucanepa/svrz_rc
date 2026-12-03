@@ -118,8 +118,8 @@ test('the report renders: a tile per count, green at zero and amber above, and t
   // The strangers: named by the game's label, and told apart by what the
   // register says — not held at all, or held twice. Never the record id.
   await card.getByText(/SR ohne SV-Nr\. und ohne Coachee|nobody's coachee/).click();
-  await expect(card.getByText(/Gast Ohne Akte — (niemand — keine SV-Nr\., nicht im Register|nobody — no SV number, not in the register)/)).toBeVisible();
-  await expect(card.getByText(/Heim – Gast · 2026-11-11 · 1\. SR Doppel Name — .*(2-mal|2 times)/)).toBeVisible();
+  await expect(card.getByText(/Gast Ohne Akte: (niemand \(keine SV-Nr\., nicht im Register\)|nobody \(no SV number, not in the register\))/)).toBeVisible();
+  await expect(card.getByText(/Heim – Gast · 2026-11-11 · 1\. SR Doppel Name: .*(2-mal|2 times)/)).toBeVisible();
   await expect(card.getByText(/k7x2m9p4q1w8e5r/)).toHaveCount(0);
   await card.getByText(/Spielnummer doppelt|Match number twice/).last().click();
   await expect(card.getByText(/#1000001/).first()).toBeVisible();

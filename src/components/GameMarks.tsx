@@ -65,7 +65,7 @@ export function GameFlagChips({ game, lang, focus, omitStar }: {
         </MetaChip>
       )}
       {game.isManual && (
-        <MetaChip tone="violet" title={de ? 'Von Hand angelegt — kein Spiel aus VolleyManager.' : 'Created by hand — not a VolleyManager fixture.'}>
+        <MetaChip tone="violet" title={de ? 'Von Hand angelegt, kein Spiel aus VolleyManager.' : 'Created by hand, not a VolleyManager fixture.'}>
           {de ? 'Testspiel' : 'Test game'}
         </MetaChip>
       )}

@@ -87,7 +87,7 @@ const STR = {
     jump: 'Zur verlinkten Stelle springen',
     /** Beside the count when the phrase was not found but its words were. */
     wordByWord: 'Wörter einzeln',
-    wordByWordHint: 'Der Ausdruck kommt so nicht vor — gezeigt sind die Seiten, auf denen alle Wörter stehen.',
+    wordByWordHint: 'Der Ausdruck kommt so nicht vor. Gezeigt sind die Seiten, auf denen alle Wörter stehen.',
   },
   EN: {
     search: 'Search this document',
@@ -110,7 +110,7 @@ const STR = {
     backTo: (n: number) => `Back to page ${n}`,
     jump: 'Go to the linked place',
     wordByWord: 'words one by one',
-    wordByWordHint: 'The phrase does not occur as typed — these are the pages that hold every word of it.',
+    wordByWordHint: 'The phrase does not occur as typed. These are the pages that hold every word of it.',
   },
 } satisfies Record<Lang, Record<string, unknown>>;
 

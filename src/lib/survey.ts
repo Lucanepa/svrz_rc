@@ -52,11 +52,11 @@ const COOPERATION: SurveyChoice[] = [
 // a word: the numbers in between need no translation, and an English half that
 // merely repeats the digit would print "4 · 4".
 const RATING_1_5: SurveyChoice[] = [
-  { value: '5', DE: '5 — Sehr gut', EN: '5 — Very good' },
+  { value: '5', DE: '5: Sehr gut', EN: '5: Very good' },
   { value: '4', DE: '4', EN: '' },
   { value: '3', DE: '3', EN: '' },
   { value: '2', DE: '2', EN: '' },
-  { value: '1', DE: '1 — Ungenügend', EN: '1 — Poor' },
+  { value: '1', DE: '1: Ungenügend', EN: '1: Poor' },
 ];
 
 export const SURVEY_SCALES: Record<SurveyScaleId, { DE: string; EN: string; options: SurveyChoice[] }> = {
@@ -130,8 +130,8 @@ export const DEFAULT_SURVEY_QUESTIONS: SurveyQuestion[] = [
 export const SURVEY_UI = {
   eyebrow: { DE: 'Feedback zu RC-Besuch', EN: 'Feedback on RC visit' },
   intro: {
-    DE: 'Liebe/r SR!\n\nWir sind sehr bemüht, euch kompetent zu unterstützen und zu fördern. Damit dies auch gut gelingt, füll bitte nach einem RC-Besuch dieses Formular aus. Es ist freiwillig, es gibt keine Pflichtfelder. Einsicht hat nur die RC-Vorsitzende. Wenn Handlungsbedarf besteht, kann die RSK miteinbezogen werden.\n\nFür deine Mithilfe sind wir sehr dankbar — wir wünschen dir eine gute Saison!',
-    EN: 'Dear referee,\n\nWe work hard to support you well, and we can only do that with your input. Please fill in this form after an RC visit. It is voluntary and nothing is required. Only the RC chair can see the responses; if something needs acting on, the RSK may be brought in.\n\nThank you for your help — have a great season!',
+    DE: 'Liebe/r SR!\n\nWir sind sehr bemüht, euch kompetent zu unterstützen und zu fördern. Damit dies auch gut gelingt, füll bitte nach einem RC-Besuch dieses Formular aus. Es ist freiwillig, es gibt keine Pflichtfelder. Einsicht hat nur die RC-Vorsitzende. Wenn Handlungsbedarf besteht, kann die RSK miteinbezogen werden.\n\nFür deine Mithilfe sind wir sehr dankbar. Wir wünschen dir eine gute Saison!',
+    EN: 'Dear referee,\n\nWe work hard to support you well, and we can only do that with your input. Please fill in this form after an RC visit. It is voluntary and nothing is required. Only the RC chair can see the responses; if something needs acting on, the RSK may be brought in.\n\nThank you for your help, and have a great season!',
   },
   visitHeading: { DE: 'Dein Einsatz', EN: 'Your match' },
   fieldReferee: { DE: 'Schiedsrichter:in', EN: 'Referee' },
@@ -146,8 +146,8 @@ export const SURVEY_UI = {
   // (16.09.2026). Removed rather than made real: a response without its match
   // is one nobody can act on.
   whoReads: {
-    DE: 'Deine Antworten gehen mit Name und Spiel an die RC-Vorsitzende — nicht an den Referee Coach.',
-    EN: 'Your answers go to the RC chair with your name and match — not to the referee coach.',
+    DE: 'Deine Antworten gehen mit Name und Spiel an die RC-Vorsitzende, nicht an den Referee Coach.',
+    EN: 'Your answers go to the RC chair with your name and match, not to the referee coach.',
   },
   submit: { DE: 'Absenden', EN: 'Submit' },
   thanksTitle: { DE: 'Danke für deine Rückmeldung!', EN: 'Thank you for your feedback!' },

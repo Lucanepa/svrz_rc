@@ -202,7 +202,7 @@ test.describe('the SV-Nr. field on a coachee', () => {
     await expect(offer).toHaveText(/302199 neu ins Register aufnehmen|Add 302199 to the register/);
     await offer.click();
     await expect(field).toHaveValue('302199');
-    await expect(page.locator('#coachee-sv-c2 ~ span')).toHaveText(/SV-Nr\. 302199 — neu|SV no\. 302199 — new/);
+    await expect(page.locator('#coachee-sv-c2 ~ span')).toHaveText(/SV-Nr\. 302199: neu|SV no\. 302199: new/);
     const before = registerReads;
     await saveRow(page, 'coachee-sv-c2').click();
     await expect.poll(() => bodies.length).toBe(1);
@@ -238,7 +238,7 @@ test.describe('the SV-Nr. field on a coachee', () => {
     const field = page.locator('#coachee-sv-c1');
     await field.fill('Rita Zwahlen-Meier');
     // Nobody in the register answers to that: said, with what the save does.
-    await expect(page.locator('#coachee-sv-c1 ~ span')).toHaveText(/Nicht im Register — gespeichert wird ohne SV-Nr\.|Not in the register — saved without an SV no\./);
+    await expect(page.locator('#coachee-sv-c1 ~ span')).toHaveText(/Nicht im Register: gespeichert wird ohne SV-Nr\.|Not in the register: saved without an SV no\./);
     await field.press('Escape');
     await saveRow(page, 'coachee-sv-c1').click();
     await expect.poll(() => bodies.length).toBe(1);

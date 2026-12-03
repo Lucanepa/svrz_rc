@@ -117,7 +117,7 @@ test.describe('the hidden demo entry', () => {
     test(`${entry} turns the demo on and drops the route from the URL`, async ({ page }) => {
       await page.goto(entry);
 
-      await expect(page.getByText(/^DEMO — /)).toBeVisible();
+      await expect(page.getByText(/^DEMO: /)).toBeVisible();
       // The entry is a switch, not a place: the URL is the plain app afterwards,
       // so a reload stays in the demo by the sessionStorage flag, not by re-entering.
       // main.tsx drops the route to `/`, and the app — now a signed-in coach on

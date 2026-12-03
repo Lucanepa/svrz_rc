@@ -41,8 +41,8 @@ const zoomIn = (page: Page) => sheet(page).getByRole('button', { name: /^(Vergr�
 const zoomOut = (page: Page) => sheet(page).getByRole('button', { name: /^(Verkleinern|Zoom out)$/ });
 /** The middle button, named for what it shows first, the level, then what a
  *  tap does: the whole page from any other view, the page width from there. */
-const wholePage = (page: Page) => sheet(page).getByRole('button', { name: /^\d+ % — (Ganze Seite|Whole page)$/ });
-const pageWidth = (page: Page) => sheet(page).getByRole('button', { name: /^\d+ % — (Seitenbreite|Page width)$/ });
+const wholePage = (page: Page) => sheet(page).getByRole('button', { name: /^\d+ %, (Ganze Seite|Whole page)$/ });
+const pageWidth = (page: Page) => sheet(page).getByRole('button', { name: /^\d+ %, (Seitenbreite|Page width)$/ });
 
 /** A new page on its handwritten side (the switch is a no-op once this
  *  device remembers that side). */
@@ -372,23 +372,23 @@ test('the zoom buttons: in, the whole page, the page width, out; the canvases ne
   const width = () => stage(page).locator('canvas').first().evaluate((c: HTMLCanvasElement) => c.width);
   const w0 = await width();
   const level = sheet(page).getByTestId('ink-zoom');
-  await expect(level).toHaveAccessibleName(/^100 % — (Ganze Seite|Whole page)$/);
+  await expect(level).toHaveAccessibleName(/^100 %, (Ganze Seite|Whole page)$/);
   await zoomIn(page).click();
   await zoomIn(page).click();
   await expect(stage(page)).toHaveAttribute('data-zoom', '2.25');
-  await expect(level).toHaveAccessibleName(/^225 % — (Ganze Seite|Whole page)$/);
+  await expect(level).toHaveAccessibleName(/^225 %, (Ganze Seite|Whole page)$/);
   expect(await width()).toBe(w0);
   await wholePage(page).click();
   await expect(zoomOut(page)).toBeDisabled();
   // The button says what it shows and, by its icon, what it will do: from
   // the whole page, back to the page width. A second tap there used to do
   // nothing.
-  await expect(level).toHaveAccessibleName(/^\d+ % — (Seitenbreite|Page width)$/);
+  await expect(level).toHaveAccessibleName(/^\d+ %, (Seitenbreite|Page width)$/);
   await expect(level).toHaveText(/^\d+ %$/);
   await expect(level.locator('svg')).toHaveCount(1);
   await pageWidth(page).click();
   await expect(stage(page)).toHaveAttribute('data-zoom', '1.00');
-  await expect(level).toHaveAccessibleName(/^100 % — (Ganze Seite|Whole page)$/);
+  await expect(level).toHaveAccessibleName(/^100 %, (Ganze Seite|Whole page)$/);
   await wholePage(page).click();
   await expect(zoomOut(page)).toBeDisabled();
   const s = await box(page, 'stage'); const p = await box(page, 'paper');
@@ -509,7 +509,7 @@ test('a phone in fullscreen: the page keeps the A4 shape, so the ink lands under
   await zoomIn(page).click();
   await expect(stage(page)).toHaveAttribute('data-zoom', '1.50');
   await expect(level).toBeEnabled();
-  await expect(level).toHaveAccessibleName(/^150 % — (Seitenbreite|Page width)$/);
+  await expect(level).toHaveAccessibleName(/^150 %, (Seitenbreite|Page width)$/);
   await level.click();
   await expect(stage(page)).toHaveAttribute('data-zoom', '1.00');
   await expect(level).toBeDisabled();
@@ -553,13 +553,13 @@ test('a whole page within a hair of the page width is the same view: the level b
   expect(min).toBeLessThan(0.999);
   const level = sheet(page).getByTestId('ink-zoom');
   await expect(stage(page)).toHaveAttribute('data-zoom', '1.00');
-  await expect(level).toHaveAccessibleName(/^100 % — (Seitenbreite|Page width)$/);
+  await expect(level).toHaveAccessibleName(/^100 %, (Seitenbreite|Page width)$/);
   // It was on, and a tap did nothing: the page width snapped back to this view.
   await expect(level).toBeDisabled();
   await zoomIn(page).click();
   await expect(stage(page)).toHaveAttribute('data-zoom', '1.50');
   await expect(level).toBeEnabled();
-  await expect(level).toHaveAccessibleName(/^150 % — (Seitenbreite|Page width)$/);
+  await expect(level).toHaveAccessibleName(/^150 %, (Seitenbreite|Page width)$/);
   await level.click();
   await expect(stage(page)).toHaveAttribute('data-zoom', '1.00');
   await expect(level).toBeDisabled();

@@ -286,7 +286,7 @@ export default function SignatureDialog({ lang, title, initialStrokes, onDraftCh
         {/* Text only: nothing to press where the writing hand rests. */}
         <p className="mt-1.5 text-[11px] text-stone-400">
           {penLock
-            ? (de ? 'Stift erkannt — nur der Stift zeichnet.' : 'Pen detected — only the pen draws.')
+            ? (de ? 'Stift erkannt: Nur der Stift zeichnet.' : 'Pen detected: only the pen draws.')
             : (de ? 'Im Feld oben unterschreiben.' : 'Sign in the box above.')}
         </p>
         {/* Nothing said that this signature replaces the kept one at the next

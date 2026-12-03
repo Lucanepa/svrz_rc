@@ -16,7 +16,7 @@ type Lang = 'DE' | 'EN';
 const STR = {
   DE: {
     title: (s: string) => `Budget ${s}`,
-    hint: 'Was die Saison zur Verfügung hat und was davon schon gebunden ist. Geplante und offene Spiele zählen schon mit — so bleibt, womit du noch planen kannst.',
+    hint: 'Was die Saison zur Verfügung hat und was davon schon gebunden ist. Geplante und offene Spiele zählen schon mit, so bleibt, womit du noch planen kannst.',
     remaining: 'Verbleibend', over: 'Budget überschritten',
     budget: 'Budget', edit: 'Ändern', save: 'Speichern', cancel: 'Abbrechen', remove: 'Entfernen',
     visits: 'Besuche erledigt', upcoming: 'Besuche geplant & offen', meetings: 'RC-Sitzungen', extras: 'Extras',
@@ -32,7 +32,7 @@ const STR = {
   },
   EN: {
     title: (s: string) => `Budget ${s}`,
-    hint: 'What the season has to spend and how much of it is already committed. Planned and outstanding games count already — what is left is what you can still plan with.',
+    hint: 'What the season has to spend and how much of it is already committed. Planned and outstanding games count already, so what is left is what you can still plan with.',
     remaining: 'Remaining', over: 'Over budget',
     budget: 'Budget', edit: 'Change', save: 'Save', cancel: 'Cancel', remove: 'Remove',
     visits: 'Visits completed', upcoming: 'Visits planned & outstanding', meetings: 'RC meetings', extras: 'Extras',

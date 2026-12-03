@@ -113,7 +113,7 @@ test('a save the server refuses says so in words and keeps the text', async ({ p
   await openFiledObservation(page);
   await noteBox(page).fill('Sehr gute Leistung.');
   await page.getByRole('button', { name: /Notiz speichern|Save note/ }).click();
-  await expect(page.getByText(/es liegt nicht an dir|it is not you/)).toBeVisible();
+  await expect(page.getByText(/Es liegt nicht an dir|It is not you/)).toBeVisible();
   await expect(page.getByText('{"error"')).toHaveCount(0);
   await expect(noteBox(page)).toHaveText('Sehr gute Leistung.');
 });
@@ -234,7 +234,7 @@ test('the PDF menu says which PDF the referee got', async ({ page }) => {
 // with "ok" — the end of the coach's words was gone without a sign. The server
 // now refuses it whole with a 413, and the box says so and keeps the text.
 test('a note over the limit is refused in words, and nothing typed is lost', async ({ page }) => {
-  const TOO_LONG = "Die Notiz ist zu lang (höchstens 50'000 Zeichen inklusive Formatierung). Bitte kürzen und nochmals speichern – gespeichert wurde nichts.";
+  const TOO_LONG = "Die Notiz ist zu lang (höchstens 50'000 Zeichen inklusive Formatierung). Bitte kürzen und nochmals speichern. Gespeichert wurde nichts.";
   await stub(page, { signedInAs: RC.name, note: { note: '' } });
   await page.route('**/api/feedback/*/president-note', async (r) => {
     if (r.request().method() === 'PUT') { await r.fulfill({ status: 413, json: { error: TOO_LONG } }); return; }

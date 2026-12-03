@@ -33,7 +33,7 @@ test('lists the people with their PINs; the PIN mail is off', async ({ page }) =
   const toggle = card.getByRole('checkbox', { name: 'PIN per E-Mail an Coachees senden' });
   await expect(toggle).toBeEnabled();
   await expect(toggle).not.toBeChecked();
-  await expect(card.getByText(/^Aus — es wird nichts an Coachees versendet/)).toBeVisible();
+  await expect(card.getByText(/^Aus: Es wird nichts an Coachees versendet/)).toBeVisible();
   const rows = card.getByTestId('coachee-file-person');
   await expect(rows).toHaveCount(2);
   await expect(rows.nth(0)).toContainText('Hans Muster');
@@ -74,7 +74,7 @@ test('the PIN mail turns on only after confirming, and off without asking', asyn
   await expect.poll(() => state.puts).toEqual([{ enabled: true }]);
   await expect(toggle).toBeChecked();
   await expect(card.getByText('PIN-Mail an', { exact: true })).toBeVisible();
-  await expect(card.getByText(/^An — mit jedem neu versendeten Bericht/)).toBeVisible();
+  await expect(card.getByText(/^An: Mit jedem neu versendeten Bericht/)).toBeVisible();
 
   // Off is the safe side: no question.
   await toggle.click();

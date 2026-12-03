@@ -289,7 +289,7 @@ test.describe('the pen and the palm', () => {
     expect(await inkAt(page, 0.3, 0.8)).toBe(false);
     expect(await inkAt(page, 0.3, 0.6)).toBe(false);
     expect(await inkAt(page, 0.5, 0.2)).toBe(true);
-    await expect(signatureDialog(page).getByText(/^(Pen detected — only the pen draws\.|Stift erkannt — nur der Stift zeichnet\.)$/)).toBeVisible();
+    await expect(signatureDialog(page).getByText(/^(Pen detected: only the pen draws\.|Stift erkannt: Nur der Stift zeichnet\.)$/)).toBeVisible();
     // Undo takes back the pen stroke, not the palm's ink back.
     await signatureDialog(page).getByRole('button', { name: /^(Undo|Rückgängig)$/ }).click();
     expect(await inkCount(page)).toBe(0);
@@ -528,7 +528,7 @@ test.describe('the "Finger too" switch', () => {
     expect(bottoms.length).toBeGreaterThan(0);
     for (const bottom of bottoms) expect(bottom).toBeLessThanOrEqual(after.y);
     await expect(fingerToggle(page)).toHaveAttribute('title', /^(Finger draws too|Finger zeichnet auch)$/);
-    await expect(signatureDialog(page).getByText(/^(Pen detected — only the pen draws\.|Stift erkannt — nur der Stift zeichnet\.)$/)).toBeVisible();
+    await expect(signatureDialog(page).getByText(/^(Pen detected: only the pen draws\.|Stift erkannt: Nur der Stift zeichnet\.)$/)).toBeVisible();
   });
 
   // In both languages: the full German label is the one that wrapped here, and

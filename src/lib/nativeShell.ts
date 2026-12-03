@@ -127,8 +127,8 @@ function showUpdate(offer: UpdateOffer | null, required: boolean): void {
   if (required) {
     title.textContent = d ? 'Update erforderlich' : 'Update required';
     text.textContent = d
-      ? 'Diese Version der App wird vom Server nicht mehr angenommen. Bitte aktualisiere sie — deine Entwürfe und die Warteschlange bleiben erhalten.'
-      : 'The server no longer accepts this version of the app. Please update it — your drafts and queued reports are kept.';
+      ? 'Diese Version der App wird vom Server nicht mehr angenommen. Bitte aktualisiere sie. Deine Entwürfe und die Warteschlange bleiben erhalten.'
+      : 'The server no longer accepts this version of the app. Please update it. Your drafts and queued reports are kept.';
   } else {
     title.textContent = d ? `Neue Version ${offer?.version ?? ''}` : `New version ${offer?.version ?? ''}`;
     text.textContent = d ? 'Eine neue Version der App ist bereit.' : 'A new version of the app is ready.';

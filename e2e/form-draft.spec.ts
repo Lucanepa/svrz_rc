@@ -445,7 +445,7 @@ test.describe('The portable file', () => {
 
 /** The lock the form wears when this role's report has already left it. */
 const lockBanner = (page: Page) =>
-  page.getByText(/Being sent — waiting in the queue|Wird gesendet — wartet in der Warteschlange|Already submitted|Bereits eingereicht/);
+  page.getByText(/Being sent, waiting in the queue|Wird gesendet, wartet in der Warteschlange|Already submitted|Bereits eingereicht/);
 
 /** The greyed-out half of the form. Only the disabled wrapper holds the criteria. */
 const inertFormBody = (page: Page) =>
@@ -539,7 +539,7 @@ test.describe('Work that has already been sent', () => {
   // editable form for a report the referee is already holding. Filing it again
   // sends a second report and a second PDF.
   for (const [status, banner] of [
-    ['queued', /Being sent — waiting in the queue|Wird gesendet — wartet in der Warteschlange/],
+    ['queued', /Being sent, waiting in the queue|Wird gesendet, wartet in der Warteschlange/],
     ['filed', /Already submitted|Bereits eingereicht/],
   ] as const) {
     test(`a ${status} role opens locked, not as a form to fill again`, async ({ page }) => {
@@ -873,7 +873,7 @@ test.describe('A report that has just gone leaves the banner', () => {
     // The strip under the locked form takes the store's word for the role —
     // 'queued' — which it can only have once the list was re-read behind the
     // send; fired and forgotten, it read "Feedback submitted".
-    const queued = page.getByText(/Being sent — waiting in the queue|Wird gesendet — wartet in der Warteschlange/);
+    const queued = page.getByText(/Being sent, waiting in the queue|Wird gesendet, wartet in der Warteschlange/);
     await expect(queued.first()).toBeVisible();
 
     await page.getByRole('button', { name: /^(Back|Zurück)$/ }).click();
@@ -1022,7 +1022,7 @@ test.describe('The same coach on another device', () => {
       .toBeVisible({ timeout: 15000 });
     await expect(draftsBanner(page)).toBeVisible();
     await expect(unsentBanner(page)).toHaveCount(0);
-    await expect(page.getByText(/Not sent — match of|Nicht gesendet — Spiel vom/)).toHaveCount(0);
+    await expect(page.getByText(/Not sent: match of|Nicht gesendet: Spiel vom/)).toHaveCount(0);
   });
 
   /** What a device does on coming back to the foreground — the sync trigger

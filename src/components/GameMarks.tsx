@@ -41,8 +41,8 @@ export type GameMarks = {
 // amber chip — the RD mark used to get a filter and a chip of its own next to
 // them, saying the same thing twice — so the tooltip is where the source lives.
 export function starredTitle(game: { isRdGame?: boolean; vmFlagged?: boolean }, de: boolean): string {
-  if (game.isRdGame) return de ? 'Im VolleyManager als RD-Spiel markiert' : 'Marked as an RD game in VolleyManager';
-  if (game.vmFlagged) return de ? 'Im VolleyManager mit RSV-Markierung versehen' : 'RSV-marked in VolleyManager';
+  if (game.isRdGame) return de ? 'Bei Swiss Volley als RD-Spiel markiert' : 'Marked as an RD game by Swiss Volley';
+  if (game.vmFlagged) return de ? 'Bei Swiss Volley mit RSV-Markierung versehen' : 'RSV-marked by Swiss Volley';
   return de ? 'Für eine Beobachtung vorgemerkt' : 'Flagged for observation';
 }
 
@@ -65,7 +65,7 @@ export function GameFlagChips({ game, lang, focus, omitStar }: {
         </MetaChip>
       )}
       {game.isManual && (
-        <MetaChip tone="violet" title={de ? 'Von Hand angelegt — kein Spiel aus VolleyManager.' : 'Created by hand — not a VolleyManager fixture.'}>
+        <MetaChip tone="violet" title={de ? 'Von Hand angelegt, kein Spiel von Swiss Volley.' : 'Created by hand, not a Swiss Volley fixture.'}>
           {de ? 'Testspiel' : 'Test game'}
         </MetaChip>
       )}

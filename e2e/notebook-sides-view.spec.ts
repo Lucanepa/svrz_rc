@@ -323,7 +323,7 @@ test.describe('The switch and the line it sits on', () => {
     const dot = sideText(page).getByTestId('pad-side-dot');
     await expect(dot).toHaveCount(1);
     expect(chroma(await dot.evaluate((el) => getComputedStyle(el).backgroundColor))).toBeLessThan(0.06);
-    await expect(sideText(page)).toHaveAccessibleName(/^(Tippen — hat Inhalt|Typing — has content)$/);
+    await expect(sideText(page)).toHaveAccessibleName(/^(Tippen \(hat Inhalt\)|Typing \(has content\))$/);
     await expect(sideInk(page)).toHaveAccessibleName(/^(Handschrift|Handwriting)$/);
   });
 

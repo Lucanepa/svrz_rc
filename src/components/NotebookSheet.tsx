@@ -848,7 +848,7 @@ export default function NotebookSheet({ lang, ownerId, pages, status, insert, re
         <span>{label}</span>
         {filled && (
           <>
-            <span className="sr-only"> — {tp.padSideFilled}</span>
+            <span className="sr-only"> ({tp.padSideFilled})</span>
             <span data-testid="pad-side-dot" aria-hidden="true" className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-stone-500" />
           </>
         )}
@@ -1257,7 +1257,7 @@ export default function NotebookSheet({ lang, ownerId, pages, status, insert, re
                         type="button"
                         onClick={() => (zoomToWidth ? inkControl.current?.zoomWidth() : inkControl.current?.zoomFit())}
                         disabled={zoomLevelOff}
-                        aria-label={`${zoomPct} — ${zoomAction}`}
+                        aria-label={`${zoomPct}, ${zoomAction}`}
                         title={zoomAction}
                         data-testid="ink-zoom"
                         className="h-9 min-w-[3.75rem] px-1 inline-flex items-center justify-center gap-0.5 rounded-lg border border-stone-300 bg-white text-xs font-medium text-stone-700 tabular-nums hover:bg-stone-50 disabled:opacity-40"

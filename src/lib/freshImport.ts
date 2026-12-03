@@ -54,7 +54,7 @@ export class StaleBuildError extends Error {
   readonly decision: Exclude<StaleChunkDecision, 'reload' | 'offline'>;
   constructor(decision: Exclude<StaleChunkDecision, 'reload' | 'offline'>, cause: unknown) {
     super(decision === 'form-dirty'
-      ? 'App-Update nötig. Bitte die Seite neu laden — deine Eingaben bleiben erhalten.'
+      ? 'App-Update nötig. Bitte die Seite neu laden. Deine Eingaben bleiben erhalten.'
       : 'App-Update nötig. Bitte die Seite neu laden.');
     this.name = 'StaleBuildError';
     this.decision = decision;
@@ -66,7 +66,7 @@ export class StaleBuildError extends Error {
  *  nothing to reload for, and what to do instead, in the notice's words. */
 export class OfflineChunkError extends Error {
   constructor(cause: unknown) {
-    super('Keine Verbindung — dieser Teil der App ist noch nicht auf dem Gerät. Mit Netz nochmals öffnen.');
+    super('Keine Verbindung: Dieser Teil der App ist noch nicht auf dem Gerät. Mit Netz nochmals öffnen.');
     this.name = 'OfflineChunkError';
     (this as { cause?: unknown }).cause = cause;
   }

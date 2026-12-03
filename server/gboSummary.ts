@@ -45,11 +45,11 @@ const SECTIONS: Section[] = [
   {
     title: 'Bussen gegenüber SR (Art. 13)',
     rows: [
-      ['a) Matchblatt verspätet im VolleyManager hochgeladen', 'CHF 25.–'],
+      ['a) Matchblatt verspätet bei Swiss Volley hochgeladen', 'CHF 25.–'],
       ['b) Matchblatt nicht hochgeladen, oder Matchblatt und Einsatzliste nicht abgeschlossen', 'CHF 50.–'],
       ['c) Zu spät am Spiel (H – 30)', 'CHF 50.–'],
       ['d) Nichterscheinen bei einem Spiel', 'CHF 100.–'],
-      ['e) SR-Daten im VolleyManager nicht fristgerecht erfasst', 'CHF 50.–'],
+      ['e) SR-Daten bei Swiss Volley nicht fristgerecht erfasst', 'CHF 50.–'],
       ['f) E-Learning-Module nicht fristgerecht abgeschlossen', 'CHF 150.–'],
       ['g) Pflichtpensum nicht erfüllt, pro fehlendem Spiel', 'CHF 100.–'],
       ['h) Verpflichtung als Neu-SR (mindestens zwei Saisons) nicht eingehalten', 'CHF 500.–'],

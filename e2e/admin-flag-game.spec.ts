@@ -33,6 +33,6 @@ test('an admin flags a game from the console, and cannot unflag VolleyManager', 
 
   // The VM-marked game says where its flag came from, and the button is dead:
   // the marking lives in VM and comes back on the next sync anyway.
-  await expect(page.getByRole('button', { name: /Vorgemerkt \(VM\)|Flagged \(VM\)/ })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /Vorgemerkt \(Swiss Volley\)|Flagged \(Swiss Volley\)/ })).toBeDisabled();
   expect(calls).toHaveLength(1);
 });

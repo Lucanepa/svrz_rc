@@ -128,7 +128,7 @@ export function planRegisterWrite(sv: unknown, coachee: AnyRecord, register: Any
   const fields = registerFieldsFromCoachee(coachee);
   if (!row) {
     if (!SV_NUMBER_RE.test(number)) {
-      return { kind: 'invalid', error: say(`„${number}" ist keine SV-Nr. — eine SV-Nr. besteht nur aus Ziffern.`, `"${number}" is not an SV no. — an SV no. is digits only.`) };
+      return { kind: 'invalid', error: say(`„${number}" ist keine SV-Nr. Eine SV-Nr. besteht nur aus Ziffern.`, `"${number}" is not an SV no. An SV no. is digits only.`) };
     }
     return { kind: 'create', fields: { ...fields, sv_number: number, license_active: true, imported_at: `${HAND_ENTRY_MARK}${now}` } };
   }

@@ -1660,7 +1660,7 @@ Venue: {{venue}}
 
 How it works: as a rule you meet {{coachFirstName}} at the hall ${minutes} minutes before the game. After the game, allow about 30 minutes for the discussion together, to consolidate strengths and to discuss where you can develop. The coaching is not an examination.
 
-If either of these times is not possible for you, please let {{coachFirstName}} know beforehand — likewise if you have questions or if anything about the appointment changes. {{coach}} is copied (Cc) on this e-mail; your reply goes directly to {{coachFirstName}}.`;
+If either of these times is not possible for you, please let {{coachFirstName}} know beforehand, and likewise if you have questions or if anything about the appointment changes. {{coach}} is copied (Cc) on this e-mail; your reply goes directly to {{coachFirstName}}.`;
 
 const DEFAULT_EMAIL_TEMPLATES: Record<EmailTemplateKind, EmailTemplate> = {
   feedback: {
@@ -1740,7 +1740,7 @@ Venue: {{halle}}
 
 How it works: as a rule you meet {{coachVorname}} at the hall 45 minutes before the game. After the game, allow about 30 minutes for the discussion together, to consolidate strengths and to discuss where you can develop. The coaching is not an examination.
 
-If either of these times is not possible for you, please let {{coachVorname}} know beforehand — likewise if you have questions or if anything about the appointment changes. {{coach}} is copied (Cc) on this e-mail; your reply goes directly to {{coachVorname}}.`,
+If either of these times is not possible for you, please let {{coachVorname}} know beforehand, and likewise if you have questions or if anything about the appointment changes. {{coach}} is copied (Cc) on this e-mail; your reply goes directly to {{coachVorname}}.`,
     outroEn: 'Best regards\n{{coach}}',
   }, {
     // Before that: one line for match and league, no meeting times.
@@ -2465,7 +2465,7 @@ async function resolveRefereeCoachPersonId(rcName: string, rcId = ''): Promise<s
   // No silent auto-create: a typo'd name would otherwise mint a phantom RC
   // record (which could never log in), and an ambiguous one is refused for
   // the same reason a first hit is not an answer.
-  throw new Error(`Referee coach "${rcName}" not found — add them in the admin console first.`);
+  throw new Error(`Referee coach "${rcName}" not found. Add them in the admin console first.`);
 }
 
 // Coachees are per-season rows: a referee coached in 25/26 who was not imported
@@ -3217,10 +3217,10 @@ async function watchMissingHeldGames(o: { fetchedMatchNos: Set<string>; total: n
         const teams = `${asText(game.home_team)} – ${asText(game.away_team)}`;
         const dateText = mailDateText(asText(game.match_date));
         const [lead, leadEn] = back
-          ? ['Das Spiel steht wieder in VolleyManager. Deine Beobachtung bleibt wie geplant.', 'The game is listed in VolleyManager again. Your observation stays as planned.']
-          : ['Ein Spiel, das du übernommen hast, steht nicht mehr in VolleyManager — vermutlich abgesagt, oder auf ein Datum verschoben, das noch nicht freigegeben ist. Bitte prüfe es dort, bevor du hinfährst. Deine Buchung bleibt, bis du sie abgibst.',
-            'A game you have taken is no longer listed in VolleyManager — probably cancelled, or moved to a date not published yet. Please check it there before you set off. Your booking stays until you give it back.'];
-        const subject = `${back ? 'Wieder in VolleyManager' : 'Nicht mehr in VolleyManager'}: ${teams} (${dateText})`;
+          ? ['Das Spiel steht wieder bei Swiss Volley. Deine Beobachtung bleibt wie geplant.', 'The game is listed by Swiss Volley again. Your observation stays as planned.']
+          : ['Ein Spiel, das du übernommen hast, steht nicht mehr bei Swiss Volley. Vermutlich wurde es abgesagt oder auf ein Datum verschoben, das noch nicht freigegeben ist. Bitte prüfe es dort, bevor du hinfährst. Deine Buchung bleibt, bis du sie abgibst.',
+            'A game you have taken is no longer listed by Swiss Volley. It was probably cancelled, or moved to a date not published yet. Please check it there before you set off. Your booking stays until you give it back.'];
+        const subject = `${back ? 'Wieder bei Swiss Volley' : 'Nicht mehr bei Swiss Volley'}: ${teams} (${dateText})`;
         const name = coach.firstName || coach.fullName;
         const body = [
           bilingualBlockHtml(`Hallo ${name}`, `Hello ${name}`),
@@ -3622,14 +3622,14 @@ async function alertBoerseOffers(created: Array<{ id: string; row: BoerseOfferRo
       const headlineEn = verdict.level === 'red'
         ? 'A coachee has put their slot into the SR-Börse'
         : 'One of two coachees is in the SR-Börse';
-      const lead = `${headline} — auf einem Spiel, das du übernommen hast.`;
-      const leadEn = `${headlineEn} — on a game you have taken.`;
+      const lead = `${headline}, auf einem Spiel, das du übernommen hast.`;
+      const leadEn = `${headlineEn}, on a game you have taken.`;
       const closing = verdict.level === 'red'
         ? 'Übernimmt jemand den Einsatz, ist auf diesem Spiel kein Coachee mehr zu beobachten.'
-        : 'Der zweite Coachee pfeift weiterhin — die Beobachtung ist nicht verloren.';
+        : 'Der zweite Coachee pfeift weiterhin, die Beobachtung ist also nicht verloren.';
       const closingEn = verdict.level === 'red'
         ? 'If somebody takes the slot, there is no coachee left to observe on this game.'
-        : 'The second coachee is still whistling — the observation is not lost.';
+        : 'The second coachee is still whistling, so the observation is not lost.';
       const slotLabel = row.slot === '2' ? '2. SR' : '1. SR';
       const since = String(row.submitted_at).slice(0, 10).split('-').reverse().join('.');
 
@@ -3667,7 +3667,7 @@ async function alertBoerseOffers(created: Array<{ id: string; row: BoerseOfferRo
         ),
         attachments: emailAttachments(),
       });
-      if (!testMode) void pushToCoach(coach.id, { title: `SR-Börse: ${teams} (${dateText})`, body: `${headline} — ${row.slot_person_name} · ${slotLabel}`, url: `${MAIL_APP_URL.replace(/\/+$/, '')}/games` });
+      if (!testMode) void pushToCoach(coach.id, { title: `SR-Börse: ${teams} (${dateText})`, body: `${headline}: ${row.slot_person_name} · ${slotLabel}`, url: `${MAIL_APP_URL.replace(/\/+$/, '')}/games` });
       await withCollection(collectionCandidates.boerseOffers, (c) =>
         c.update(id, { alerted_at: new Date().toISOString() }));
       sent += 1;
@@ -3799,8 +3799,8 @@ async function afterGameChange(before: AnyRecord, after: Record<string, unknown>
     const crew = [asText(game.first_referee) && `1. SR ${asText(game.first_referee)}`, asText(game.second_referee) && `2. SR ${asText(game.second_referee)}`].filter(Boolean).join(' · ');
     const name = coach ? (coach.firstName || coach.fullName) : asText(before.assigned_rc);
     const why = becameRcGame
-      ? ['pfeift jetzt ein Referee Coach neben dem Coachee (RC-Spiel, 4.4.10) — dort gibt es keine Beobachtung', 'a referee coach now whistles next to the coachee (RC game, 4.4.10), so there is no observation there']
-      : ['pfeift kein Coachee mehr — die Einteilung wurde geändert', 'no coachee is on the whistle any more — the appointments changed'];
+      ? ['pfeift jetzt ein Referee Coach neben dem Coachee (RC-Spiel, 4.4.10), deshalb gibt es dort keine Beobachtung', 'a referee coach now whistles next to the coachee (RC game, 4.4.10), so there is no observation there']
+      : ['pfeift kein Coachee mehr, weil die Einteilung geändert wurde', 'no coachee is on the whistle any more, because the appointments changed'];
     const [lead, leadEn] = !verdict.purposeLost
       ? ['Bei einem Spiel, das du übernommen hast, hat sich etwas geändert. Die Beobachtung bleibt bei dir.', 'Something changed on a game you have taken. The observation stays yours.']
       : released
@@ -5319,8 +5319,8 @@ async function sendCredentialCodeEmail(to: string, code: string, slotLabel: stri
   }
   // The code box sits between the two halves rather than after both, so the
   // number is reachable without reading to the bottom in either language.
-  const warn = 'Der Code ist 10 Minuten gültig und kann nur einmal verwendet werden. Hast du das nicht ausgelöst, wurde das Passwort NICHT geändert — aber jemand hat Zugriff auf eine Admin-Sitzung. Ändere in dem Fall umgehend das Admin-Passwort.';
-  const warnEn = 'The code is valid for 10 minutes and can be used only once. If you did not start this, the password was NOT changed — but somebody has access to an admin session. Change the admin password immediately in that case.';
+  const warn = 'Der Code ist 10 Minuten gültig und kann nur einmal verwendet werden. Hast du das nicht ausgelöst, wurde das Passwort NICHT geändert, aber jemand hat Zugriff auf eine Admin-Sitzung. Ändere in dem Fall umgehend das Admin-Passwort.';
+  const warnEn = 'The code is valid for 10 minutes and can be used only once. If you did not start this, the password was NOT changed, but somebody has access to an admin session. Change the admin password immediately in that case.';
   const html = emailShell(
     `<h1 style="margin:0 0 6px;${mailText(20, MAIL_INK, `font-weight:700;line-height:1.3;${MAIL_DISPLAY}`)}">Bestätigungscode</h1>`
     + `<p style="margin:0 0 14px;${mailText(13, MAIL_MUTED)}">Confirmation code</p>`
@@ -5913,7 +5913,7 @@ app.post('/api/admin/referees/import', requireAdminSession, async (req: Request,
       // after this deploy. Said here rather than as "Missing collection
       // context", which reads like a bug in the console.
       if (isMissingCollectionError(error)) {
-        throw new SchemaOutOfDateError('Die Sammlung „referees" fehlt in der Datenbank — bitte `npx prisma migrate deploy` ausführen.');
+        throw new SchemaOutOfDateError('Die Sammlung „referees" fehlt in der Datenbank. Bitte `npx prisma migrate deploy` ausführen.');
       }
       throw error;
     });
@@ -5995,7 +5995,7 @@ async function backfillGameRefereeIds(): Promise<Omit<BackfillPlan, 'patches'> &
         c.getOne<AnyRecord>(id, { fields: 'id,first_referee_id,second_referee_id' }));
       const stuck = Object.entries(patch).every(([column, value]) => asText(check[column]) === value);
       if (!stuck) {
-        throw new SchemaOutOfDateError('Die Spalten „first_referee_id"/„second_referee_id" fehlen auf den Spielen — bitte setup-schema.mjs neu ausführen.');
+        throw new SchemaOutOfDateError('Die Spalten „first_referee_id"/„second_referee_id" fehlen auf den Spielen. Bitte setup-schema.mjs neu ausführen.');
       }
       columnVerified = true;
     }
@@ -6093,7 +6093,7 @@ async function linkCoacheesToReferees(): Promise<{ linked: number; alreadyLinked
       const check = await withCollection(collectionCandidates.coachees, (c) =>
         c.getOne<AnyRecord>(id, { fields: 'id,referee_id' }));
       if (asText(check.referee_id) !== sv) {
-        throw new SchemaOutOfDateError('Die Spalte „referee_id" fehlt auf den Coachees — bitte setup-schema.mjs neu ausführen.');
+        throw new SchemaOutOfDateError('Die Spalte „referee_id" fehlt auf den Coachees. Bitte setup-schema.mjs neu ausführen.');
       }
       columnVerified = true;
     }
@@ -7347,8 +7347,8 @@ app.put('/api/feedback/:id/president-note', requireRcSession, async (req: Reques
       // ICU build the container's Node ships with.
       const grouped = (sep: string) => String(PRESIDENT_NOTE_MAX).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
       res.status(413).json({ error: say(
-        `Die Notiz ist zu lang (höchstens ${grouped("'")} Zeichen inklusive Formatierung). Bitte kürzen und nochmals speichern – gespeichert wurde nichts.`,
-        `The note is too long (at most ${grouped(',')} characters including formatting). Please shorten it and save again – nothing was saved.`,
+        `Die Notiz ist zu lang (höchstens ${grouped("'")} Zeichen inklusive Formatierung). Bitte kürzen und nochmals speichern. Gespeichert wurde nichts.`,
+        `The note is too long (at most ${grouped(',')} characters including formatting). Please shorten it and save again. Nothing was saved.`,
       ) });
       return;
     }
@@ -7885,8 +7885,8 @@ app.post('/api/admin/coachee-file/pin', requireAdminSession, async (req: Request
 async function sendCoacheeFileMail(to: string, opts: { sv: string; pin: string; firstName: string; test: boolean }): Promise<void> {
   const hello = opts.firstName ? `Hallo ${opts.firstName}` : 'Hallo';
   const helloEn = opts.firstName ? `Hi ${opts.firstName}` : 'Hi';
-  const intro = `${hello}, alle Coaching-Berichte, die du von uns erhalten hast, findest du jederzeit gesammelt in deinem persönlichen Coaching-Dossier — auch die aus früheren Saisons. Melde dich dort mit deiner SV-Nr. und diesem PIN an:`;
-  const introEn = `${helloEn}, every coaching report you have received from us is collected in your personal coaching file — earlier seasons included. Sign in there with your SV number and this PIN:`;
+  const intro = `${hello}, alle Coaching-Berichte, die du von uns erhalten hast, findest du jederzeit gesammelt in deinem persönlichen Coaching-Dossier, auch die aus früheren Saisons. Melde dich dort mit deiner SV-Nr. und diesem PIN an:`;
+  const introEn = `${helloEn}, every coaching report you have received from us is collected in your personal coaching file, earlier seasons included. Sign in there with your SV number and this PIN:`;
   const warn = 'Der PIN gehört nur dir: Diese E-Mail geht an niemanden sonst. Gib ihn nicht weiter. Du erhältst ihn mit jedem Bericht erneut.';
   const warnEn = 'The PIN is yours alone: this e-mail goes to nobody else. Do not pass it on. It comes again with every report.';
   const html = emailShell(
@@ -8230,7 +8230,7 @@ app.post('/api/admin/games', requireAdminSession, async (req: Request, res: Expr
       const candidate = manualMatchNo(`${today.year}-${today.month}-${today.day}`, randomInt);
       if (!(await findGameByMatchNo(candidate))) matchNo = candidate;
     }
-    if (!matchNo) { res.status(500).json({ error: say('Keine freie Spiel-Nr. gefunden — bitte eine eingeben.', 'No free match number found — please enter one.') }); return; }
+    if (!matchNo) { res.status(500).json({ error: say('Keine freie Spiel-Nr. gefunden. Bitte eine eingeben.', 'No free match number found. Please enter one.') }); return; }
     const created = await withCollection(collectionCandidates.games, (c) => c.create<AnyRecord>({
       match_no: matchNo,
       league: asText(d.league),
@@ -8407,7 +8407,7 @@ app.put('/api/games/:id/assign-rc', requireRcSession, async (req: Request, res: 
       const closed = await withCollection(collectionCandidates.games, (collection) =>
         collection.getOne<AnyRecord>(gameId, { fields: 'feedback_closed_roles' }));
       if (Array.isArray(closed.feedback_closed_roles) && closed.feedback_closed_roles.length > 0) {
-        return { status: 409, body: { error: say('Für dieses Spiel wurde bereits ein Bericht gesendet — der Referee Coach kann nicht mehr geändert werden.', 'A report has already been sent for this game — the referee coach can no longer be changed.') } };
+        return { status: 409, body: { error: say('Für dieses Spiel wurde bereits ein Bericht gesendet. Der Referee Coach kann nicht mehr geändert werden.', 'A report has already been sent for this game. The referee coach can no longer be changed.') } };
       }
       if (rcAuth) {
         // Non-admin RCs may only take games for themselves, and only give back
@@ -8447,7 +8447,7 @@ app.put('/api/games/:id/assign-rc', requireRcSession, async (req: Request, res: 
           // coach and cannot be taken. The lists grey the button out; this is
           // for the tap that gets past them.
           if ((await makeRcGameTest())(current)) {
-            return { status: 422, body: { error: say('RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee — es gibt keine Beobachtung, sondern eine Rückmeldung des RC (4.4.10).', 'RC game: a referee coach whistles next to the coachee — no observation, a Rückmeldung from the RC instead (4.4.10).') } };
+            return { status: 422, body: { error: say('RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee. Es gibt keine Beobachtung, sondern eine Rückmeldung des RC (4.4.10).', 'RC game: a referee coach whistles next to the coachee. There is no observation, only a Rückmeldung from the RC (4.4.10).') } };
           }
           // One open booking per coachee: the lists grey the button out,
           // this is for the screen that was out of date when it was tapped.
@@ -8466,7 +8466,7 @@ app.put('/api/games/:id/assign-rc', requireRcSession, async (req: Request, res: 
         // console too (a deliberate second look is; that stays allowed here).
         const current = await withCollection(collectionCandidates.games, (collection) => collection.getOne<AnyRecord>(gameId));
         if ((await makeRcGameTest())(current)) {
-          return { status: 422, body: { error: say('RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee — es gibt keine Beobachtung, sondern eine Rückmeldung des RC (4.4.10).', 'RC game: a referee coach whistles next to the coachee — no observation, a Rückmeldung from the RC instead (4.4.10).') } };
+          return { status: 422, body: { error: say('RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee. Es gibt keine Beobachtung, sondern eine Rückmeldung des RC (4.4.10).', 'RC game: a referee coach whistles next to the coachee. There is no observation, only a Rückmeldung from the RC (4.4.10).') } };
         }
         // Admin assigning on someone's behalf: the id the picker sent, when it
         // names a coach on the roster — the row is then written under that
@@ -8845,20 +8845,20 @@ async function mailSwitch(kind: SwitchMailKind, r: AnyRecord, opts: { keepsLater
       case 'request':
         subject = `Tauschanfrage: ${coachee} früher beobachten (${d1})`;
         lead = [
-          `${requester} möchte ${coachee} früher beobachten: am ${d1} (${g1.teams}) statt an deinem Spiel am ${d2} (${g2.teams}). Stimmst du zu, übernimmt ${requester} das frühere Spiel, und ${opts.keepsLater ? `${coachee} wird auf deinem Spiel freigegeben — du behältst es für den anderen Coachee` : 'dein Spiel wird freigegeben'}. Bitte im Tool annehmen oder ablehnen${until ? `, bis ${until}` : ''}. Ohne Antwort bleibt alles, wie es ist.`,
-          `${requester} would like to observe ${coachee} earlier: on ${d1} (${g1.teams}) instead of your game on ${d2} (${g2.teams}). If you agree, ${requester} takes the earlier game and ${opts.keepsLater ? `${coachee} is released from your game — you keep it for the other coachee` : 'your game is released'}. Please accept or decline in the tool${until ? ` by ${until}` : ''}. Without an answer nothing changes.`,
+          `${requester} möchte ${coachee} früher beobachten: am ${d1} (${g1.teams}) statt an deinem Spiel am ${d2} (${g2.teams}). Stimmst du zu, übernimmt ${requester} das frühere Spiel, und ${opts.keepsLater ? `${coachee} wird auf deinem Spiel freigegeben, und du behältst es für den anderen Coachee` : 'dein Spiel wird freigegeben'}. Bitte im Tool annehmen oder ablehnen${until ? `, bis ${until}` : ''}. Ohne Antwort bleibt alles, wie es ist.`,
+          `${requester} would like to observe ${coachee} earlier: on ${d1} (${g1.teams}) instead of your game on ${d2} (${g2.teams}). If you agree, ${requester} takes the earlier game and ${opts.keepsLater ? `${coachee} is released from your game, and you keep it for the other coachee` : 'your game is released'}. Please accept or decline in the tool${until ? ` by ${until}` : ''}. Without an answer nothing changes.`,
         ];
         break;
       case 'cancelled':
         subject = `Tauschanfrage zurückgezogen: ${coachee}`;
         lead = opts.byConsole
           ? [
-            `Die Anfrage von ${requester}, ${coachee} am ${d1} (${g1.teams}) zu beobachten, wurde zurückgezogen. Du beobachtest ${coachee} wie geplant am ${d2} (${g2.teams}) — du musst nichts tun.`,
-            `The request from ${requester} to observe ${coachee} on ${d1} (${g1.teams}) has been withdrawn. You observe ${coachee} as planned on ${d2} (${g2.teams}) — nothing to do.`,
+            `Die Anfrage von ${requester}, ${coachee} am ${d1} (${g1.teams}) zu beobachten, wurde zurückgezogen. Du beobachtest ${coachee} wie geplant am ${d2} (${g2.teams}). Du musst nichts tun.`,
+            `The request from ${requester} to observe ${coachee} on ${d1} (${g1.teams}) has been withdrawn. You observe ${coachee} as planned on ${d2} (${g2.teams}). Nothing to do.`,
           ]
           : [
-            `${requester} hat die Anfrage zurückgezogen, ${coachee} am ${d1} (${g1.teams}) zu beobachten. Du beobachtest ${coachee} wie geplant am ${d2} (${g2.teams}) — du musst nichts tun.`,
-            `${requester} has withdrawn the request to observe ${coachee} on ${d1} (${g1.teams}). You observe ${coachee} as planned on ${d2} (${g2.teams}) — nothing to do.`,
+            `${requester} hat die Anfrage zurückgezogen, ${coachee} am ${d1} (${g1.teams}) zu beobachten. Du beobachtest ${coachee} wie geplant am ${d2} (${g2.teams}). Du musst nichts tun.`,
+            `${requester} has withdrawn the request to observe ${coachee} on ${d1} (${g1.teams}). You observe ${coachee} as planned on ${d2} (${g2.teams}). Nothing to do.`,
           ];
         break;
       case 'accepted':
@@ -8940,12 +8940,12 @@ function switchBlocker(r: AnyRecord, g1: AnyRecord | null, g2: AnyRecord | null,
   if (!coacheeIdsOn(g1, coachees).includes(asText(r.coachee_id))) return say(`${coachee} pfeift das frühere Spiel nicht mehr.`, `${coachee} no longer referees the earlier game.`);
   const holderRef = { rcId: asText(r.holder_id), name: asText(r.holder_name) };
   if (!g2 || !rcRefMatches(g2.assigned_rc_id, g2.assigned_rc, holderRef)) {
-    return say('Die Buchung auf dem späteren Spiel gibt es nicht mehr — das frühere Spiel kann direkt übernommen werden.', 'The booking on the later game no longer exists — the earlier game can be taken directly.');
+    return say('Die Buchung auf dem späteren Spiel gibt es nicht mehr. Das frühere Spiel kann direkt übernommen werden.', 'The booking on the later game no longer exists. The earlier game can be taken directly.');
   }
   if (handedOverIds(g2).has(asText(r.coachee_id))) return say(`${coachee} wurde auf dem späteren Spiel schon abgegeben.`, `${coachee} has already been handed over on the later game.`);
   const i = refereeSlotQueries(g2).findIndex((q) => coachees.find(seasonOfGame(g2.match_date), q).row?.id === asText(r.coachee_id));
   const closed = Array.isArray(g2.feedback_closed_roles) ? (g2.feedback_closed_roles as unknown[]).map(asText) : [];
-  if (i < 0) return say(`${coachee} steht nicht mehr auf dem späteren Spiel — das frühere Spiel kann direkt übernommen werden.`, `${coachee} is no longer on the later game — the earlier game can be taken directly.`);
+  if (i < 0) return say(`${coachee} steht nicht mehr auf dem späteren Spiel. Das frühere Spiel kann direkt übernommen werden.`, `${coachee} is no longer on the later game. The earlier game can be taken directly.`);
   if (closed.includes(i === 0 ? '1. SR' : '2. SR')) return say(`Für ${coachee} wurde auf dem späteren Spiel schon ein Bericht gesendet.`, `A report has already been sent for ${coachee} on the later game.`);
   return '';
 }
@@ -8998,14 +8998,14 @@ app.post('/api/switch-requests', requireRcSession, async (req: Request, res: Exp
       if (!expires) return { status: 422, body: { error: say('Zu kurzfristig: Das Spiel beginnt bald, für eine Anfrage bleibt keine Zeit mehr.', 'Too late: the game starts soon, there is no time left for a request.') } };
       const coachees = await getCoacheeIndex();
       if ((await makeRcGameTest(coachees))(game)) {
-        return { status: 422, body: { error: say('RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee — es gibt keine Beobachtung (4.4.10).', 'RC game: a referee coach whistles next to the coachee — there is no observation (4.4.10).') } };
+        return { status: 422, body: { error: say('RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee. Es gibt keine Beobachtung (4.4.10).', 'RC game: a referee coach whistles next to the coachee. There is no observation (4.4.10).') } };
       }
       const slots = await coacheeBookingsOn(game, requester, coachees);
       const pick = pickSwitch({ gameDate: asText(game.match_date), slots, requester, knownIds: rcKnownIds });
       if (!pick.ok) {
         const why = {
           'no-coachee': 'Auf diesem Spiel pfeift kein Coachee.',
-          free: 'Dieses Spiel ist frei — du kannst es direkt übernehmen.',
+          free: 'Dieses Spiel ist frei. Du kannst es direkt übernehmen.',
           own: 'Die Beobachtung ist schon bei dir geplant.',
           'not-earlier': 'Ein Tausch geht nur für ein früheres Spiel als das bereits geplante.',
         }[pick.reason as Exclude<typeof pick.reason, ''>];
@@ -10505,7 +10505,7 @@ async function sendRcGameNoteNotification(opts: {
       // 7.3 asks the RC to report the swap so it can be corrected in the VM.
       // That report is this line: it arrives with the note rather than as a
       // WhatsApp message somebody has to remember to send.
-      rows.push(['1./2. SR getauscht|Roles swapped', `ja — im VM steht noch ${g.rcRole} / ${g.coacheeRole}`]);
+      rows.push(['1./2. SR getauscht|Roles swapped', `ja, bei Swiss Volley steht noch ${g.rcRole} / ${g.coacheeRole}`]);
     }
     const subject = `${opts.updated ? 'Aktualisierte Rückmeldung' : 'Rückmeldung'} SR-Spiel: ${g.coacheeName}`
       + (g.gameDate ? ` (${fmtDateDe(g.gameDate)})` : '');
@@ -10515,8 +10515,8 @@ async function sendRcGameNoteNotification(opts: {
     const introEn = opts.updated
       ? `${opts.rcName} has revised the note on this refereeing assignment. It replaces the earlier version.`
       : `${opts.rcName} whistled alongside ${g.coacheeName} and wrote a note about it.`;
-    const closing = 'Gemäss 4.4.10 wird für dieses Spiel kein Feedbackformular ausgefüllt; die Rückmeldung zählt entsprechend nicht ans Saisonziel. Sie ist ausserhalb dieser Mail nur im RC-Präsidiums-Bereich der App sichtbar — weder der Schiedsrichter noch die anderen Referee Coaches lesen sie.';
-    const closingEn = 'Under 4.4.10 no feedback form is filled in for this game, so the note does not count toward the season target. Outside this mail it is visible only in the RC presidency area of the app — neither the referee nor the other referee coaches can read it.';
+    const closing = 'Gemäss 4.4.10 wird für dieses Spiel kein Feedbackformular ausgefüllt; die Rückmeldung zählt entsprechend nicht ans Saisonziel. Sie ist ausserhalb dieser Mail nur im RC-Präsidiums-Bereich der App sichtbar. Weder der Schiedsrichter noch die anderen Referee Coaches lesen sie.';
+    const closingEn = 'Under 4.4.10 no feedback form is filled in for this game, so the note does not count toward the season target. Outside this mail it is visible only in the RC presidency area of the app. Neither the referee nor the other referee coaches can read it.';
     const html = emailShell(
       `<h1 style="margin:0 0 6px;${mailText(20, MAIL_INK, `font-weight:700;line-height:1.3;${MAIL_DISPLAY}`)}">Rückmeldung SR-Spiel</h1>`
       + `<p style="margin:0 0 14px;${mailText(13, MAIL_MUTED)}">Note on a refereeing assignment</p>`
@@ -11937,7 +11937,7 @@ function buildRcCalendar(rcName: string, games: CalendarFeedGame[], lang: IcalLa
       game.secondReferee ? `${de ? '2. SR' : '2nd ref'}: ${game.secondReferee}` : '',
       game.result ? `${de ? 'Resultat' : 'Result'}: ${game.result}` : '',
       game.kind === 'sr'
-        ? (de ? 'Eigenes SR-Spiel — Rückmeldung ans RC-Präsidium.' : 'Your own refereeing appointment — note to the RC chair.')
+        ? (de ? 'Eigenes SR-Spiel: Rückmeldung ans RC-Präsidium.' : 'Your own refereeing appointment: note to the RC chair.')
         : '',
     ].filter(Boolean).join('\n');
     const modified = icalMoment(game.updated);
@@ -12253,8 +12253,8 @@ async function rcRefFromBody(b: Record<string, unknown>): Promise<RcRefFromBody 
     rc_id: '', rc_name: '',
     error: rcName
       ? say(
-        `Referee Coach „${rcName}" ist nicht eindeutig oder unbekannt — bitte den Coach im Admin-Bereich anlegen oder die Schreibweise als Alias hinterlegen.`,
-        `Referee coach "${rcName}" is ambiguous or unknown — please add the coach in the admin area or store the spelling as an alias.`,
+        `Referee Coach „${rcName}" ist nicht eindeutig oder unbekannt. Bitte den Coach im Admin-Bereich anlegen oder die Schreibweise als Alias hinterlegen.`,
+        `Referee coach "${rcName}" is ambiguous or unknown. Please add the coach in the admin area or store the spelling as an alias.`,
       )
       : say(`Referee Coach mit der ID „${rcId}" gibt es nicht.`, `There is no referee coach with the id "${rcId}".`),
   };
@@ -12899,12 +12899,12 @@ app.post('/api/feedback/submit', requireRcSession, async (req: Request, res: Exp
         : { email: '', name: '', firstName: '', ambiguous: false };
       if (!fromRegister.email) {
         // Named by what the game IS, so the coach knows which list to fix.
-        const what = isTestGame ? 'Testspiel' : isVmMarkedRow(game) ? 'Im VolleyManager markiertes Spiel' : 'Spiel';
+        const what = isTestGame ? 'Testspiel' : isVmMarkedRow(game) ? 'Von Swiss Volley markiertes Spiel' : 'Spiel';
         res.status(422).json({
           error: viaRegister
             ? (fromRegister.ambiguous
-              ? `${what}: „${refereeName}" steht mehrfach im Schiedsrichter-Register — bitte einen eindeutigen Namen eintragen.`
-              : `${what}: „${refereeName}" ist weder Coachee noch im Schiedsrichter-Register — es gibt keine Adresse, an die das Feedback gehen könnte.`)
+              ? `${what}: „${refereeName}" steht mehrfach im Schiedsrichter-Register. Bitte einen eindeutigen Namen eintragen.`
+              : `${what}: „${refereeName}" ist weder Coachee noch im Schiedsrichter-Register. Es gibt keine Adresse, an die das Feedback gehen könnte.`)
             : `"${refereeName}" ist nicht als Coachee erfasst. Bitte im Admin-Bereich anlegen.`,
         });
         return;
@@ -13216,7 +13216,7 @@ app.post('/api/feedback/submit', requireRcSession, async (req: Request, res: Exp
       const misconfiguredTestMode = isTestMode && !testRecipient;
       if (misconfiguredTestMode) {
         console.warn('[feedback-email] FEEDBACK_EMAIL_TEST=1 without FEEDBACK_TEST_RECIPIENT — email suppressed.');
-        emailWarning = 'FEEDBACK_EMAIL_TEST ist gesetzt, FEEDBACK_TEST_RECIPIENT fehlt — keine E-Mail gesendet.';
+        emailWarning = 'FEEDBACK_EMAIL_TEST ist gesetzt, FEEDBACK_TEST_RECIPIENT fehlt, keine E-Mail gesendet.';
       }
 
       let mailTo: string;
@@ -14074,8 +14074,8 @@ async function runReportNudges(): Promise<{ sent: number; open: number; suppress
         bilingualBlockHtml(lead, leadEn),
         panels,
         bilingualBlockHtml(
-          'Bitte schliesse den Bericht ab und sende ihn. Du bekommst diese Erinnerung nach 24 Stunden, 48 Stunden und 5 Tagen, ab Tag 7 täglich — bis der Bericht gesendet ist.',
-          'Please finish and send the report. You get this reminder after 24 hours, 48 hours and 5 days, and daily from day 7 — until the report is sent.',
+          'Bitte schliesse den Bericht ab und sende ihn. Du bekommst diese Erinnerung nach 24 Stunden, 48 Stunden und 5 Tagen, ab Tag 7 täglich, bis der Bericht gesendet ist.',
+          'Please finish and send the report. You get this reminder after 24 hours, 48 hours and 5 days, and daily from day 7, until the report is sent.',
         ),
         `<div style="margin-top:18px"><a href="${escapeHtml(appUrl)}" style="display:inline-block;padding:11px 24px;background:${MAIL_BRAND};color:#ffffff;text-decoration:none;border-radius:10px;${mailText(14, '#ffffff', 'font-weight:600;line-height:1;')}">Zur App · Open the app</a></div>`,
       ].join('');
@@ -14148,7 +14148,7 @@ app.post('/api/games/:id/reminder', requireRcSession, async (req: Request, res: 
     // "Your game tomorrow" about a game already played is noise at best.
     const kickoff = Date.parse(asText(game.match_date));
     if (Number.isFinite(kickoff) && kickoff < Date.now()) {
-      res.status(422).json({ error: say('Dieses Spiel hat schon stattgefunden — eine Erinnerung gibt es nur vor dem Spiel.', 'This game has already been played — a reminder only goes out before the game.') });
+      res.status(422).json({ error: say('Dieses Spiel hat schon stattgefunden. Eine Erinnerung gibt es nur vor dem Spiel.', 'This game has already been played. A reminder only goes out before the game.') });
       return;
     }
 
@@ -14270,7 +14270,7 @@ let boerseManualRun: Promise<unknown> | null = null;
 app.post('/api/admin/boerse/sync', requireAdminSession, async (_req: Request, res: ExpressResponse) => {
   try {
     if (boerseManualRun) {
-      res.status(409).json({ error: say('Die Börse wird gerade abgefragt — bitte einen Moment warten.', 'The Börse is being read right now — please wait a moment.') });
+      res.status(409).json({ error: say('Die Börse wird gerade abgefragt. Bitte einen Moment warten.', 'The Börse is being read right now. Please wait a moment.') });
       return;
     }
     const startedAt = new Date().toISOString();
@@ -14769,7 +14769,7 @@ async function retireParkedRole(ownerId: string, gameId: string, role: string): 
 // silently succeeded into a missing collection would tell a coach their work is
 // safe when it is nowhere. Say what is wrong, in the words the admin needs.
 function parkSchemaError(): SchemaOutOfDateError {
-  return new SchemaOutOfDateError('Die Sammlung „parked_drafts" fehlt in der Datenbank — bitte `npx prisma migrate deploy` ausführen.');
+  return new SchemaOutOfDateError('Die Sammlung „parked_drafts" fehlt in der Datenbank. Bitte `npx prisma migrate deploy` ausführen.');
 }
 
 /**
@@ -15118,7 +15118,7 @@ async function pruneNotebookThrottled(ownerId: string, req: Request): Promise<vo
 }
 
 function notebookSchemaError(): SchemaOutOfDateError {
-  return new SchemaOutOfDateError('Die Sammlung „rc_notebook" fehlt in der Datenbank — bitte `npx prisma migrate deploy` ausführen.');
+  return new SchemaOutOfDateError('Die Sammlung „rc_notebook" fehlt in der Datenbank. Bitte `npx prisma migrate deploy` ausführen.');
 }
 
 function toNotebookIndexRow(row: AnyRecord) {

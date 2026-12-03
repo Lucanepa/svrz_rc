@@ -26,7 +26,7 @@ const HIDDEN = '__hidden';
 
 const STR = {
   DE: {
-    title: 'Öffentliche Seite /infos — Abschnitte',
+    title: 'Öffentliche Seite /infos: Abschnitte',
     hint: 'Welche Abschnitte /infos zeigt, in welcher Reihenfolge, und welche Dokumente darin stehen. Innerhalb eines Abschnitts ordnet die Seite weiter nach Thema. Die Dokumente selbst kommen aus dem Code.',
     open: 'Seite öffnen',
     stateDefault: 'Standard aus dem Code',
@@ -45,7 +45,7 @@ const STR = {
     add: 'Abschnitt hinzufügen',
     newTitle: 'Neuer Abschnitt',
     save: 'Speichern',
-    saved: 'Gespeichert — /infos zeigt die neue Einteilung.',
+    saved: 'Gespeichert. /infos zeigt die neue Einteilung.',
     discard: 'Verwerfen',
     reset: 'Standard wiederherstellen',
     resetTitle: 'Zurück zum Standard?',
@@ -55,7 +55,7 @@ const STR = {
     loadFailed: 'Die gespeicherte Einteilung konnte nicht geladen werden.',
   },
   EN: {
-    title: 'Public page /infos — sections',
+    title: 'Public page /infos: sections',
     hint: 'Which sections /infos shows, in which order, and which documents are in them. Within a section the page still groups by topic. The documents themselves come from the code.',
     open: 'Open page',
     stateDefault: 'Default from the code',
@@ -74,7 +74,7 @@ const STR = {
     add: 'Add a section',
     newTitle: 'New section',
     save: 'Save',
-    saved: 'Saved — /infos shows the new layout.',
+    saved: 'Saved. /infos shows the new layout.',
     discard: 'Discard',
     reset: 'Restore the default',
     resetTitle: 'Back to the default?',

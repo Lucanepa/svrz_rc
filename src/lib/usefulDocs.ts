@@ -166,8 +166,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     proxyId: 'spielprotokoll-nl',
     bytes: 228342,
     badge: 'PDF',
-    DE: { title: 'Spielprotokoll Nationale Ligen', note: 'Der offizielle Ablauf vor dem Spiel in NLA, NLB und 1. Liga — von H-60 bis zum Anpfiff, Minute für Minute.' },
-    EN: { title: 'National league match protocol', note: 'The official pre-match procedure for NLA, NLB and 1st league — from H-60 to the first whistle, minute by minute.' },
+    DE: { title: 'Spielprotokoll Nationale Ligen', note: 'Der offizielle Ablauf vor dem Spiel in NLA, NLB und 1. Liga: von H-60 bis zum Anpfiff, Minute für Minute.' },
+    EN: { title: 'National league match protocol', note: 'The official pre-match procedure for NLA, NLB and 1st league: from H-60 to the first whistle, minute by minute.' },
   },
   {
     id: 'niveau',
@@ -177,8 +177,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     proxyId: 'niveau',
     bytes: 19667,
     badge: 'PDF',
-    DE: { title: 'SR-Niveau und Stufe', note: 'Welches Niveau welche Spiele leitet — die Übersicht der SVRZ.' },
-    EN: { title: 'Referee levels & stages', note: 'Which level referees which matches — the SVRZ overview.' },
+    DE: { title: 'SR-Niveau und Stufe', note: 'Welches Niveau welche Spiele leitet: die Übersicht der SVRZ.' },
+    EN: { title: 'Referee levels & stages', note: 'Which level referees which matches: the SVRZ overview.' },
   },
   {
     id: 'guide',
@@ -322,8 +322,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     kind: 'web',
     href: 'https://readvolley.openvolley.app/',
     badge: 'Web-App',
-    DE: { title: 'ReadVolley — Regeln nachschlagen', note: 'Regeln, Handzeichen, Diagramme und Protokolle durchsuchbar, auch offline.' },
-    EN: { title: 'ReadVolley — look up a rule', note: 'Rules, hand signals, diagrams and protocols, searchable and offline.' },
+    DE: { title: 'ReadVolley: Regeln nachschlagen', note: 'Regeln, Handzeichen, Diagramme und Protokolle durchsuchbar, auch offline.' },
+    EN: { title: 'ReadVolley: look up a rule', note: 'Rules, hand signals, diagrams and protocols, searchable and offline.' },
   },
   // The regulations a referee is actually bound by. The Reglement der
   // Unparteiischen answers the question every coachee asks sooner or later —
@@ -404,8 +404,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     proxyId: 'geschaeftsreglement',
     bytes: 239825,
     badge: 'PDF',
-    DE: { title: 'Geschäftsreglement', note: 'Organe, Kommissionen und Zuständigkeiten der SVRZ — auch der RSK.' },
-    EN: { title: 'Rules of procedure', note: 'Bodies, commissions and who is responsible for what in the SVRZ — the RSK included.' },
+    DE: { title: 'Geschäftsreglement', note: 'Organe, Kommissionen und Zuständigkeiten der SVRZ, auch der RSK.' },
+    EN: { title: 'Rules of procedure', note: 'Bodies, commissions and who is responsible for what in the SVRZ, the RSK included.' },
   },
   {
     id: 'statuten',
@@ -481,8 +481,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     proxyId: 'mki-zusatzbekleidung',
     bytes: 1144658,
     badge: 'PDF · 1 MB',
-    DE: { title: 'Spielerkleidung: Zusatzbekleidung', note: 'Was an Ärmlingen, Unterziehhosen, Strümpfen usw. erlaubt ist — die MKI-Richtlinie.' },
-    EN: { title: 'Player kit: extra clothing', note: 'What sleeves, undershorts, socks and the like are allowed — the MKI guideline.' },
+    DE: { title: 'Spielerkleidung: Zusatzbekleidung', note: 'Was an Ärmlingen, Unterziehhosen, Strümpfen usw. erlaubt ist: die MKI-Richtlinie.' },
+    EN: { title: 'Player kit: extra clothing', note: 'What sleeves, undershorts, socks and the like are allowed: the MKI guideline.' },
   },
   {
     id: 'svRechtspflege',
@@ -739,8 +739,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     path: 'docs/Infoschreiben-Saisonbeginn-2026-27.pdf',
     bytes: 122747,
     badge: 'PDF',
-    DE: { title: 'Infoschreiben Saisonbeginn', note: 'Aufgebote, SR-Börse, Fristen und Neues im VolleyManager.' },
-    EN: { title: 'Season-start information sheet', note: 'Appointments, the referee exchange, deadlines, what is new in VolleyManager.' },
+    DE: { title: 'Infoschreiben Saisonbeginn', note: 'Aufgebote, SR-Börse, Fristen und Neues bei Swiss Volley.' },
+    EN: { title: 'Season-start information sheet', note: 'Appointments, the referee exchange, deadlines, what is new at Swiss Volley.' },
   },
   {
     id: 'srKonferenz',
@@ -788,8 +788,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     proxyId: 'sr-datenerfassung',
     bytes: 89797,
     badge: 'PDF',
-    DE: { title: 'Datenerfassung im VolleyManager', note: 'Kontaktdaten, Pensen, Dispensation und Rücktritt: bis 31. Mai zu erfassen.' },
-    EN: { title: 'Data entry in VolleyManager', note: 'Contact details, quota, dispensation and retirement: to be entered by 31 May.' },
+    DE: { title: 'Datenerfassung bei Swiss Volley', note: 'Kontaktdaten, Pensen, Dispensation und Rücktritt: bis 31. Mai zu erfassen.' },
+    EN: { title: 'Data entry at Swiss Volley', note: 'Contact details, quota, dispensation and retirement: to be entered by 31 May.' },
   },
   {
     id: 'srKonferenzProtokoll',
@@ -885,8 +885,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     kind: 'mail',
     href: 'mailto:rsk@svrz.ch',
     badge: 'rsk@svrz.ch',
-    DE: { title: 'Vorsitz RSK', note: 'Daniela Baumgartner — für Fragen zum SR-Wesen.' },
-    EN: { title: 'RSK chair', note: 'Daniela Baumgartner — for questions about refereeing.' },
+    DE: { title: 'Vorsitz RSK', note: 'Daniela Baumgartner: für Fragen zum SR-Wesen.' },
+    EN: { title: 'RSK chair', note: 'Daniela Baumgartner: for questions about refereeing.' },
   },
   {
     id: 'koordination',
@@ -894,8 +894,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     kind: 'mail',
     href: 'mailto:schirikoordination@svrz.ch',
     badge: 'schirikoordination@svrz.ch',
-    DE: { title: 'Schiri-Koordination / Abtausch', note: 'Jorge Bastante — SR-Abtausch und die Suche nach geeigneten Spielen.' },
-    EN: { title: 'Referee coordination / swaps', note: 'Jorge Bastante — swapping games and finding suitable ones.' },
+    DE: { title: 'Schiri-Koordination / Abtausch', note: 'Jorge Bastante: SR-Abtausch und die Suche nach geeigneten Spielen.' },
+    EN: { title: 'Referee coordination / swaps', note: 'Jorge Bastante: swapping games and finding suitable ones.' },
   },
   {
     id: 'gsAdmin',
@@ -903,8 +903,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     kind: 'mail',
     href: 'mailto:gs-admin@svrz.ch',
     badge: 'gs-admin@svrz.ch',
-    DE: { title: 'Geschäftsstelle (Administration)', note: 'Marianne Bregenzer — offene Einsatzlisten und Matchblätter, Bemerkungen, Rapporte und Sanktionen.' },
-    EN: { title: 'Office (administration)', note: 'Marianne Bregenzer — unfinished duty lists and scoresheets, remarks, reports and sanctions.' },
+    DE: { title: 'Geschäftsstelle (Administration)', note: 'Marianne Bregenzer: offene Einsatzlisten und Matchblätter, Bemerkungen, Rapporte und Sanktionen.' },
+    EN: { title: 'Office (administration)', note: 'Marianne Bregenzer: unfinished duty lists and scoresheets, remarks, reports and sanctions.' },
   },
   {
     id: 'coaching',
@@ -912,8 +912,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     kind: 'mail',
     href: 'mailto:schiricoaching@svrz.ch',
     badge: 'schiricoaching@svrz.ch',
-    DE: { title: 'Vorsitz Referee Coaches', note: 'Jasmin Zimmermann — alles rund ums RC-Wesen.' },
-    EN: { title: 'Referee coaches chair', note: 'Jasmin Zimmermann — anything about referee coaching.' },
+    DE: { title: 'Vorsitz Referee Coaches', note: 'Jasmin Zimmermann: alles rund ums RC-Wesen.' },
+    EN: { title: 'Referee coaches chair', note: 'Jasmin Zimmermann: anything about referee coaching.' },
   },
   {
     id: 'ausbildung',
@@ -921,8 +921,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     kind: 'mail',
     href: 'mailto:schiriausbildung@svrz.ch',
     badge: 'schiriausbildung@svrz.ch',
-    DE: { title: 'Schiri-Ausbildung N4', note: 'Matthias Becker, Seppi Dittli — die Grundausbildung.' },
-    EN: { title: 'Referee training N4', note: 'Matthias Becker, Seppi Dittli — basic training.' },
+    DE: { title: 'Schiri-Ausbildung N4', note: 'Matthias Becker, Seppi Dittli: die Grundausbildung.' },
+    EN: { title: 'Referee training N4', note: 'Matthias Becker, Seppi Dittli: basic training.' },
   },
   {
     id: 'weiterbildung',
@@ -930,8 +930,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     kind: 'mail',
     href: 'mailto:schiriweiterbildung@svrz.ch',
     badge: 'schiriweiterbildung@svrz.ch',
-    DE: { title: 'Schiri-Ausbildung N3 / Linienrichter', note: 'Matthias Becker, Beat Grossenbacher — Weiterbildung zum 2. SR und Linienrichter.' },
-    EN: { title: 'Referee training N3 / line judges', note: 'Matthias Becker, Beat Grossenbacher — training as 2nd referee and line judge.' },
+    DE: { title: 'Schiri-Ausbildung N3 / Linienrichter', note: 'Matthias Becker, Beat Grossenbacher: Weiterbildung zum 2. SR und Linienrichter.' },
+    EN: { title: 'Referee training N3 / line judges', note: 'Matthias Becker, Beat Grossenbacher: training as 2nd referee and line judge.' },
   },
   {
     id: 'schreiber',
@@ -939,8 +939,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     kind: 'mail',
     href: 'mailto:schreiberausbildung@svrz.ch',
     badge: 'schreiberausbildung@svrz.ch',
-    DE: { title: 'Schreiberwesen', note: 'Christine Pulver — Schreiberausbildung.' },
-    EN: { title: 'Scorers', note: 'Christine Pulver — scorer training.' },
+    DE: { title: 'Schreiberwesen', note: 'Christine Pulver: Schreiberausbildung.' },
+    EN: { title: 'Scorers', note: 'Christine Pulver: scorer training.' },
   },
 ];
 

@@ -193,7 +193,7 @@ export function buildDeck(stats: SeasonStatistics, opts: DeckOptions): Deck {
         chart: { kind: 'stack', categories: ['0', '1', '2', '3+'].map((k) => t.visits(k)), values: ['0', '1', '2', '3+'].map((k) => stats.coacheeVisits[k] ?? 0), colors: [...SEQ_BLUE] },
       },
       {
-        title: `${t.pensum} — ${t.perRc}`,
+        title: `${t.pensum} · ${t.perRc}`,
         chart: {
           kind: 'bars',
           categories: stats.byRc.filter((r) => r.observations > 0 || r.goal > 0).map((r) => r.label),
@@ -331,7 +331,7 @@ export function buildDeck(stats: SeasonStatistics, opts: DeckOptions): Deck {
       { label: `${t.filled}: ${t.goals}`, value: pctText(pct(T.filledGoals, T.observations)) },
     ],
     figures: [{
-      title: `${t.words} — ${t.perRc}`,
+      title: `${t.words} · ${t.perRc}`,
       chart: {
         kind: 'bars',
         categories: stats.byRc.filter((r) => r.words > 0).slice(0, 10).map((r) => r.label),

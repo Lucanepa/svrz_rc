@@ -43,8 +43,8 @@ test('the console holds its answers until it has them', async ({ page }) => {
   await expect(page.getByText(/Status nicht abrufbar|Status unavailable/)).toHaveCount(0);
   // The card's own hint says "wenn aktiv, werden keine E-Mails versendet" at
   // all times; what must not appear is the STATE line under it, either way.
-  await expect(page.getByText(/AUS — E-Mails werden versendet|OFF — emails are sent/)).toHaveCount(0);
-  await expect(page.getByText(/AN — es werden keine E-Mails versendet|ON — no emails are sent/)).toHaveCount(0);
+  await expect(page.getByText(/AUS: E-Mails werden versendet|OFF: emails are sent/)).toHaveCount(0);
+  await expect(page.getByText(/AN: Es werden keine E-Mails versendet|ON: no emails are sent/)).toHaveCount(0);
   await expect(page.getByText(/Keine Testspiele vorhanden|No test games/)).toHaveCount(0);
   // ...and the alarm colour is not worn while waiting for the thing it alarms about.
   await expect(page.locator('.bg-red-50', { hasText: /Spiel-Import|Game import/ })).toHaveCount(0);
@@ -58,7 +58,7 @@ test('the console holds its answers until it has them', async ({ page }) => {
   await expect(page.getByText(/Keine Testspiele vorhanden|No test games/)).toBeVisible();
   // test_mode is ON in this fixture, which is the case the old code got backwards.
   await page.getByRole('button', { name: /^(E-Mails|Emails)$/ }).click();
-  await expect(page.getByText(/AN — es werden keine E-Mails versendet|ON — no emails are sent/)).toBeVisible();
+  await expect(page.getByText(/AN: Es werden keine E-Mails versendet|ON: no emails are sent/)).toBeVisible();
 });
 
 test('the coachee list waits for the season it is filtered by', async ({ page }) => {

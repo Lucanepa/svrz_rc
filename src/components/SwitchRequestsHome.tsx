@@ -107,7 +107,7 @@ function IncomingCard({ r, lang, busy, act }: Keyed & { r: SwitchRequestView; la
         <dt className="text-stone-400">{de ? 'Dein Spiel' : 'Your game'}</dt><dd className="text-stone-700">{gameLine(r.fromGame)}</dd>
       </dl>
       <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-stone-400">
-        <Clock size={11} /> {de ? `Antwort bis ${dayTimeLabel(r.expiresAt)} — ohne Antwort bleibt alles, wie es ist.` : `Answer by ${dayTimeLabel(r.expiresAt)} — without an answer nothing changes.`}
+        <Clock size={11} /> {de ? `Antwort bis ${dayTimeLabel(r.expiresAt)}. Ohne Antwort bleibt alles, wie es ist.` : `Answer by ${dayTimeLabel(r.expiresAt)}. Without an answer nothing changes.`}
       </p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         <button type="button" disabled={busy === r.id} onClick={() => void act(r, 'accept')} className={`${btn} bg-red-600 text-white hover:bg-red-700`}>
@@ -129,7 +129,7 @@ function OutgoingRow({ r, lang, busy, act }: Keyed & { r: SwitchRequestView; lan
   const statusText = () => {
     switch (r.status) {
       case 'pending': return de ? `Wartet auf ${r.holder} · bis ${dayTimeLabel(r.expiresAt)}` : `Waiting for ${r.holder} · until ${dayTimeLabel(r.expiresAt)}`;
-      case 'accepted': return de ? `${r.holder} hat zugestimmt — das Spiel ist bei dir.` : `${r.holder} agreed — the game is yours.`;
+      case 'accepted': return de ? `${r.holder} hat zugestimmt. Das Spiel ist bei dir.` : `${r.holder} agreed. The game is yours.`;
       case 'declined': return de ? `${r.holder} hat abgelehnt.` : `${r.holder} declined.`;
       case 'cancelled': return de ? 'Von dir zurückgezogen.' : 'Withdrawn by you.';
       case 'expired': return de ? `${r.holder} hat nicht rechtzeitig geantwortet.` : `${r.holder} did not answer in time.`;
@@ -159,10 +159,10 @@ function AnsweredRow({ r, lang }: Keyed & { r: SwitchRequestView; lang: Lang }) 
   const { when, gameLine } = useLabels(lang);
   const statusText = () => {
     switch (r.status) {
-      case 'accepted': return de ? `Angenommen — ${r.requester} beobachtet ${r.coacheeName} am ${when(r.toGame)}.` : `Accepted — ${r.requester} observes ${r.coacheeName} on ${when(r.toGame)}.`;
-      case 'declined': return de ? `Abgelehnt — du beobachtest ${r.coacheeName} wie geplant.` : `Declined — you observe ${r.coacheeName} as planned.`;
+      case 'accepted': return de ? `Angenommen: ${r.requester} beobachtet ${r.coacheeName} am ${when(r.toGame)}.` : `Accepted: ${r.requester} observes ${r.coacheeName} on ${when(r.toGame)}.`;
+      case 'declined': return de ? `Abgelehnt: Du beobachtest ${r.coacheeName} wie geplant.` : `Declined: you observe ${r.coacheeName} as planned.`;
       case 'cancelled': return de ? `Von ${r.requester} zurückgezogen.` : `Withdrawn by ${r.requester}.`;
-      case 'expired': return de ? 'Nicht rechtzeitig beantwortet — verfallen.' : 'Not answered in time — lapsed.';
+      case 'expired': return de ? 'Nicht rechtzeitig beantwortet, verfallen.' : 'Not answered in time, lapsed.';
       case 'failed': return de ? `Nicht möglich: ${r.outcome}` : `Not possible: ${r.outcome}`;
       default: return '';
     }

@@ -308,7 +308,7 @@ test.describe('the match number of a manual game', () => {
     // The manual row wears the Testspiel chip, the fixture a warning, and a
     // row from a server that says neither stays plain.
     await expect(page.getByText(/^(Testspiel|Test game)$/)).toHaveCount(1);
-    await expect(page.getByText(/Spiel aus VolleyManager|VolleyManager fixture/)).toHaveCount(1);
+    await expect(page.getByText(/Spiel von Swiss Volley|Swiss Volley fixture/)).toHaveCount(1);
 
     await page.getByRole('button', { name: /^(Löschen|Delete)$/ }).first().click();
     const question = page.getByTestId('confirm-title');

@@ -9033,8 +9033,8 @@ export default function App() {
                         onToggle={() => setGameFilterLd(!gameFilterLd)}
                         dotClass="bg-violet-500"
                         title={formData.lang === 'DE'
-                          ? 'Im VolleyManager ist eine Linienrichter-Beobachtung markiert.'
-                          : 'VolleyManager has a line-judge supervision marked on this game.'}
+                          ? 'Bei Swiss Volley ist eine Linienrichter-Beobachtung markiert.'
+                          : 'Swiss Volley has a line-judge supervision marked on this game.'}
                         label={formData.lang === 'DE' ? 'LD Spiel' : 'LD Game'}
                       />
                     )}
@@ -9438,8 +9438,8 @@ export default function App() {
                         icon={<Star size={14} className={cn(gameFilterStarred && 'fill-amber-500 text-amber-500')} />}
                         label={formData.lang === 'DE' ? 'Vorgemerkt' : 'Flagged'}
                         title={formData.lang === 'DE'
-                          ? 'Nur Spiele zeigen, die für eine Beobachtung vorgemerkt sind: im VolleyManager als RD-Spiel oder mit RSV-Markierung, oder von Hand.'
-                          : 'Show only games flagged for observation: marked in VolleyManager as an RD game or with an RSV mark, or by hand.'}
+                          ? 'Nur Spiele zeigen, die für eine Beobachtung vorgemerkt sind: bei Swiss Volley als RD-Spiel oder mit RSV-Markierung, oder von Hand.'
+                          : 'Show only games flagged for observation: marked by Swiss Volley as an RD game or with an RSV mark, or by hand.'}
                       />
                     )}
                     {(filterAvailability.focus || showAllLevels) && (
@@ -11707,8 +11707,8 @@ export default function App() {
                     : '1st and 2nd referee were swapped (section 7.3).'}
                   <span className="block text-xs text-stone-500">
                     {formData.lang === 'DE'
-                      ? 'Die Rollen oben werden entsprechend korrigiert und der Tausch dem RC-Präsidium gemeldet, damit er im VM angepasst werden kann.'
-                      : 'The roles above are corrected accordingly and the swap is reported to the RC chair, so it can be fixed in VolleyManager.'}
+                      ? 'Die Rollen oben werden entsprechend korrigiert und der Tausch dem RC-Präsidium gemeldet, damit er bei Swiss Volley angepasst werden kann.'
+                      : 'The roles above are corrected accordingly and the swap is reported to the RC chair, so it can be fixed at Swiss Volley.'}
                   </span>
                 </span>
               </label>

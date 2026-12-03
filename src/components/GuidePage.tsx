@@ -37,7 +37,7 @@ const STR = {
     nowLabel: 'Jetzt',
     nowSub: 'Einmal ausfüllen, fertig',
     beforeSteps: [
-      'Spiele im VolleyManager zusammensuchen',
+      'Spiele bei Swiss Volley zusammensuchen',
       'Beobachtung während des Spiels auf Papier notieren',
       'Zu Hause alles nochmals ins Google-Formular tippen',
       'Die Excel-Tabelle von Hand nachführen',
@@ -80,7 +80,7 @@ const STR = {
     nowLabel: 'From now on',
     nowSub: 'Fill it in once, done',
     beforeSteps: [
-      'Hunt for the games in VolleyManager',
+      'Hunt for the games at Swiss Volley',
       'Write the observation on paper during the match',
       'Type it all again into the Google Form at home',
       'Keep the Excel sheet up to date by hand',

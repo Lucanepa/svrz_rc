@@ -3217,10 +3217,10 @@ async function watchMissingHeldGames(o: { fetchedMatchNos: Set<string>; total: n
         const teams = `${asText(game.home_team)} – ${asText(game.away_team)}`;
         const dateText = mailDateText(asText(game.match_date));
         const [lead, leadEn] = back
-          ? ['Das Spiel steht wieder in VolleyManager. Deine Beobachtung bleibt wie geplant.', 'The game is listed in VolleyManager again. Your observation stays as planned.']
-          : ['Ein Spiel, das du übernommen hast, steht nicht mehr in VolleyManager. Vermutlich wurde es abgesagt oder auf ein Datum verschoben, das noch nicht freigegeben ist. Bitte prüfe es dort, bevor du hinfährst. Deine Buchung bleibt, bis du sie abgibst.',
-            'A game you have taken is no longer listed in VolleyManager. It was probably cancelled, or moved to a date not published yet. Please check it there before you set off. Your booking stays until you give it back.'];
-        const subject = `${back ? 'Wieder in VolleyManager' : 'Nicht mehr in VolleyManager'}: ${teams} (${dateText})`;
+          ? ['Das Spiel steht wieder bei Swiss Volley. Deine Beobachtung bleibt wie geplant.', 'The game is listed by Swiss Volley again. Your observation stays as planned.']
+          : ['Ein Spiel, das du übernommen hast, steht nicht mehr bei Swiss Volley. Vermutlich wurde es abgesagt oder auf ein Datum verschoben, das noch nicht freigegeben ist. Bitte prüfe es dort, bevor du hinfährst. Deine Buchung bleibt, bis du sie abgibst.',
+            'A game you have taken is no longer listed by Swiss Volley. It was probably cancelled, or moved to a date not published yet. Please check it there before you set off. Your booking stays until you give it back.'];
+        const subject = `${back ? 'Wieder bei Swiss Volley' : 'Nicht mehr bei Swiss Volley'}: ${teams} (${dateText})`;
         const name = coach.firstName || coach.fullName;
         const body = [
           bilingualBlockHtml(`Hallo ${name}`, `Hello ${name}`),
@@ -10507,7 +10507,7 @@ async function sendRcGameNoteNotification(opts: {
       // 7.3 asks the RC to report the swap so it can be corrected in the VM.
       // That report is this line: it arrives with the note rather than as a
       // WhatsApp message somebody has to remember to send.
-      rows.push(['1./2. SR getauscht|Roles swapped', `ja, im VM steht noch ${g.rcRole} / ${g.coacheeRole}`]);
+      rows.push(['1./2. SR getauscht|Roles swapped', `ja, bei Swiss Volley steht noch ${g.rcRole} / ${g.coacheeRole}`]);
     }
     const subject = `${opts.updated ? 'Aktualisierte Rückmeldung' : 'Rückmeldung'} SR-Spiel: ${g.coacheeName}`
       + (g.gameDate ? ` (${fmtDateDe(g.gameDate)})` : '');
@@ -12901,7 +12901,7 @@ app.post('/api/feedback/submit', requireRcSession, async (req: Request, res: Exp
         : { email: '', name: '', firstName: '', ambiguous: false };
       if (!fromRegister.email) {
         // Named by what the game IS, so the coach knows which list to fix.
-        const what = isTestGame ? 'Testspiel' : isVmMarkedRow(game) ? 'Im VolleyManager markiertes Spiel' : 'Spiel';
+        const what = isTestGame ? 'Testspiel' : isVmMarkedRow(game) ? 'Von Swiss Volley markiertes Spiel' : 'Spiel';
         res.status(422).json({
           error: viaRegister
             ? (fromRegister.ambiguous

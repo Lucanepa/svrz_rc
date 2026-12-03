@@ -39,5 +39,5 @@ test('an RD-marked game with no coachee on it is listed, and the Flagged pill fi
   await expect(page.getByText(COACHEE_GAME.homeTeam)).toHaveCount(0);
 
   // The star says WHY: the RD mark, not an admin's hand.
-  await expect(page.getByTitle(/Marked as an RD game in VolleyManager|als RD-Spiel markiert/)).toBeVisible();
+  await expect(page.getByTitle(/Marked as an RD game by Swiss Volley|als RD-Spiel markiert/)).toBeVisible();
 });

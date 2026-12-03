@@ -739,8 +739,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     path: 'docs/Infoschreiben-Saisonbeginn-2026-27.pdf',
     bytes: 122747,
     badge: 'PDF',
-    DE: { title: 'Infoschreiben Saisonbeginn', note: 'Aufgebote, SR-Börse, Fristen und Neues im VolleyManager.' },
-    EN: { title: 'Season-start information sheet', note: 'Appointments, the referee exchange, deadlines, what is new in VolleyManager.' },
+    DE: { title: 'Infoschreiben Saisonbeginn', note: 'Aufgebote, SR-Börse, Fristen und Neues bei Swiss Volley.' },
+    EN: { title: 'Season-start information sheet', note: 'Appointments, the referee exchange, deadlines, what is new at Swiss Volley.' },
   },
   {
     id: 'srKonferenz',
@@ -788,8 +788,8 @@ export const USEFUL_DOCS: UsefulDoc[] = [
     proxyId: 'sr-datenerfassung',
     bytes: 89797,
     badge: 'PDF',
-    DE: { title: 'Datenerfassung im VolleyManager', note: 'Kontaktdaten, Pensen, Dispensation und Rücktritt: bis 31. Mai zu erfassen.' },
-    EN: { title: 'Data entry in VolleyManager', note: 'Contact details, quota, dispensation and retirement: to be entered by 31 May.' },
+    DE: { title: 'Datenerfassung bei Swiss Volley', note: 'Kontaktdaten, Pensen, Dispensation und Rücktritt: bis 31. Mai zu erfassen.' },
+    EN: { title: 'Data entry at Swiss Volley', note: 'Contact details, quota, dispensation and retirement: to be entered by 31 May.' },
   },
   {
     id: 'srKonferenzProtokoll',

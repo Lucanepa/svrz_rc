@@ -5514,7 +5514,10 @@ export default function App() {
     // EVERY exit path clears the pending flag. A flag stuck true parks the
     // service-worker reload for the life of the page.
     if (!draftContext || !draftWorth) { setDraftUnsaved(false); return; }
-    setDraftUnsaved(true);
+    // Only when it changes: a same-value setState here still queued an update
+    // on every keystroke, and a fast typist on an iPad outran it — 50 in a row
+    // and React threw "Maximum update depth exceeded" (#185, 01.12.2026).
+    if (!draftUnsavedRef.current) setDraftUnsaved(true);
     const timer = setTimeout(() => { void commitDraft(); }, 1200);
     return () => clearTimeout(timer);
   }, [formData, dualFormData, tipsAndTricks, observationTarget, resultUnlocked,

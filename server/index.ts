@@ -3960,7 +3960,6 @@ async function runGamesSyncRetryLoop(windowInput: { date?: unknown; from?: unkno
 async function runGamesSyncDebug(windowInput: { date?: unknown; from?: unknown; to?: unknown } = {}) {
   const { from, to } = resolveSyncWindow(windowInput);
   const raws = await fetchGameCenterGames(from.slice(0, 10), to.slice(0, 10));
-  const items = raws as unknown as Record<string, unknown>[];
   const coachees = await getCoacheeIndex();
   // The mirror of runGamesSync's test, so the diagnostic answers the same
   // question the import does: per row, the referees by number first, the
@@ -3999,9 +3998,8 @@ async function runGamesSyncDebug(windowInput: { date?: unknown; from?: unknown; 
     ? transformed.find((row) => asText(row.match_no) === requestedMatchNo)
     : null;
 
-  // Also find the raw Game Center game for the requested match number
   const rawMatchItem = requestedMatchNo
-    ? items.find((item) => String(item.gameId) === requestedMatchNo)
+    ? raws.find((item) => String(item.gameId) === requestedMatchNo)
     : null;
 
   const requestedGame = matchNoLookup
@@ -4031,7 +4029,7 @@ async function runGamesSyncDebug(windowInput: { date?: unknown; from?: unknown; 
   return {
     from,
     to,
-    totalFetched: items.length,
+    totalFetched: raws.length,
     withMatch: matchedRows.length,
     withoutMatch: unmatchedRows.length,
     // Rows the sync keeps on VolleyManager's mark alone — no coachee on them,
@@ -4058,7 +4056,7 @@ async function runGamesSyncDebug(windowInput: { date?: unknown; from?: unknown; 
       ? {
           rawGames: Object.fromEntries(
             ((windowInput as Record<string, unknown>).gameNumbers as string[]).map((gn) => {
-              const raw = items.find((item) => String(item.gameId) === String(gn));
+              const raw = raws.find((item) => String(item.gameId) === String(gn));
               return [String(gn), raw ?? null];
             }),
           ),
@@ -6783,10 +6781,10 @@ async function getSignatureRecord(slug: string) {
 // A SIGNED session is read by the coach's form until it picks the image up —
 // seconds in the hall, hours for a link sent by message (the form keeps
 // watching its link, src/App.tsx sigPending) — and the image then lives in
-// the form. It used to stay
-// readable forever: a slug found later in a chat history (the link goes out
-// through the share sheet) handed out the handwritten signature for good. A
-// week covers a coach whose phone was offline when the referee signed.
+// the form. It used to stay readable forever: a slug found later in a chat
+// history (the link goes out through the share sheet) handed out the
+// handwritten signature for good. A week covers a coach whose phone was
+// offline when the referee signed.
 const SIGNATURE_SIGNED_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 d
 function isSignatureExpired(rec: AnyRecord): boolean {
   const created = Date.parse(asText(rec.created));
@@ -14035,7 +14033,7 @@ async function runReportNudges(): Promise<{ sent: number; open: number; suppress
     const age = now - matchEndedAt(kickoff);
     if (age < NUDGE_DAY_MS) continue;
     const id = String(game.id);
-    const last = Number(sentMap[id] ?? 0) || 0;
+    const last = Number(sentMap[id]) || 0;
     if (nudgeStep(age) > 0) next[id] = last;
     open += 1;
     const step = dueNudgeStep(age, last);

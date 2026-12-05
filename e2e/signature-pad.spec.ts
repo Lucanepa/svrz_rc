@@ -791,6 +791,9 @@ test('a link signed after the dialog closed lands on its form, and Sign again ke
   signed = true;
   await expect(refereeSig(page)).toHaveAttribute('src', PHONE, { timeout: 15000 });
   await expect(page.getByText(/^(Signature taken from the phone\.|Unterschrift vom Handy übernommen\.)$/)).toBeVisible();
+  // Taken once: the referee's link is forgotten, not applied again every tick
+  // (the role's space in the key split it in two, 05.12.2026).
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('svrz_sig_pending'))).toBe('{}');
 });
 
 test('a signature made on the phone closes the dialog, says so, and drops the half-drawn one here', async ({ page }) => {

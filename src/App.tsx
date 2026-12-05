@@ -5107,12 +5107,13 @@ export default function App() {
    *  wrapper that goes inert with it; it is locked by the same three facts,
    *  plus a filed record being on screen. */
   const tipsLocked = formDisabled || (!!openFeedbackId && !reopenedId);
-  /** The phone links (sigPending) of the form on screen, as `key=slug`, while it
+  /** The phone links (sigPending) of the form on screen, as `key=slug` lines
+   *  (not spaces: a referee key holds the role, "1. SR"), while it
    *  can still take ink. A form left, switched or locked stops the watch below,
    *  and its links wait for the form to be open again. */
   const sigWatch = feedbackSubView === 'feedbackForm' && selectedGameId && !tipsLocked
     ? [sigDraftKey(selectedGameId, formData.role, 'referee'), sigDraftKey(selectedGameId, formData.role, 'rc')]
-      .filter((k) => sigPending[k]).map((k) => `${k}=${sigPending[k].slug}`).join(' ')
+      .filter((k) => sigPending[k]).map((k) => `${k}=${sigPending[k].slug}`).join('\n')
     : '';
   const sigDialogKey = sigModalOpen && sigFor ? sigFor.key : '';
   useEffect(() => {
@@ -5129,7 +5130,7 @@ export default function App() {
       try { await checkOnce(); } finally { busy = false; }
     };
     const checkOnce = async () => {
-      for (const pair of sigWatch.split(' ')) {
+      for (const pair of sigWatch.split('\n')) {
         const [key, slug] = pair.split('=');
         let sess: Awaited<ReturnType<typeof getSignatureSession>>;
         try { sess = await getSignatureSession(slug); }

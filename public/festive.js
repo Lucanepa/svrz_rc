@@ -56,6 +56,9 @@
     if (q) sessionStorage.setItem(SITE.key + '-holiday-preview', q);
     preview = q || sessionStorage.getItem(SITE.key + '-holiday-preview');
   } catch (e) { /* storage blocked */ }
+  // Not by date on localhost: the e2e suite runs there, and its locator('canvas')
+  // would also find the snow. A ?holiday= preview still works.
+  if (!preview && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   var today = preview === 'off' ? { theme: null, greeting: null }
     : THEMES.indexOf(preview) >= 0 ? { theme: preview, greeting: preview } : holidayFor(new Date());
   if (!today.theme) return;

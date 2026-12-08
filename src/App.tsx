@@ -10022,7 +10022,7 @@ export default function App() {
                         className="shrink-0 normal-case font-medium px-2 py-0.5 border rounded border-emerald-300 hover:bg-emerald-100"
                       >
                         {showAllLevels
-                          ? (formData.lang === 'DE' ? 'Nur im Fokus' : 'In focus only')
+                          ? (formData.lang === 'DE' ? 'Nur Fokus zeigen' : 'Show focus only')
                           : (formData.lang === 'DE' ? 'Alle anzeigen' : 'Show all')}
                       </button>
                     </div>
@@ -10073,7 +10073,7 @@ export default function App() {
                               // kinds; the chip tells them apart. With it on,
                               // everything shown is in focus and a chip on
                               // every row would say nothing.
-                              focus: showAllLevels && inCoacheeFocus(viewCoachee, game.league || '', srRoles(game), anyRoleFor(game)),
+                              focus: showAllLevels && inNiveauFocus(viewCoachee, game.league || '', srRoles(game), anyRoleFor(game)),
                               action: eg ? (
                                 <div className="flex flex-wrap items-center gap-2">
                                   {!holder ? (

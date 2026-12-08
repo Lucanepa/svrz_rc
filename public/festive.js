@@ -11,7 +11,7 @@
  *   halloween  31. Oct                 bats, cobweb  greeting
  *
  * ?holiday=<theme>|off previews a look for the tab session. Effects never take a
- * tap (pointer-events: none) and stay off for reduced motion.
+ * tap (pointer-events: none) and stand still for reduced motion.
  */
 (function () {
   'use strict';
@@ -56,9 +56,10 @@
     if (q) sessionStorage.setItem(SITE.key + '-holiday-preview', q);
     preview = q || sessionStorage.getItem(SITE.key + '-holiday-preview');
   } catch (e) { /* storage blocked */ }
-  // Not by date on localhost: the e2e suite runs there, and its locator('canvas')
-  // would also find the snow. A ?holiday= preview still works.
-  if (!preview && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
+  // Not by date on the local dev/e2e server (its locator('canvas') would also find
+  // the snow). Only with a port: the installed apps run on a port-less localhost.
+  // A ?holiday= preview still works.
+  if (!preview && location.port && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   var today = preview === 'off' ? { theme: null, greeting: null }
     : THEMES.indexOf(preview) >= 0 ? { theme: preview, greeting: preview } : holidayFor(new Date());
   if (!today.theme) return;
@@ -214,7 +215,7 @@
 
   function effects() {
     var make = MAKERS[theme];
-    if (!make || reduce) return;
+    if (!make) return;
     var c = document.createElement('canvas');
     c.className = 'festive-fx';
     c.setAttribute('aria-hidden', 'true');
@@ -223,9 +224,12 @@
     var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), w = 0, h = 0;
     function size() { w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size();
-    addEventListener('resize', size);
     var step = make(w, h);
-    (function run(t) { ctx.clearRect(0, 0, w, h); step(ctx, w, h, t || 0); requestAnimationFrame(run); })();
+    function frame(t) { ctx.clearRect(0, 0, w, h); step(ctx, w, h, t || 0); }
+    // Reduced motion (also Windows with animation effects off): one still frame.
+    addEventListener('resize', function () { size(); if (reduce) frame(0); });
+    if (reduce) frame(0);
+    else (function run(t) { frame(t); requestAnimationFrame(run); })();
   }
 
   function start() {

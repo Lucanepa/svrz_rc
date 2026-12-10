@@ -4,6 +4,9 @@
   "type": "module",
   "description": "The Prisma CLI (migrations, client generation, Studio), kept out of the app's own dependencies: it ships Prisma Studio, whose React types would change how the frontend type-checks.",
   "dependencies": {
-    "prisma": "~7.10.0"
+    "prisma": "~7.10.1"
+  },
+  "overrides": {
+    "effect": "^3.22.6"
   }
 }

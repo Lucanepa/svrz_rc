@@ -5,7 +5,7 @@ import { assertDatabase } from './db/client.ts';
 import { readStoredFile } from './db/files.ts';
 import dotenv from 'dotenv';
 import cron from 'node-cron';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import nodemailer from 'nodemailer';
 import helmet from 'helmet';
 import { createHash, createHmac, randomUUID, randomBytes, randomInt, timingSafeEqual, scryptSync } from 'node:crypto';

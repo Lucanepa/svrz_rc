@@ -53,21 +53,21 @@ function record(id: string, matchNo: string, teams: [string, string]) {
 
 const FILED = record('fb-filed', '2345678', ['VBC Filed', 'TV Filed']);
 
-async function openFiledRecord(page: Page) {
+async function openFiledRecord(page: Page, records = [FILED]) {
   await stubSignedInApp(page);
-  await page.route('**/api/coachees/*/feedbacks', (r) => r.fulfill({ json: [FILED] }));
+  await page.route('**/api/coachees/*/feedbacks', (r) => r.fulfill({ json: records }));
   await page.route(/\/api\/rc-overview\?/, (r) => r.fulfill({
-    json: [{ id: RC.id, fullName: RC.name, done: 1, outstanding: 0, planned: 0 }],
+    json: [{ id: RC.id, fullName: RC.name, done: records.length, outstanding: 0, planned: 0 }],
   }));
   await page.route(/\/api\/rc-overview\/[^/]+\/coachees/, (r) => r.fulfill({
     json: [{
       coacheeId: COACHEE.id, coacheeName: COACHEE.full_name,
-      doneFeedbacks: [{
-        feedbackId: FILED.id, gameId: FILED.expand.game.id, matchNo: FILED.expand.game.match_no,
-        gameDate: FILED.expand.game.match_date, league: '3L', teams: 'VBC Filed vs TV Filed',
-        role: '1. SR', submittedAt: FILED.submitted_at, result: '3:0',
+      doneFeedbacks: records.map((f) => ({
+        feedbackId: f.id, gameId: f.expand.game.id, matchNo: f.expand.game.match_no,
+        gameDate: f.expand.game.match_date, league: '3L', teams: f.feedback_json.meta.mannschaften,
+        role: '1. SR', submittedAt: f.submitted_at, result: '3:0',
         hasPresidentNote: true, needsPresidentNote: true,
-      }],
+      })),
       outstandingGames: [], plannedGames: [],
     }],
   }));
@@ -133,6 +133,22 @@ test('reopening makes it a form again, and sending replaces the record it came f
   // updates that one instead of refusing a second report for a closed role.
   expect(posted[0].replaceId).toBe(FILED.id);
   expect(posted[0].role).toBe('1. SR');
+});
+
+test('reopening one report leaves the others filed', async ({ page }) => {
+  // 12.12: three reports of one evening; one was reopened, then every
+  // report he opened after it came up editable.
+  const OTHER = record('fb-other', '3456789', ['VBC Other', 'TV Other']);
+  await openFiledRecord(page, [FILED, OTHER]);
+
+  await page.getByTestId('reopen-observation').click();
+  await expect(tipsBox(page)).toBeEnabled();
+
+  await page.goBack();
+  await page.getByRole('button', { name: /VBC Other/ }).click();
+  await expect(page.getByText(/bereits beobachtet|already been observed/)).toBeVisible();
+  await expect(tipsBox(page)).toBeDisabled();
+  await expect(page.getByTestId('reopen-observation')).toBeVisible();
 });
 
 // ---------------------------------------------------------------------------

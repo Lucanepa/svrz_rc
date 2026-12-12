@@ -2546,9 +2546,6 @@ export default function App() {
     // from today's game record would show a since-corrected score and a level
     // the coachee has since been promoted to — and "PDF herunterladen" would
     // then produce a document that disagrees with the one the coachee received.
-    if (openFeedbackId) {
-      return;
-    }
     const srName = getRefereeForRole(selectedGame, formData.role);
     // The coachee on the observed slot, by the id the server resolved for the
     // game's season (SV number first — so VolleyManager's "Kevin León Peña de
@@ -2566,7 +2563,13 @@ export default function App() {
     const otherId = roster.idOnSlot(selectedGame, otherRole);
     const navigatedFrom = coachees.find((c) => c.id === selectedCoacheeId);
     const coachee = onSlot ?? (navigatedFrom && navigatedFrom.id !== otherId ? navigatedFrom : undefined);
+    // Set for a filed record too: the send dialog and a reopened send name
+    // this person, and returning before this kept the last fresh form's
+    // referee (12.12: one referee's report offered to go to another).
     setObservedCoacheeId(coachee?.id ?? '');
+    if (openFeedbackId) {
+      return;
+    }
     const has2SR = !!selectedGame.secondReferee;
     setFormData((prev) => ({
       ...prev,
@@ -3771,6 +3774,7 @@ export default function App() {
     // A game picked from the list is a form to fill, not a filed record — any
     // note editor belonging to a previously opened observation goes away.
     setOpenFeedbackId(null);
+    setReopenedId('');
     setOpenFeedbackMine(false);
     setFeedbackSubView('feedbackForm');
 
@@ -3981,6 +3985,9 @@ export default function App() {
     // 19.11.2026 the server sends the whole form (`colleague`), which opens
     // read-only like any filed report that is not the coach's own.
     if (record.redacted) return;
+    // Reopening is for ONE record: left set, every report opened after it
+    // came up editable (12.12).
+    setReopenedId('');
     setOpenFeedbackId(record.id || null);
     // The server's rcRefMatches, verbatim (isMyRecord): the id when the record
     // has one, a known other id is a no, the folded name for the rest. Name
@@ -5678,7 +5685,7 @@ export default function App() {
     setSelectedCoacheeId(live.coacheeId);
     setSelectedCoacheeName(live.coacheeName);
     setSelectedCoacheeLevel(live.coacheeLevel);
-    setOpenFeedbackId(null); setOpenFeedbackMine(false); setFeedbackLocked(false);
+    setOpenFeedbackId(null); setOpenFeedbackMine(false); setFeedbackLocked(false); setReopenedId('');
     setResultUnlocked(live.resultUnlocked);
     setObservationTarget(target);
     setFormData(formDataFromDraft(live, has2SR));

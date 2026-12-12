@@ -7313,7 +7313,12 @@ export default function App() {
                   again (e.g. after a new season's games came in). */}
               {rcAuth.rcName && !isDemoMode() && (
                 <button
-                  onClick={() => { if (!isOffline && !offlineChecking) void runOfflineReadyCheck(); }}
+                  onClick={() => {
+                    if (isOffline || offlineChecking) return;
+                    // No worker in control of this page (e.g. after a hard reload): only a normal reload fixes that, a re-check cannot.
+                    if (offlineReport?.items.some((i) => i.key === 'sw' && !i.ok) && 'serviceWorker' in navigator) { window.location.reload(); return; }
+                    void runOfflineReadyCheck();
+                  }}
                   disabled={isOffline && !offlineReport}
                   className="w-full min-h-12 inline-flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer disabled:cursor-default"
                   title={formData.lang === 'DE'
@@ -7328,7 +7333,9 @@ export default function App() {
                       ? (formData.lang === 'DE' ? 'Wird geladen…' : 'Loading…')
                       : offlineReport?.ok
                         ? (formData.lang === 'DE' ? 'Bereit' : 'Ready')
-                        : offlineReport
+                        : offlineReport?.items.some((i) => i.key === 'sw' && !i.ok)
+                          ? (formData.lang === 'DE' ? 'Neu laden, antippen' : 'Reload, tap')
+                          : offlineReport
                           ? (formData.lang === 'DE' ? 'Unvollständig, antippen' : 'Incomplete, tap')
                           : (formData.lang === 'DE' ? 'Jetzt laden' : 'Load now')}
                   </span>

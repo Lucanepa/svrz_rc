@@ -97,7 +97,7 @@ import { richToPlain, richToDisplayHtml, sanitizeRich, appendToRich } from './li
 import { outcomeLabel, srGoalLabel } from './lib/statsLabels';
 import { importFresh } from './lib/freshImport';
 import StaleBuildNotice from './components/StaleBuildNotice';
-import { NotebookPen, BarChart3, Signature } from 'lucide-react';
+import { NotebookPen, BarChart3, Signature, Sparkles } from 'lucide-react';
 import NotebookSheet, { type InsertContext } from './components/NotebookSheet';
 import { CameraOption, ClipAutoImport, cameraSupported } from './components/NotebookClips';
 import { RichSurface, RichToolbar, RichView, appendBullet, appendCheck, markSelectedLines } from './components/RichText';
@@ -1379,6 +1379,11 @@ export default function App() {
   // stays out of the URL scheme.
   const [feedbackSubView, setFeedbackSubView] = useState<FeedbackSubView>(initialRoute.subView);
   const [listTab, setListTab] = useState<AppRoute['listTab']>(() => landingTab(initialRoute.listTab));
+  // Holiday effects (public/festive.js) show on Home only, unless switched off in Options on this device.
+  const [festiveOff, setFestiveOff] = useState(() => { try { return localStorage.getItem('svrz-festive-off') === '1'; } catch { return false; } });
+  useEffect(() => {
+    document.body.dataset.festive = feedbackSubView === 'coachees' && listTab === 'home' && !festiveOff ? 'on' : '';
+  }, [feedbackSubView, listTab, festiveOff]);
   // `doneList` powers the "already observed" list at the bottom of Home; each
   // entry keeps its coachee id so the row can open the filed feedback, and the
   // record's own id and match number when the server sent them (an older one
@@ -7284,6 +7289,23 @@ export default function App() {
                   <Signature size={18} />
                   <span className="flex-1 text-left">{formData.lang === 'DE' ? 'Unterschrift merken' : 'Remember my signature'}</span>
                   <span className="text-xs font-semibold text-stone-500">{savedRcSig.enabled ? (formData.lang === 'DE' ? 'An' : 'On') : (formData.lang === 'DE' ? 'Aus' : 'Off')}</span>
+                </button>
+              )}
+              {(window as { svrzFestive?: string }).svrzFestive && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const off = !festiveOff;
+                    try { if (off) localStorage.setItem('svrz-festive-off', '1'); else localStorage.removeItem('svrz-festive-off'); } catch { /* this visit only */ }
+                    setFestiveOff(off);
+                  }}
+                  aria-pressed={!festiveOff}
+                  data-testid="option-festive"
+                  className="w-full min-h-12 inline-flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                >
+                  <Sparkles size={18} />
+                  <span className="flex-1 text-left">{formData.lang === 'DE' ? 'Festtags-Animationen' : 'Holiday animations'}</span>
+                  <span className="text-xs font-semibold text-stone-500">{festiveOff ? (formData.lang === 'DE' ? 'Aus' : 'Off') : (formData.lang === 'DE' ? 'An' : 'On')}</span>
                 </button>
               )}
               {/* Whether this phone holds what the app needs with no signal.

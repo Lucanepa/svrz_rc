@@ -64,6 +64,9 @@
     : THEMES.indexOf(preview) >= 0 ? { theme: preview, greeting: preview } : holidayFor(new Date());
   if (!today.theme) return;
   var theme = today.theme;
+  // The app sets body[data-festive=on] on Home when the Options switch is on; this flag shows that switch.
+  window.svrzFestive = theme;
+  function shown() { return document.body.dataset.festive === 'on'; }
 
   var TEXT = {
     de: {
@@ -97,6 +100,7 @@
   var css = document.createElement('style');
   css.textContent =
     '.festive-fx{position:fixed;pointer-events:none;z-index:999}' +
+    'body:not([data-festive=on]) .festive-fx{display:none}' +
     '.festive-bar{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-size:.9rem;padding:8px 48px;position:relative;text-align:center}' +
     '.festive-bar b{font-weight:700}' +
     '.festive-bar button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer;opacity:.85}' +
@@ -229,7 +233,7 @@
     // Reduced motion (also Windows with animation effects off): one still frame.
     addEventListener('resize', function () { size(); if (reduce) frame(0); });
     if (reduce) frame(0);
-    else (function run(t) { frame(t); requestAnimationFrame(run); })();
+    else (function run(t) { if (shown()) frame(t); requestAnimationFrame(run); })();
   }
 
   function start() {

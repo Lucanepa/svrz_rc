@@ -1381,9 +1381,6 @@ export default function App() {
   const [listTab, setListTab] = useState<AppRoute['listTab']>(() => landingTab(initialRoute.listTab));
   // Holiday effects (public/festive.js) show on Home only, unless switched off in Options on this device.
   const [festiveOff, setFestiveOff] = useState(() => { try { return localStorage.getItem('svrz-festive-off') === '1'; } catch { return false; } });
-  useEffect(() => {
-    document.body.dataset.festive = feedbackSubView === 'coachees' && listTab === 'home' && !festiveOff ? 'on' : '';
-  }, [feedbackSubView, listTab, festiveOff]);
   // `doneList` powers the "already observed" list at the bottom of Home; each
   // entry keeps its coachee id so the row can open the filed feedback, and the
   // record's own id and match number when the server sent them (an older one
@@ -1894,6 +1891,9 @@ export default function App() {
   // React only mirrors what it emits. Owner from a ref, so the flushes that
   // run on pagehide read the LIVE identity, never the one a render captured.
   const [padOpen, setPadOpen] = useState(false);
+  useEffect(() => {
+    document.body.dataset.festive = feedbackSubView === 'coachees' && listTab === 'home' && !padOpen && !festiveOff ? 'on' : '';
+  }, [feedbackSubView, listTab, padOpen, festiveOff]);
   // The Options sheet behind the bottom nav (language, admin, calendar, log out, Load draft).
   const [optionsOpen, setOptionsOpen] = useState(false);
   /** The coach's own signature, kept by the server from their last filed

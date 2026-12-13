@@ -80,7 +80,6 @@ ReleaseDate: $date
 AppsAndFeaturesEntries:
 - DisplayName: SVRZ RC
   Publisher: Luca Canepa
-  DisplayVersion: $version
   ProductCode: SVRZ RC
 InstallationMetadata:
   DefaultInstallLocation: '%LocalAppData%\SVRZ RC'
@@ -106,6 +105,7 @@ PackageName: SVRZ Referee Coaching
 PackageUrl: https://svrz-rc.openvolley.app
 License: MIT
 LicenseUrl: https://github.com/$REPO/blob/main/LICENSE
+PrivacyUrl: https://www.svrz.ch/datenschutzerklaerung
 ShortDescription: Referee coaching app of Swiss Volley Region Zürich
 Description: 'The app of the referee coaches of Swiss Volley Region Zürich: take games to observe, fill in the observation form at the hall, sign it and send the report, with or without network. Signing in needs an account from the SVRZ referee commission.'
 Moniker: svrz-rc

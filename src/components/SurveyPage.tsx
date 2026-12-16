@@ -85,7 +85,7 @@ export default function SurveyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-stone-100 flex flex-col items-center p-4">
+    <div className="min-h-dvh bg-gradient-to-b from-stone-50 to-stone-100 flex flex-col items-center p-4">
       <div className="w-full max-w-xl mt-6 mb-10">
         <div className="flex flex-col items-center mb-5">
           <SvrzLogo className="h-9 w-auto" />

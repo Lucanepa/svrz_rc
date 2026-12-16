@@ -145,7 +145,7 @@ export default function GuidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-stone-100">
+    <div className="min-h-dvh bg-gradient-to-b from-stone-50 to-stone-100">
       <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
         <header className="flex items-start justify-between gap-4 mb-8">
           <div className="min-w-0">

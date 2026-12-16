@@ -14,6 +14,22 @@
   /* Layered, soft elevation tuned for the warm stone surface */
   --shadow-card: 0 1px 2px -1px rgb(28 25 23 / 0.06), 0 6px 20px -8px rgb(28 25 23 / 0.12);
   --shadow-card-lg: 0 2px 4px -2px rgb(28 25 23 / 0.08), 0 16px 40px -12px rgb(28 25 23 / 0.16);
+
+  /* Motion tokens. Strong ease-out for things entering or answering a tap,
+     ease-in-out for moves that stay on screen, drawer curve for sheets. No
+     overshoot anywhere: this is a work tool, not a toy. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Every Tailwind transition-* utility picks these up. */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* transition-colors also carries `scale`, so the press feedback below eases
+   back out instead of snapping. */
+.transition-colors {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, scale;
 }
 
 @layer base {
@@ -38,6 +54,36 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--color-stone-100);
     color: var(--color-stone-800);
+  }
+
+  /* Press feedback: 0.97 over 150 ms. `scale` is its own property, so it never
+     fights a button's transform. Opt out with data-no-press. */
+  button:not(:disabled):not([data-no-press]):active,
+  [role="button"]:not([aria-disabled="true"]):not([data-no-press]):active {
+    scale: 0.97;
+  }
+  button, [role="button"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-out-strong);
+  }
+
+  /* Visible keyboard focus for everything that has no focus style of its own
+     (inputs keep their ring). :where() keeps it at zero specificity. */
+  :where(button, a[href], summary, [role="button"], [role="tab"], [role="menuitem"], [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* Headlines balance their lines, body copy avoids orphans. */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+
+  /* Numbers line up in tables and timestamps. */
+  td, th, time, output { font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):active, [role="button"]:active { scale: 1; }
   }
 
   ::selection {
@@ -187,3 +233,33 @@
   user-select: none;
 }
 .pdf-text-layer.selecting .endOfContent { top: 0; }
+
+/* ── Calm enter/exit motion ────────────────────────────────────────────
+   Enter <= 200 ms, exit <= 150 ms, ease-out, no overshoot. Menus and popovers
+   grow from the corner nearest their trigger. */
+@keyframes svrz-menu-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes svrz-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes svrz-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes svrz-toast-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(4px); } }
+
+.anim-menu { transform-origin: top left; animation: svrz-menu-in 200ms var(--ease-out-strong); }
+.anim-dialog { animation: svrz-menu-in 200ms var(--ease-out-strong); }
+.anim-backdrop { animation: svrz-fade-in 200ms var(--ease-out-strong); }
+.anim-toast-in { animation: svrz-toast-in 200ms var(--ease-out-strong); }
+.anim-toast-out { animation: svrz-toast-out 150ms var(--ease-out-strong) forwards; }
+
+/* A fade at the scrolling edges of a strip, so cut-off content reads as
+   scrollable rather than clipped. */
+.scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+}
+.scroll-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-menu, .anim-dialog, .anim-toast-in { animation: none; }
+  .anim-backdrop { animation: none; }
+  .anim-toast-out { animation-duration: 1ms; }
+  html { scroll-behavior: auto; }
+}

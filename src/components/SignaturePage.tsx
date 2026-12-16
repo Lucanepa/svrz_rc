@@ -49,7 +49,7 @@ export default function SignaturePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-stone-100 flex flex-col items-center p-4">
+    <div className="min-h-dvh bg-gradient-to-b from-stone-50 to-stone-100 flex flex-col items-center p-4">
       <div className="w-full max-w-md sm:max-w-2xl mt-6">
         <div className="flex flex-col items-center mb-5"><SvrzLogo className="h-9 w-auto" /><p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400 mt-3">Unterschrift / Signature</p></div>
         <div className="bg-white rounded-2xl shadow-card border border-stone-200/70 p-5">

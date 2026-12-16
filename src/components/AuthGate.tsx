@@ -669,7 +669,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
     // branded spinner rather than a bare grey ring that reads as "nothing is
     // happening".
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-stone-50 to-stone-100">
+      <div className="min-h-dvh flex items-center justify-center bg-gradient-to-b from-stone-50 to-stone-100">
         <AppSpinner label={t.loading} />
       </div>
     );
@@ -684,7 +684,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
 
   if (probeFailed) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-stone-100 via-stone-50 to-stone-100 flex items-center justify-center p-4">
+      <div className="min-h-dvh bg-gradient-to-br from-stone-100 via-stone-50 to-stone-100 flex items-center justify-center p-4">
         <div className="w-full max-w-sm rounded-3xl border border-stone-200/70 bg-white p-8 text-center shadow-card-lg" data-testid="no-connection">
           <WifiOff className="mx-auto h-8 w-8 text-red-600" />
           <p className="mt-3 text-base font-semibold text-stone-900">{t.noServerTitle}</p>
@@ -756,7 +756,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-stone-100 via-stone-50 to-stone-100 flex items-center justify-center p-4">
+    <div className="min-h-dvh bg-gradient-to-br from-stone-100 via-stone-50 to-stone-100 flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="relative overflow-hidden bg-white rounded-3xl shadow-card-lg border border-stone-200/70 p-8">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-600 to-red-500" />

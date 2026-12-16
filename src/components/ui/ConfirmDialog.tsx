@@ -91,7 +91,7 @@ export default function ConfirmDialog() {
 
   return (
     <div
-      className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 no-print"
+      className="anim-backdrop fixed inset-0 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 no-print"
       onMouseDown={(e) => { pressedBackdrop.current = e.target === e.currentTarget; }}
       onClick={(e) => {
         if (e.target !== e.currentTarget || !pressedBackdrop.current) return;
@@ -110,7 +110,7 @@ export default function ConfirmDialog() {
         // is scroll-locked while this is open, so a panel taller than the viewport
         // — a long question as the title — would push the buttons out of reach
         // with nothing left to scroll.
-        className="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 max-h-[85vh] overflow-y-auto"
+        className="anim-dialog bg-white rounded-xl shadow-2xl w-full max-w-sm p-6 max-h-[85vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <h3 id={titleId} data-testid="confirm-title" className={cn('text-lg font-bold text-stone-900', hasMessage ? 'mb-3' : 'mb-6')}>

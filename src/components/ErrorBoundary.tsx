@@ -44,7 +44,7 @@ export default class ErrorBoundary extends Base {
     // Outside every screen's dictionary: the language that was on screen.
     const t = (de: string, en: string) => inUiLang(de, en);
     return (
-      <div className="min-h-screen flex items-center justify-center bg-stone-50 p-4">
+      <div className="min-h-dvh flex items-center justify-center bg-stone-50 p-4">
         <div className="w-full max-w-sm bg-white rounded-2xl border border-stone-200 shadow-sm p-6 text-center">
           <AlertTriangle className="h-8 w-8 text-red-600 mx-auto" />
           <h1 className="text-base font-semibold text-stone-900 mt-3">{t('Da ist etwas schiefgelaufen', 'Something went wrong')}</h1>

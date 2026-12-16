@@ -13,6 +13,13 @@ const ACCENT = {
 
 function ToastRow({ item }: { item: ToastItem }) {
   const [paused, setPaused] = useState(false);
+  // Leaves over 150 ms (shorter than it entered), then is removed. The state
+  // change itself is never held back for longer than that.
+  const [leaving, setLeaving] = useState(false);
+  const close = () => {
+    setLeaving(true);
+    window.setTimeout(() => dismissToast(item.id), 150);
+  };
   // Banked so that leaving the pointer restarts the remainder, not the whole
   // duration — hovering a toast to read it should not make it immortal either.
   const remainingRef = useRef(item.duration);
@@ -21,7 +28,7 @@ function ToastRow({ item }: { item: ToastItem }) {
   useEffect(() => {
     if (paused || item.duration <= 0) return;
     startedRef.current = Date.now();
-    const timer = window.setTimeout(() => dismissToast(item.id), Math.max(0, remainingRef.current));
+    const timer = window.setTimeout(close, Math.max(0, remainingRef.current));
     return () => {
       window.clearTimeout(timer);
       remainingRef.current = Math.max(0, remainingRef.current - (Date.now() - startedRef.current));
@@ -54,6 +61,7 @@ function ToastRow({ item }: { item: ToastItem }) {
         'pointer-events-none sm:pointer-events-auto w-full sm:w-auto sm:min-w-[15rem] max-w-sm bg-white rounded-xl shadow-lg',
         'border border-stone-200 border-l-4 flex items-start gap-2.5 py-3 pl-3 pr-2',
         accent.border,
+        leaving ? 'anim-toast-out' : 'anim-toast-in',
       )}
     >
       <Icon size={18} className={cn('shrink-0 mt-px', accent.icon)} />
@@ -62,7 +70,7 @@ function ToastRow({ item }: { item: ToastItem }) {
         type="button"
         data-testid="toast-dismiss"
         aria-label={item.lang === 'EN' ? 'Dismiss notification' : 'Meldung schliessen'}
-        onClick={() => dismissToast(item.id)}
+        onClick={close}
         className="pointer-events-auto shrink-0 h-10 w-10 sm:h-7 sm:w-7 -my-1.5 sm:my-0 inline-flex items-center justify-center rounded text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
       >
         <X size={14} />

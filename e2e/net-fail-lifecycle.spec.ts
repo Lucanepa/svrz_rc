@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { stubSignedInApp, openFeedbackForm, fillWholeForm, GAME, EDGE_PROBE_ROUTE } from './support/app';
+import { stubSignedInApp, openFeedbackForm, fillWholeForm, GAME, EDGE_PROBE_ROUTE, API_PROBE_ROUTE } from './support/app';
 import { LEAVE_GRACE_MS } from '../src/lib/logger';
 
 /**
@@ -246,4 +246,37 @@ test.describe('the outbox row', () => {
     await expect(page.getByText(`#${GAME.matchNo} · ${GAME.homeTeam} vs ${GAME.awayTeam} · 1. SR`, { exact: true })).toBeVisible();
     await expect(page.getByText(GAME.id, { exact: true })).toHaveCount(0);
   });
+});
+
+// ── Stale connection (16.12.2026) ─────────────────────────────────────────
+// A GET died in 133 ms without reaching the server, the edge probe said "up",
+// and it was mailed as an outage; ten seconds later everything worked.
+
+test('a read that dies once and works on the second try is not a failure', async ({ page }) => {
+  let calls = 0;
+  await page.route('**/api/flaky', (r) => (++calls === 1 ? r.abort() : r.fulfill({ json: { ok: true } })));
+  const status = await page.evaluate(async () => (await fetch('/api/flaky')).status);
+  expect(status).toBe(200);
+  expect(calls).toBe(2);
+  const evts = await page.evaluate(() => (window as unknown as { svrzLogs: () => Entry[] }).svrzLogs().map((e) => e.evt));
+  expect(evts).toContain('net.retry');
+  expect(evts.filter((e) => e.startsWith('net.fail'))).toEqual([]);
+});
+
+test('a write is never retried', async ({ page }) => {
+  let calls = 0;
+  await page.route('**/api/flaky-write', (r) => { calls++; return r.abort(); });
+  await page.evaluate(() => fetch('/api/flaky-write', { method: 'PUT', body: '{}' }).catch(() => {}));
+  expect(calls).toBe(1);
+});
+
+test('a read that fails twice while the API host answers a fresh connection is a warning', async ({ page }) => {
+  await page.route(API_PROBE_ROUTE, (r) => r.fulfill({ status: 200, contentType: 'text/plain', body: 'ok' }));
+  await failSlowly(page);
+  expect(await lastFailure(page)).toMatchObject({ lvl: 'warn', evt: 'net.fail.transient' });
+});
+
+test('a read that fails twice while the API host stays silent is still an outage', async ({ page }) => {
+  await failSlowly(page); // the API probe points at a closed port: no answer
+  expect(await lastFailure(page)).toMatchObject({ lvl: 'error', evt: 'net.fail' });
 });

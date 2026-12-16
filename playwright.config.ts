@@ -72,8 +72,10 @@ export default defineConfig({
     // The logger's edge probe goes to the live Cloudflare edge by default
     // (src/lib/logger.ts, EDGE_PROBE_URL). Same rule: a closed local port, so
     // an unstubbed probe reads "edge down" instead of reaching production.
-    // e2e/support/app.ts answers it for every spec that signs in.
-    env: { VITE_API_BASE_URL: '', DEV_API_TARGET: 'http://127.0.0.1:9', VITE_EDGE_PROBE_URL: 'http://127.0.0.1:9/edge-probe.txt' },
+    // e2e/support/app.ts answers it for every spec that signs in. The API probe
+    // (VITE_API_PROBE_URL) is the same closed port, so it reads "down" until a spec
+    // routes it.
+    env: { VITE_API_BASE_URL: '', DEV_API_TARGET: 'http://127.0.0.1:9', VITE_EDGE_PROBE_URL: 'http://127.0.0.1:9/edge-probe.txt', VITE_API_PROBE_URL: 'http://127.0.0.1:9/api/health' },
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 60000,

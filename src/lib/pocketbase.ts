@@ -1560,8 +1560,8 @@ export type PlanningCheck = { kind: PlanningCheckKind; games: PlanningBooking[];
 export type SeasonProgress = {
   season: number;
   coachees: { active: number; observed: number; booked: number; waiting: number; furtherWanted: number };
-  visits: { done: number; planned: number; goal: number };
-  byMonth: { month: string; done: number; planned: number }[];
+  visits: { done: number; observed: number; planned: number; goal: number };
+  byMonth: { month: string; done: number; observed: number; planned: number }[];
   byGroup: { group: string; active: number; observed: number }[];
   lastGameDate: string;
   daysLeft: number | null;
@@ -1573,8 +1573,8 @@ export async function getSeasonProgress(season: number): Promise<SeasonProgress>
     return {
       season,
       coachees: { active: 24, observed: 9, booked: 11, waiting: 4, furtherWanted: 2 },
-      visits: { done: 11, planned: 13, goal: 60 },
-      byMonth: [{ month: `${season}-09`, done: 4, planned: 0 }, { month: `${season}-10`, done: 7, planned: 5 }, { month: `${season}-11`, done: 0, planned: 6 }, { month: `${season}-12`, done: 0, planned: 2 }],
+      visits: { done: 11, observed: 2, planned: 11, goal: 60 },
+      byMonth: [{ month: `${season}-09`, done: 4, observed: 0, planned: 0 }, { month: `${season}-10`, done: 7, observed: 2, planned: 3 }, { month: `${season}-11`, done: 0, observed: 0, planned: 6 }, { month: `${season}-12`, done: 0, observed: 0, planned: 2 }],
       byGroup: [{ group: 'Beförderung?', active: 8, observed: 4 }, { group: 'Varia', active: 10, observed: 3 }, { group: 'Neu-SR', active: 6, observed: 2 }],
       lastGameDate: `${season + 1}-04-25T18:00:00.000Z`,
       daysLeft: 180,

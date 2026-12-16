@@ -227,10 +227,10 @@ export function computePlanning(input: {
 export type SeasonProgress = {
   season: number;
   coachees: { active: number; observed: number; booked: number; waiting: number; furtherWanted: number };
-  /** Observations: filed reports, open bookings, and the coaches' Pensum summed. */
-  visits: { done: number; planned: number; goal: number };
+  /** done = report filed; observed = game played, report still open; planned = taken, game still to come; goal = the coaches' Pensum summed. */
+  visits: { done: number; observed: number; planned: number; goal: number };
   /** Per month of the season, filed and booked observations by game date. */
-  byMonth: { month: string; done: number; planned: number }[];
+  byMonth: { month: string; done: number; observed: number; planned: number }[];
   /** Coverage per group: active coachees, and how many have been observed. */
   byGroup: { group: string; active: number; observed: number }[];
   /** The last fixture of the season on the list, and the days until it. */
@@ -243,10 +243,10 @@ export function seasonProgress(report: PlanningReport, games: PlanningGameInput[
   // The Zürich month: a 23:30 kick-off on the last day is that month's game,
   // not the next one's, whatever the UTC date says.
   const monthOf = (date: string) => dayKey(date).slice(0, 7);
-  const months = new Map<string, { done: number; planned: number }>();
-  const bump = (month: string, key: 'done' | 'planned') => {
+  const months = new Map<string, { done: number; observed: number; planned: number }>();
+  const bump = (month: string, key: 'done' | 'observed' | 'planned') => {
     if (!month) return;
-    const m = months.get(month) ?? { done: 0, planned: 0 };
+    const m = months.get(month) ?? { done: 0, observed: 0, planned: 0 };
     m[key] += 1;
     months.set(month, m);
   };
@@ -255,8 +255,12 @@ export function seasonProgress(report: PlanningReport, games: PlanningGameInput[
     for (let i = 0; i < g.feedbackRoles.length; i += 1) { done += 1; bump(monthOf(g.date), 'done'); }
   }
   let planned = 0;
+  let observed = 0;
   for (const c of report.coachees) {
-    for (const b of c.bookings) { planned += 1; bump(monthOf(b.date), 'planned'); }
+    for (const b of c.bookings) {
+      // A taken game whose date has passed was observed; only the report is open.
+      if (b.date < now) { observed += 1; bump(monthOf(b.date), 'observed'); } else { planned += 1; bump(monthOf(b.date), 'planned'); }
+    }
   }
   const groups = new Map<string, { active: number; observed: number }>();
   for (const c of active) {
@@ -279,7 +283,7 @@ export function seasonProgress(report: PlanningReport, games: PlanningGameInput[
       waiting: active.filter((c) => c.status === 'needs-visit').length,
       furtherWanted: active.filter((c) => c.status === 'further-wanted').length,
     },
-    visits: { done, planned, goal },
+    visits: { done, observed, planned, goal },
     byMonth: [...months.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([month, m]) => ({ month, ...m })),
     byGroup: [...groups.entries()].sort((a, b) => b[1].active - a[1].active || a[0].localeCompare(b[0], 'de')).map(([group, g]) => ({ group, ...g })),
     lastGameDate,

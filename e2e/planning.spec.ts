@@ -150,13 +150,15 @@ test('the season in numbers: filed and booked by Zürich month, coverage per gro
   const games = [
     // Filed on the last evening of September, 23:30 in Zürich — 21:30 UTC.
     game({ id: 'f', matchNo: '1', rc: 'Anna', date: '2026-09-30T21:30:00.000Z', closedRoles: ['1. SR'], feedbackRoles: ['1. SR'], slots: [{ role: '1. SR', name: 'A', coacheeId: 'a' }, { role: '2. SR', name: '', coacheeId: '' }] }),
+    // Played before NOW, report not filed: observed, not planned.
+    game({ id: 'o', matchNo: '4', rc: 'Cleo', date: '2026-10-10T18:00:00.000Z', slots: [{ role: '1. SR', name: 'B', coacheeId: 'b' }, { role: '2. SR', name: '', coacheeId: '' }] }),
     game({ id: 'p', matchNo: '2', rc: 'Beat', date: '2026-11-03T19:00:00.000Z', slots: [{ role: '1. SR', name: 'B', coacheeId: 'b' }, { role: '2. SR', name: '', coacheeId: '' }] }),
     game({ id: 'last', matchNo: '3', date: '2027-04-10T18:00:00.000Z', slots: [{ role: '1. SR', name: 'X', coacheeId: '' }, { role: '2. SR', name: '', coacheeId: '' }] }),
   ];
   const p = seasonProgress(plan(coachees, games), games, 20, NOW);
-  expect(p.visits).toEqual({ done: 1, planned: 1, goal: 20 });
+  expect(p.visits).toEqual({ done: 1, observed: 1, planned: 1, goal: 20 });
   expect(p.coachees).toEqual({ active: 2, observed: 1, booked: 1, waiting: 0, furtherWanted: 0 });
-  expect(p.byMonth).toEqual([{ month: '2026-09', done: 1, planned: 0 }, { month: '2026-11', done: 0, planned: 1 }]);
+  expect(p.byMonth).toEqual([{ month: '2026-09', done: 1, observed: 0, planned: 0 }, { month: '2026-10', done: 0, observed: 1, planned: 0 }, { month: '2026-11', done: 0, observed: 0, planned: 1 }]);
   // The inactive coachee is nobody's coverage.
   expect(p.byGroup).toEqual([{ group: 'Varia', active: 2, observed: 1 }]);
   expect(p.lastGameDate).toBe('2027-04-10T18:00:00.000Z');
@@ -169,8 +171,8 @@ test('every coach has a Saison tab of its own, and Home is unchanged', async ({ 
   const progress = {
     season: 2026,
     coachees: { active: 40, observed: 12, booked: 20, waiting: 8, furtherWanted: 3 },
-    visits: { done: 14, planned: 22, goal: 120 },
-    byMonth: [{ month: '2026-09', done: 6, planned: 0 }, { month: '2026-10', done: 8, planned: 10 }],
+    visits: { done: 14, observed: 3, planned: 19, goal: 120 },
+    byMonth: [{ month: '2026-09', done: 6, observed: 0, planned: 0 }, { month: '2026-10', done: 8, observed: 3, planned: 7 }],
     byGroup: [{ group: 'Varia', active: 20, observed: 6 }],
     lastGameDate: '2027-04-10T18:00:00.000Z',
     daysLeft: 192,

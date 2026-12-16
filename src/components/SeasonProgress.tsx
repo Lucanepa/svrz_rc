@@ -15,22 +15,22 @@ type Lang = 'DE' | 'EN';
 
 const STR = {
   DE: {
-    visits: 'Beobachtungen', of: (goal: number) => `von ${fmtInt(goal)} (Pensum aller RCs)`,
-    planned: 'Geplant', plannedSub: 'übernommen, Bericht offen',
+    visits: 'Abgegeben', of: (goal: number) => `von ${fmtInt(goal)} (Pensum aller RCs)`,
+    planned: 'Geplant', plannedSub: 'übernommen, Spiel steht noch an', plannedSubOpen: (n: number) => `${fmtInt(n)} beobachtet, Bericht offen`,
     covered: 'Coachees beobachtet', coveredSub: (n: number) => `von ${fmtInt(n)} aktiven`,
     waiting: 'Noch ohne Besuch', waitingSub: (n: number) => (n ? `${fmtInt(n)} mit weiterem Besuch gewünscht` : 'und nicht gebucht'),
     left: 'Tage bis Saisonende', leftSub: (d: string) => (d ? `letztes Spiel ${d}` : ''),
-    byMonth: 'Pro Monat', done: 'Beobachtet', booked: 'Geplant',
+    byMonth: 'Pro Monat', done: 'Abgegeben', seen: 'Beobachtet', booked: 'Geplant',
     byGroup: 'Beobachtet pro Gruppe', noGroup: 'ohne Gruppe',
     fail: 'Die Saison konnte nicht geladen werden.',
   },
   EN: {
-    visits: 'Observations', of: (goal: number) => `of ${fmtInt(goal)} (all coaches' targets)`,
-    planned: 'Planned', plannedSub: 'taken, report open',
+    visits: 'Filed', of: (goal: number) => `of ${fmtInt(goal)} (all coaches' targets)`,
+    planned: 'Planned', plannedSub: 'taken, game still to come', plannedSubOpen: (n: number) => `${fmtInt(n)} observed, report open`,
     covered: 'Coachees observed', coveredSub: (n: number) => `of ${fmtInt(n)} active`,
     waiting: 'No visit yet', waitingSub: (n: number) => (n ? `${fmtInt(n)} with a further visit wanted` : 'and not booked'),
     left: 'Days to season end', leftSub: (d: string) => (d ? `last game ${d}` : ''),
-    byMonth: 'Per month', done: 'Observed', booked: 'Planned',
+    byMonth: 'Per month', done: 'Filed', seen: 'Observed', booked: 'Planned',
     byGroup: 'Observed per group', noGroup: 'no group',
     fail: 'Could not load the season.',
   },
@@ -45,7 +45,7 @@ export function SeasonProgressView({ progress, lang, compact }: { progress: Seas
     <div className="space-y-4" data-testid="season-progress">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
         <StatTile hero label={L.visits} value={fmtInt(p.visits.done)} sub={p.visits.goal > 0 ? `${L.of(p.visits.goal)} · ${pct(p.visits.done, p.visits.goal)}` : undefined} />
-        <StatTile label={L.planned} value={fmtInt(p.visits.planned)} sub={L.plannedSub} />
+        <StatTile label={L.planned} value={fmtInt(p.visits.planned)} sub={p.visits.observed > 0 ? L.plannedSubOpen(p.visits.observed) : L.plannedSub} />
         <StatTile label={L.covered} value={pct(p.coachees.observed, p.coachees.active)} sub={`${fmtInt(p.coachees.observed)} ${L.coveredSub(p.coachees.active)}`} />
         {compact
           ? <StatTile label={L.waiting} value={fmtInt(p.coachees.waiting)} sub={L.waitingSub(p.coachees.furtherWanted)} />
@@ -57,10 +57,10 @@ export function SeasonProgressView({ progress, lang, compact }: { progress: Seas
             <section>
               <h3 className="text-sm font-semibold text-stone-800 mb-1">{L.byMonth}</h3>
               <ColumnChart
-                series={[L.done, L.booked]}
+                series={[L.done, L.seen, L.booked]}
                 slotWidth={40}
                 height={160}
-                data={p.byMonth.map((m) => ({ key: m.month, label: monthLabel(m.month, lang), values: [m.done, m.planned], hint: `${monthLabel(m.month, lang)} ${m.month.slice(0, 4)}` }))}
+                data={p.byMonth.map((m) => ({ key: m.month, label: monthLabel(m.month, lang), values: [m.done, m.observed, m.planned], hint: `${monthLabel(m.month, lang)} ${m.month.slice(0, 4)}` }))}
               />
             </section>
           )}

@@ -571,6 +571,47 @@ function probeEdge(): Promise<EdgeState> {
   return result;
 }
 
+/** The same question about the API host itself. The edge probe above goes to
+ *  svrz-rc.openvolley.app, a different host with its own connection, so it can
+ *  answer while the phone's connection to svrz-rc-api.openvolley.app is a dead
+ *  socket. 16.12.2026: a GET failed in 133 ms and never reached the server, the
+ *  edge said "up", and it was mailed as an outage; ten seconds later everything
+ *  worked. Asked of the origin that failed, after the retry has failed too: no
+ *  answer = the API host is really unreachable (mailed); any answer, even an
+ *  opaque one, = the connection was merely stale (net.fail.transient, a
+ *  warning). /api/health is only asked for reachability, its status is never
+ *  read. Overridable for the e2e suite, like EDGE_PROBE_URL. */
+export const API_PROBE_URL_OVERRIDE: string | undefined = (typeof import.meta.env !== 'undefined'
+  && (import.meta.env.VITE_API_PROBE_URL as string | undefined)?.trim()) || undefined;
+
+const apiProbes = new Map<string, { at: number; result: Promise<EdgeState> }>();
+
+function probeApi(url: string): Promise<EdgeState> {
+  let origin = '';
+  try { origin = new URL(url, window.location.href).origin; } catch { return Promise.resolve('down'); }
+  const now = performance.now();
+  const known = apiProbes.get(origin);
+  if (known && now - known.at < EDGE_PROBE_SHARE_MS) return known.result;
+  const target = API_PROBE_URL_OVERRIDE || `${origin}/api/health`;
+  const result = new Promise<EdgeState>((resolve) => {
+    const timer = setTimeout(() => resolve('down'), EDGE_PROBE_TIMEOUT_MS);
+    let signal: AbortSignal | undefined;
+    try { signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(EDGE_PROBE_TIMEOUT_MS) : undefined; } catch { /* old engine */ }
+    originalFetch(`${target}${target.includes('?') ? '&' : '?'}e=${Date.now()}`, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal })
+      .then(() => resolve('up'), () => resolve('down'))
+      .finally(() => clearTimeout(timer));
+  });
+  apiProbes.set(origin, { at: now, result });
+  return result;
+}
+
+/** A request that dies without a status on a visible, online page is retried
+ *  once after this long. The usual cause is a connection the phone kept open
+ *  across a sleep or a network switch: the first request on it fails at once,
+ *  the next one opens a fresh socket and works. Reads only (GET/HEAD): a
+ *  write may have reached the server before the answer got lost. */
+export const RETRY_DELAY_MS = 300;
+
 /** How loud an answered request is: 5xx error, 4xx warn, the rest debug.
  *  One exception. Since b8603cd the document proxy answers 503 with
  *  Retry-After when svrz.ch cannot be reached and it holds no copy of the
@@ -596,8 +637,25 @@ function installFetchLogging(): void {
     const onlineAtStart = navigator.onLine;
     const hiddenAtStart = document.visibilityState === 'hidden';
     const conn = connection.start(method, url);
+    // Start of the attempt that is being timed: moves on when it is retried.
+    let attemptAt = started;
     try {
-      const res = await originalFetch(input as RequestInfo, traced);
+      let res: Response;
+      try {
+        res = await originalFetch(input as RequestInfo, traced);
+      } catch (first) {
+        const firstMs = Math.round(performance.now() - started);
+        const worthRetry = (method === 'GET' || method === 'HEAD')
+          && ['net.fail', 'net.fail.instant'].includes(
+            classifyFetchFailure(firstMs, first, leftSince(started, hiddenAtStart), sawOfflineSince(started, onlineAtStart), url).evt);
+        if (!worthRetry) throw first;
+        await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+        attemptAt = performance.now();
+        res = await originalFetch(input as RequestInfo, traced);
+        clientLog.info('net.retry', `${method} ${scrubTokens(url)} answered on the second try (first failed after ${firstMs}ms)`, {
+          method, url: scrubTokens(url), firstMs, error: first,
+        });
+      }
       const ms = Math.round(performance.now() - started);
       conn.answered(ms);
       const lvl = responseLevel(res.status, url);
@@ -609,7 +667,7 @@ function installFetchLogging(): void {
       if (isRcSessionRefusal(res.status, url)) window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
       return res;
     } catch (error) {
-      const ms = Math.round(performance.now() - started);
+      const ms = Math.round(performance.now() - attemptAt);
       // Asked again when the line is written: the browser can fire `offline`
       // a beat AFTER the requests it cut off have already rejected, and a
       // would-be error waits LEAVE_GRACE_MS anyway.
@@ -622,12 +680,15 @@ function installFetchLogging(): void {
       // the questionnaire AS the referee, and re-links an anonymous answer to
       // the person who gave it — into a Protokoll every admin reads.
       const verdict = () => classifyFetchFailure(ms, error, leftSince(started, hiddenAtStart), offline(), url);
-      const write = (edge?: EdgeState) => {
+      const write = (edge?: EdgeState, api?: EdgeState) => {
         let { evt, lvl } = verdict();
         // The edge did not answer either: this device's network, not our API.
         if (evt === 'net.fail' && edge === 'down') { evt = 'net.fail.network'; lvl = 'warn'; }
+        // The API host answers a fresh connection now: a stale one, not an outage.
+        else if (evt === 'net.fail' && api === 'up') { evt = 'net.fail.transient'; lvl = 'warn'; }
         clientLog[lvl](evt, `${method} ${scrubTokens(url)} failed after ${ms}ms (no response)`, {
-          method, url: scrubTokens(url), ms, error, online: navigator.onLine, edge,
+          method, url: scrubTokens(url), ms, error, online: navigator.onLine, edge, api,
+          retried: attemptAt !== started || undefined,
         });
       };
       // Anything already excused is written now. A failure that would go out
@@ -645,7 +706,7 @@ function installFetchLogging(): void {
         setTimeout(() => {
           settle();
           if (verdict().lvl !== 'error') { write(); return; }
-          void probeEdge().then(write, () => write());
+          void Promise.all([probeEdge(), probeApi(url)]).then(([edge, api]) => write(edge, api), () => write());
         }, LEAVE_GRACE_MS);
       } else { write(); settle(); }
       throw error;

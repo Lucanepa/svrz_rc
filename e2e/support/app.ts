@@ -300,6 +300,11 @@ export type StubOptions = {
 /** Whatever host the probe is pointed at (playwright.config.ts sets a closed
  *  local port; a reused dev server may still name the live edge). */
 export const EDGE_PROBE_ROUTE = '**/edge-probe.txt*';
+/** The logger's API probe (VITE_API_PROBE_URL, a closed local port in
+ *  playwright.config.ts). The `**\/api/**` catch-all below would answer it, so
+ *  it is routed to fail: a request that fails twice stays an outage unless a
+ *  spec lets the API host answer. */
+export const API_PROBE_ROUTE = 'http://127.0.0.1:9/api/health*';
 
 export async function stubSignedInApp(page: Page, opts: StubOptions = {}): Promise<void> {
   await pinClock(page);
@@ -324,6 +329,7 @@ export async function stubSignedInApp(page: Page, opts: StubOptions = {}): Promi
   // as every spec written before the probe expects. A spec that wants the
   // device's own network to be down routes it again to fail.
   await page.route(EDGE_PROBE_ROUTE, (r) => r.fulfill({ status: 200, contentType: 'text/plain', body: 'ok\n' }));
+  await page.route(API_PROBE_ROUTE, (r) => r.abort());
   // The live stream, answered as a stream. Left to the catch-all it came back as
   // JSON, and EventSource logged a MIME-type error into every test's console —
   // noise that one spec asserts the absence of, for good reason.

@@ -282,7 +282,7 @@ export default function CoacheeFilePage() {
   const input = 'w-full h-11 px-3 rounded-xl border border-stone-200 bg-white text-base text-stone-800 tracking-wide placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-red-700/20 focus:border-red-700/40';
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-stone-100">
+    <div className="min-h-dvh bg-gradient-to-b from-stone-50 to-stone-100">
       <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:py-12">
         <header className="flex items-start justify-between gap-4 mb-6">
           <div className="min-w-0">

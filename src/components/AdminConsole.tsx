@@ -1193,11 +1193,11 @@ export default function AdminConsole() {
     setAuthed(false); setRole(null);
   };
 
-  if (checking) return <div className="min-h-screen flex items-center justify-center bg-stone-100"><Loader2 className="h-6 w-6 animate-spin text-stone-300" /></div>;
+  if (checking) return <div className="min-h-dvh flex items-center justify-center bg-stone-100"><Loader2 className="h-6 w-6 animate-spin text-stone-300" /></div>;
 
   if (!authed) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-stone-100 via-stone-50 to-stone-100 flex items-center justify-center p-4">
+      <div className="min-h-dvh bg-gradient-to-br from-stone-100 via-stone-50 to-stone-100 flex items-center justify-center p-4">
         <div className="w-full max-w-sm">
           <div className="relative overflow-hidden bg-white rounded-3xl shadow-card-lg border border-stone-200/70 p-8">
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-600 to-red-500" />
@@ -1272,7 +1272,7 @@ export default function AdminConsole() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-stone-100 pb-24 lg:pb-16">
+    <div className="min-h-dvh bg-gradient-to-b from-stone-50 to-stone-100 pb-24 lg:pb-16">
       <header className="bg-white border-b border-stone-200/70 sticky top-0 z-20">
         <div className="px-4 py-3 flex items-center gap-3">
           <SvrzLogo className="h-7 w-auto" />

@@ -7111,7 +7111,7 @@ export default function App() {
   };
 
   return (
-    <div className={cn("min-h-screen bg-gradient-to-b from-stone-50 to-stone-100 py-6 sm:py-8 px-4 print:bg-white print:p-0", padLauncher && "pb-24", bottomNav && (padLauncher ? "pb-44 lg:pb-24" : "pb-28 lg:pb-8"), bottomNav && "pt-3 sm:pt-6 lg:pl-[15rem]")}>
+    <div className={cn("min-h-dvh bg-gradient-to-b from-stone-50 to-stone-100 py-6 sm:py-8 px-4 print:bg-white print:p-0", padLauncher && "pb-24", bottomNav && (padLauncher ? "pb-44 lg:pb-24" : "pb-28 lg:pb-8"), bottomNav && "pt-3 sm:pt-6 lg:pl-[15rem]")}>
       {/* Bottom navigation for the list screens. Everything that used to sit
           between the title card and the greeting now lives here: the three
           tabs as a thumb-reach bar, and the language / admin / calendar /
@@ -7224,6 +7224,7 @@ export default function App() {
             type="button"
             tabIndex={-1}
             aria-hidden="true"
+            data-no-press
             className="absolute inset-0 bg-slate-900/40"
             onClick={() => setOptionsOpen(false)}
           />
@@ -7612,7 +7613,7 @@ export default function App() {
             <ChevronDown size={14} className="text-stone-400" />
           </button>
           {fileMenuOpen && (
-            <div role="menu" className="absolute left-0 top-full z-40 mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-stone-200 bg-white p-1 shadow-xl">
+            <div role="menu" className="anim-menu absolute left-0 top-full z-40 mt-1 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-stone-200 bg-white p-1 shadow-xl">
               {([
                 {
                   key: 'download', icon: <Download size={18} />, label: t.downloadPdf,

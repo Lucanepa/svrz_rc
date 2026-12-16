@@ -1110,9 +1110,10 @@ export default function NotebookSheet({ lang, ownerId, pages, status, insert, re
                         aria-label={tp.padCancel}
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => setMentionMenu(false)}
+                        data-no-press
                         className="absolute inset-0 z-10 cursor-default"
                       />
-                      <div role="menu" aria-label={tp.padMentionTitle} data-testid="pad-mention" className="absolute left-3 right-3 top-[2.85rem] z-20 max-h-72 overflow-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg sm:max-w-sm">
+                      <div role="menu" aria-label={tp.padMentionTitle} data-testid="pad-mention" className="anim-menu absolute left-3 right-3 top-[2.85rem] z-20 max-h-72 overflow-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg sm:max-w-sm">
                         <p className="px-2 pb-1 text-[11px] font-medium text-stone-500">{tp.padMentionTitle}</p>
                         {[...clips].sort((a, b) => b.at - a.at).slice(0, 20).map((c) => (
                           <button
@@ -1139,9 +1140,10 @@ export default function NotebookSheet({ lang, ownerId, pages, status, insert, re
                         aria-label={tp.padCancel}
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => setSectionMenu(false)}
+                        data-no-press
                         className="absolute inset-0 z-10 cursor-default"
                       />
-                      <div className="absolute left-3 right-3 top-[2.85rem] z-20 rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg sm:max-w-sm">
+                      <div className="anim-menu absolute left-3 right-3 top-[2.85rem] z-20 rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg sm:max-w-sm">
                         <div className="grid grid-cols-2 gap-1 sm:grid-cols-3">
                           {sectionLabels().map((label) => (
                             <button

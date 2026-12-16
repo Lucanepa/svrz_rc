@@ -431,9 +431,10 @@ export function ClipStrip({ tp, lang, pageId, text, clips }: { tp: Strings; lang
             aria-label={tp.padCancel}
             onMouseDown={keepCaret}
             onClick={() => setMenu(false)}
+            data-no-press
             className="fixed inset-0 z-10 cursor-default"
           />
-          <div role="menu" aria-label={tp.clipsMenuTitle} data-testid="clips-list" className="absolute left-3 top-full z-20 mt-1 w-[min(22rem,calc(100%-1.5rem))] max-h-72 overflow-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg">
+          <div role="menu" aria-label={tp.clipsMenuTitle} data-testid="clips-list" className="anim-menu absolute left-3 top-full z-20 mt-1 w-[min(22rem,calc(100%-1.5rem))] max-h-72 overflow-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg">
             {newestFirst.map((c) => (
               <button
                 key={c.id}

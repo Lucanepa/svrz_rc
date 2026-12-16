@@ -7224,6 +7224,7 @@ export default function App() {
             type="button"
             tabIndex={-1}
             aria-hidden="true"
+            data-no-press
             className="absolute inset-0 bg-slate-900/40"
             onClick={() => setOptionsOpen(false)}
           />

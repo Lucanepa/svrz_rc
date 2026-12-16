@@ -443,6 +443,7 @@ export function GameRow({
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); }
           }}
           title={title}
+          data-no-press
           data-log-redact={logRedact ? '' : undefined}
           className={cn('flex min-w-0 flex-1 basis-0 items-stretch gap-2.5 px-1.5 py-2.5 text-left sm:gap-3 sm:px-2', interactive)}
         >

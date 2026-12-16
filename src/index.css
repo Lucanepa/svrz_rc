@@ -19,11 +19,9 @@
      ease-in-out for moves that stay on screen, drawer curve for sheets. No
      overshoot anywhere: this is a work tool, not a toy. */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   /* Every Tailwind transition-* utility picks these up. */
   --default-transition-duration: 150ms;
-  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  --default-transition-timing-function: var(--ease-out-strong);
 }
 
 /* transition-colors also carries `scale`, so the press feedback below eases
@@ -58,9 +56,11 @@
 
   /* Press feedback: 0.97 over 150 ms. `scale` is its own property, so it never
      fights a button's transform. Opt out with data-no-press. */
-  button:not(:disabled):not([data-no-press]):active,
-  [role="button"]:not([aria-disabled="true"]):not([data-no-press]):active {
-    scale: 0.97;
+  @media (prefers-reduced-motion: no-preference) {
+    button:not(:disabled):not([data-no-press]):active,
+    [role="button"]:not([aria-disabled="true"]):not([data-no-press]):active {
+      scale: 0.97;
+    }
   }
   button, [role="button"] {
     transition-property: color, background-color, border-color, box-shadow, opacity, scale;
@@ -81,10 +81,6 @@
 
   /* Numbers line up in tables and timestamps. */
   td, th, time, output { font-variant-numeric: tabular-nums; }
-
-  @media (prefers-reduced-motion: reduce) {
-    button:not(:disabled):active, [role="button"]:active { scale: 1; }
-  }
 
   ::selection {
     background-color: color-mix(in srgb, var(--color-brand) 18%, transparent);
@@ -247,15 +243,6 @@
 .anim-backdrop { animation: svrz-fade-in 200ms var(--ease-out-strong); }
 .anim-toast-in { animation: svrz-toast-in 200ms var(--ease-out-strong); }
 .anim-toast-out { animation: svrz-toast-out 150ms var(--ease-out-strong) forwards; }
-
-/* A fade at the scrolling edges of a strip, so cut-off content reads as
-   scrollable rather than clipped. */
-.scroll-fade-x {
-  mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
-}
-.scroll-fade-y {
-  mask-image: linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .anim-menu, .anim-dialog, .anim-toast-in { animation: none; }

@@ -41,7 +41,7 @@ function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] 
 // ── Columns ──────────────────────────────────────────────────────────────────
 export type ColumnDatum = { key: string; label: string; values: number[]; hint?: string };
 
-export function ColumnChart({ data, series, height = 180, soft = [], slotWidth = 36 }: {
+export function ColumnChart({ data, series, height = 180, soft = [], slotWidth = 36, onSelect, selected }: {
   data: ColumnDatum[];
   /** One name per stacked series; a single series draws no legend. */
   series: string[];
@@ -50,6 +50,9 @@ export function ColumnChart({ data, series, height = 180, soft = [], slotWidth =
   soft?: number[];
   /** Horizontal room per column; the 15-grade histogram packs tighter. */
   slotWidth?: number;
+  /** Makes every segment tappable: the column's key and the series index. */
+  onSelect?: (key: string, series: number) => void;
+  selected?: { key: string; series: number } | null;
 }) {
   // The tick labels get their own strip on the right, so a tall last column
   // and its total never share pixels with them.
@@ -70,7 +73,7 @@ export function ColumnChart({ data, series, height = 180, soft = [], slotWidth =
   const gridSteps = niceSteps(max, 3);
   return (
     <div ref={box} className="overflow-x-auto">
-      <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" className="block">
+      <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role={onSelect ? 'group' : 'img'} className="block">
         {gridSteps.map((g) => (
           <g key={g}>
             <line x1={left} x2={width - right} y1={y(g)} y2={y(g)} stroke={GRID} strokeWidth={1} />
@@ -87,11 +90,24 @@ export function ColumnChart({ data, series, height = 180, soft = [], slotWidth =
                 const h = Math.max(0, y(acc) - y0);
                 acc += v;
                 const fill = soft.includes(i) ? SERIES_SOFT[s % SERIES_SOFT.length] : SERIES[s % SERIES.length];
-                return h > 0 ? (
-                  <rect key={s} x={x} y={y0 + (s > 0 ? 1 : 0)} width={barW} height={Math.max(0, h - (s > 0 ? 1 : 0))} fill={fill} rx={s === d.values.length - 1 ? 3 : 0}>
-                    <title>{`${d.hint ?? d.label}${series.length > 1 ? ` · ${series[s]}` : ''}: ${fmtInt(v)}`}</title>
-                  </rect>
-                ) : null;
+                if (h <= 0) return null;
+                const on = selected?.key === d.key && selected.series === s;
+                // A thin segment (one game) would be a 3 px target: the invisible
+                // rect around it is at least 20 px tall, later series drawn on top.
+                const hit = Math.max(h, 20);
+                return (
+                  <g key={s}>
+                    <rect x={x} y={y0 + (s > 0 ? 1 : 0)} width={barW} height={Math.max(0, h - (s > 0 ? 1 : 0))} fill={fill} rx={s === d.values.length - 1 ? 3 : 0} stroke={on ? INK : 'none'} strokeWidth={on ? 2 : 0} opacity={selected && !on ? 0.55 : 1}>
+                      <title>{`${d.hint ?? d.label}${series.length > 1 ? ` · ${series[s]}` : ''}: ${fmtInt(v)}`}</title>
+                    </rect>
+                    {onSelect && (
+                      <rect x={x - 2} y={y0 + h / 2 - hit / 2} width={barW + 4} height={hit} fill="transparent" className="cursor-pointer" role="button" tabIndex={0}
+                        aria-label={`${d.hint ?? d.label} · ${series[s]}: ${fmtInt(v)}`}
+                        onClick={() => onSelect(d.key, s)}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(d.key, s); } }} />
+                    )}
+                  </g>
+                );
               })}
               {totals[i] > 0 && (
                 <text x={x + barW / 2} y={y(totals[i]) - 4} fontSize={10} fontWeight={600} fill={INK} textAnchor="middle">{fmtInt(totals[i])}</text>

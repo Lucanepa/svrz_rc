@@ -1906,11 +1906,16 @@ function emailVars(o: {
   const rcFirst = o.rcFirstName?.trim() || firstNameOf(o.rcName);
   const colleagueFirst = o.colleagueFirstName?.trim() || firstNameOf(colleague);
   const meetMinutes = String(meetMinutesBefore(o.league));
+  // ♂/♀ as words: Inter has no glyph for them, so mail clients (iOS Mail) set
+  // them in a fallback font that sits small and below the line. The app draws
+  // them as SVG (GenderMark), which mail clients strip.
+  const spell = (men: string, women: string) =>
+    o.league.replace(/\s*♂\s*/g, ` ${men} `).replace(/\s*♀\s*/g, ` ${women} `).trim();
   return {
     vorname: refereeFirst, name: o.refereeName,
     coach: o.rcName, coachVorname: rcFirst,
     datum: o.date, uhrzeit: o.time,
-    heim: o.homeTeam, gast: o.awayTeam, liga: o.league, halle: o.location,
+    heim: o.homeTeam, gast: o.awayTeam, liga: spell('Herren', 'Damen'), halle: o.location,
     spielNr: o.matchNo, rolle: o.role,
     kollege: colleague, kollegeVorname: colleagueFirst,
     treffMinuten: meetMinutes,
@@ -1919,7 +1924,7 @@ function emailVars(o: {
     // when it is switched to English) — plus the older aliases, kept so a
     // template written with them keeps working.
     firstName: refereeFirst, coachFirstName: rcFirst,
-    date: o.date, time: o.time, home: o.homeTeam, away: o.awayTeam, league: o.league, venue: o.location,
+    date: o.date, time: o.time, home: o.homeTeam, away: o.awayTeam, league: spell('Men', 'Women'), venue: o.location,
     matchNo: o.matchNo, role: o.role,
     colleague, colleagueFirstName: colleagueFirst, meetMinutes,
     coachee: o.refereeName, rc: o.rcName, location: o.location, homeTeam: o.homeTeam, awayTeam: o.awayTeam,

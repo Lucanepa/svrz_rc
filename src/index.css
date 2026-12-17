@@ -234,6 +234,7 @@
    Enter <= 200 ms, exit <= 150 ms, ease-out, no overshoot. Menus and popovers
    grow from the corner nearest their trigger. */
 @keyframes svrz-menu-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes svrz-row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes svrz-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes svrz-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes svrz-toast-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(4px); } }
@@ -241,12 +242,15 @@
 .anim-menu { transform-origin: top left; animation: svrz-menu-in 200ms var(--ease-out-strong); }
 .anim-dialog { animation: svrz-menu-in 200ms var(--ease-out-strong); }
 .anim-backdrop { animation: svrz-fade-in 200ms var(--ease-out-strong); }
+/* A list row sliding in; the caller staggers it with an inline animation-delay (30 ms a row, capped). */
+.anim-row-in { animation: svrz-row-in 220ms var(--ease-out-strong) backwards; }
 .anim-toast-in { animation: svrz-toast-in 200ms var(--ease-out-strong); }
 .anim-toast-out { animation: svrz-toast-out 150ms var(--ease-out-strong) forwards; }
 
 @media (prefers-reduced-motion: reduce) {
   .anim-menu, .anim-dialog, .anim-toast-in { animation: none; }
   .anim-backdrop { animation: none; }
+  .anim-row-in { animation: none; }
   .anim-toast-out { animation-duration: 1ms; }
   html { scroll-behavior: auto; }
 }

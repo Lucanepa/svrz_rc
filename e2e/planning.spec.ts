@@ -163,7 +163,9 @@ test('the season in numbers: filed and booked by Zürich month, coverage per gro
   expect(p.byGroup).toEqual([{ group: 'Varia', active: 2, observed: 1 }]);
   expect(p.lastGameDate).toBe('2027-04-10T18:00:00.000Z');
   expect(p.daysLeft).toBeGreaterThan(170);
-  expect(JSON.stringify(p)).not.toMatch(/"(A|B|Anna|Beat)"/);
+  // Coaches are never named; the coachee is, per observation.
+  expect(JSON.stringify(p)).not.toMatch(/"(Anna|Beat|Cleo)"/);
+  expect(p.entries.map((e) => [e.kind, e.coachee, e.month])).toEqual([['done', 'A', '2026-09'], ['observed', 'B', '2026-10'], ['planned', 'B', '2026-11']]);
 });
 
 test('every coach has a Saison tab of its own, and Home is unchanged', async ({ page }) => {
@@ -173,6 +175,11 @@ test('every coach has a Saison tab of its own, and Home is unchanged', async ({ 
     coachees: { active: 40, observed: 12, booked: 20, waiting: 8, furtherWanted: 3 },
     visits: { done: 14, observed: 3, planned: 19, goal: 120 },
     byMonth: [{ month: '2026-09', done: 6, observed: 0, planned: 0 }, { month: '2026-10', done: 8, observed: 3, planned: 7 }],
+    entries: [
+      { kind: 'done', month: '2026-10', date: '2026-10-03T15:00:00.000Z', coachee: 'Filed Fiona', label: 'Alpha – Beta' },
+      { kind: 'observed', month: '2026-10', date: '2026-10-11T15:00:00.000Z', coachee: 'Seen Sam', label: 'Gamma – Delta' },
+      { kind: 'planned', month: '2026-10', date: '2026-10-29T15:00:00.000Z', coachee: 'Later Lea', label: 'Eps – Zeta' },
+    ],
     byGroup: [{ group: 'Varia', active: 20, observed: 6 }],
     lastGameDate: '2027-04-10T18:00:00.000Z',
     daysLeft: 192,
@@ -188,4 +195,39 @@ test('every coach has a Saison tab of its own, and Home is unchanged', async ({ 
   // A reload lands on the tab again (the edge knows the route).
   await page.reload();
   await expect(page.getByTestId('season-progress')).toBeVisible();
+});
+
+test('tapping a bar segment or a figure lists the coachees behind it; tapping again closes it', async ({ page }) => {
+  await stubSignedInApp(page);
+  const progress = {
+    season: 2026,
+    coachees: { active: 40, observed: 12, booked: 20, waiting: 8, furtherWanted: 3 },
+    visits: { done: 8, observed: 1, planned: 1, goal: 120 },
+    byMonth: [{ month: '2026-10', done: 8, observed: 1, planned: 1 }],
+    entries: [
+      { kind: 'done', month: '2026-10', date: '2026-10-03T15:00:00.000Z', coachee: 'Filed Fiona', label: 'Alpha – Beta' },
+      { kind: 'observed', month: '2026-10', date: '2026-10-11T15:00:00.000Z', coachee: 'Seen Sam', label: 'Gamma – Delta' },
+      { kind: 'planned', month: '2026-10', date: '2026-10-29T15:00:00.000Z', coachee: 'Later Lea', label: 'Eps – Zeta' },
+    ],
+    byGroup: [], lastGameDate: '2027-04-10T18:00:00.000Z', daysLeft: 192,
+  };
+  await page.route('**/api/season-progress*', (r) => r.fulfill({ json: progress }));
+  await page.goto('/season');
+  const list = page.getByTestId('season-list');
+  await expect(list).toHaveAttribute('aria-hidden', 'true');
+  // The thin Observed segment of October.
+  const seg = page.getByRole('button', { name: /Oct.*(Observed|Beobachtet): 1|Okt.*(Observed|Beobachtet): 1/ });
+  await seg.dispatchEvent('click');
+  await expect(list).toHaveAttribute('aria-hidden', 'false');
+  await expect(list).toContainText('Seen Sam');
+  await expect(list).not.toContainText('Later Lea');
+  // The coach is never in the list.
+  await expect(list).not.toContainText(/Anna|Beat/);
+  // The Planned figure in the card lists the whole season's planned games.
+  await page.getByTestId('season-open-tile').getByRole('button').first().click();
+  await expect(list).toContainText('Later Lea');
+  await expect(list).not.toContainText('Seen Sam');
+  // Same figure again closes it.
+  await page.getByTestId('season-open-tile').getByRole('button').first().click();
+  await expect(list).toHaveAttribute('aria-hidden', 'true');
 });

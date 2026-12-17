@@ -70,7 +70,7 @@ export function SeasonProgressView({ progress, lang, compact }: { progress: Seas
     );
     return compact
       ? <div className="min-w-0">{body}</div>
-      : <button type="button" onClick={() => toggle({ kind: k, month: null })} aria-expanded={pick?.kind === k && pick.month === null} className="min-w-0 flex flex-col items-start justify-start text-left rounded-lg -m-1 p-1 active:bg-stone-100">{body}</button>;
+      : <button type="button" onClick={() => toggle({ kind: k, month: null })} aria-expanded={pick?.kind === k && pick.month === null} className={`min-w-0 flex flex-col items-start justify-start text-left rounded-lg -m-1 p-1 transition-colors ${pick?.kind === k && pick.month === null ? 'bg-stone-100' : ''}`}>{body}</button>;
   };
   return (
     <div className="space-y-4" data-testid="season-progress">
@@ -99,21 +99,21 @@ export function SeasonProgressView({ progress, lang, compact }: { progress: Seas
                 data={p.byMonth.map((m) => ({ key: m.month, label: monthLabel(m.month, lang), values: [m.done, m.observed, m.planned], hint: `${monthLabel(m.month, lang)} ${m.month.slice(0, 4)}` }))}
               />
               {/* grid-rows 0fr → 1fr: the panel grows to its own height, no measuring. */}
-              <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${pick ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`} data-testid="season-list" aria-hidden={!pick}>
+              <div className={`grid transition-[grid-template-rows,opacity] motion-reduce:transition-none ${pick ? 'duration-[220ms] grid-rows-[1fr] opacity-100' : 'duration-150 grid-rows-[0fr] opacity-0'}`} data-testid="season-list" aria-hidden={!pick}>
                 <div className="overflow-hidden">
                   {shownPick && (
                     <div className="mt-2 rounded-xl border border-stone-200/70 bg-white p-3">
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="text-sm font-semibold text-stone-800 flex items-center gap-1.5">
+                        <h4 className="text-sm font-semibold text-stone-800 tabular-nums flex items-center gap-1.5 pt-0.5">
                           <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: KIND_COLOR[shownPick.kind] }} />
                           {L.openList(kindName(shownPick.kind), rows.length, where)}
                         </h4>
-                        <button type="button" onClick={() => setPick(null)} className="text-xs text-stone-500 px-2 py-1 -mt-1 -mr-1 rounded-md active:bg-stone-100" tabIndex={pick ? 0 : -1}>{L.close}</button>
+                        <button type="button" onClick={() => setPick(null)} className="text-xs text-stone-500 h-9 px-3 -mt-2 -mr-2 rounded-lg hover:bg-stone-100 active:bg-stone-100" tabIndex={pick ? 0 : -1}>{L.close}</button>
                       </div>
                       {rows.length === 0 ? <p className="text-xs text-stone-400 mt-1">{L.none}</p> : (
-                        <ul className="mt-1 divide-y divide-stone-100">
+                        <ul className="mt-1 divide-y divide-stone-100 max-h-[min(55vh,26rem)] overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_bottom,black_calc(100%-20px),transparent)] pb-4" key={`${shownPick.kind}-${shownPick.month ?? 'all'}`}>
                           {rows.map((e, i) => (
-                            <li key={`${e.date}-${e.coachee}-${i}`} className="py-1.5 flex items-baseline justify-between gap-3">
+                            <li key={`${e.date}-${e.coachee}-${i}`} className="anim-row-in py-2 flex items-baseline justify-between gap-3" style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}>
                               <span className="min-w-0">
                                 <span className="block text-sm text-stone-800 truncate">{e.coachee || '–'}</span>
                                 <span className="block text-[11px] text-stone-500 truncate">{e.label}</span>

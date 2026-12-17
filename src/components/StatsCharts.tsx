@@ -97,11 +97,11 @@ export function ColumnChart({ data, series, height = 180, soft = [], slotWidth =
                 const hit = Math.max(h, 20);
                 return (
                   <g key={s}>
-                    <rect x={x} y={y0 + (s > 0 ? 1 : 0)} width={barW} height={Math.max(0, h - (s > 0 ? 1 : 0))} fill={fill} rx={s === d.values.length - 1 ? 3 : 0} stroke={on ? INK : 'none'} strokeWidth={on ? 2 : 0} opacity={selected && !on ? 0.55 : 1}>
+                    <rect x={x} y={y0 + (s > 0 ? 1 : 0)} width={barW} height={Math.max(0, h - (s > 0 ? 1 : 0))} fill={fill} rx={s === d.values.length - 1 ? 3 : 0} stroke={on ? INK : 'none'} strokeWidth={on ? 2 : 0} opacity={selected && !on ? 0.55 : 1} className="transition-opacity duration-150">
                       <title>{`${d.hint ?? d.label}${series.length > 1 ? ` · ${series[s]}` : ''}: ${fmtInt(v)}`}</title>
                     </rect>
                     {onSelect && (
-                      <rect x={x - 2} y={y0 + h / 2 - hit / 2} width={barW + 4} height={hit} fill="transparent" className="cursor-pointer" role="button" tabIndex={0}
+                      <rect x={x - 2} y={y0 + h / 2 - hit / 2} width={barW + 4} height={hit} fill="transparent" className="cursor-pointer" role="button" data-no-press tabIndex={0}
                         aria-label={`${d.hint ?? d.label} · ${series[s]}: ${fmtInt(v)}`}
                         onClick={() => onSelect(d.key, s)}
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(d.key, s); } }} />

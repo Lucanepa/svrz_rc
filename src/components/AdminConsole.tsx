@@ -5077,7 +5077,7 @@ function GameImportCard({ lang }: { lang: Lang }) {
           {sync ? (
             <>
               <div>
-                {de ? 'Neuestes Spiel aktualisiert: ' : 'Newest game updated: '}
+                {de ? 'Letzte Änderung an einem Spiel: ' : 'Last change to a game: '}
                 <strong>{sync.newestGame ? when(sync.newestGame) : '–'}</strong>
                 {` · ${de ? 'Zeitplan' : 'schedule'} ${sync.cron}`}
               </div>

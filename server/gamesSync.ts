@@ -468,3 +468,25 @@ export function refereesSeen(rows: Array<Record<string, unknown>>): Array<{ id: 
   }
   return [...out.values()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
 }
+
+/** Stored games by match number, read in chunks instead of one query per number.
+ *  The same answer findGameByMatchNo gives one number at a time: of the rows on
+ *  a number (newest first, as `fetchChunk` returns them) the first one not in
+ *  `excludeIds`. A number nothing is stored under is simply absent. */
+export async function gamesByMatchNo<T extends { id?: unknown; match_no?: unknown }>(
+  matchNos: Iterable<string>,
+  fetchChunk: (nos: string[]) => Promise<T[]>,
+  excludeIds: Set<string> = new Set(),
+  chunkSize = 50,
+): Promise<Map<string, T>> {
+  const nos = [...new Set([...matchNos].filter(Boolean))];
+  const out = new Map<string, T>();
+  for (let i = 0; i < nos.length; i += chunkSize) {
+    for (const row of await fetchChunk(nos.slice(i, i + chunkSize))) {
+      const no = text(row.match_no);
+      if (!no || out.has(no) || excludeIds.has(String(row.id))) continue;
+      out.set(no, row);
+    }
+  }
+  return out;
+}

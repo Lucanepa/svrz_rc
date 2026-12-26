@@ -63,7 +63,7 @@ import { withVmLock, tryVmLock, vmLockHeldBy, VmBlockedError } from './vmlock.ts
 import { fetchBoerseOffers, planReconcile, gameHolder, boersePollMustSkip, boerseFailureLevel, boerseRecovered, type BoerseOfferRow } from './boerse.ts';
 import { nudgeStep, dueNudgeStep, matchEndedAt, nudgeAgo, NUDGE_DAY_MS, NUDGE_MAX_DAYS } from './reportNudge.ts';
 import { handedOverIds, pickSwitch, switchExpiry, switchOpen, switchSettlement, type HandOver, type SlotBooking } from './switchRequests.ts';
-import { isVmMarkedRow, isRowWanted, vmFactsPatch, mergeIncomingGame, boerseCrewPatch, heldGameChange, missingHeldGames, CREW_RELEASE_MIN_DAYS, transformGameCenterGame, refereesSeen, type HeldGameChange, type HeldGameSide, type HeldSlot, type MissingGamesState } from './gamesSync.ts';
+import { isVmMarkedRow, isRowWanted, vmFactsPatch, mergeIncomingGame, boerseCrewPatch, heldGameChange, missingHeldGames, CREW_RELEASE_MIN_DAYS, transformGameCenterGame, refereesSeen, gamesByMatchNo, type HeldGameChange, type HeldGameSide, type HeldSlot, type MissingGamesState } from './gamesSync.ts';
 import { fetchGameCenterGames } from './svrzGameCenter.ts';
 import { buildCoacheeIndex, claimNamesSlot, claimNamesRow, coacheeRowNames, registerNumbers, type CoacheeIndex, type CoacheeQuery, type SvMismatch } from './coacheeIndex.ts';
 import { refereeLinkProblem, startingRefereeId, planCoacheeLinks, planRefereeIdBackfill, manualMatchNo, planRegisterWrite, orphanedHandEntry, type BackfillPlan, type LinkProblem, type RegisterWrite } from './dataHygiene.ts';
@@ -3143,12 +3143,21 @@ async function runGamesSync(windowInput: { date?: unknown; from?: unknown; to?: 
   // number the stored row lacks. vmFactsPatch says exactly what is touched;
   // nothing is created here.
   let refreshed = 0;
+  // One read per 50 numbers instead of one per row: most of a window is games
+  // nobody here is watching, and each used to cost its own round trip. A read
+  // that fails leaves the map empty — nothing is refreshed this run, as before.
+  const stored = await gamesByMatchNo(
+    transformed.filter((row) => !wanted(row)).map((row) => asText(row.match_no)),
+    (nos) => withCollection(collectionCandidates.games, (games) =>
+      games.getFullList<AnyRecord>({ filter: nos.map((n) => `match_no = "${escapeFilterValue(n)}"`).join(' || '), sort: '-match_date' })),
+    manualIds,
+  ).catch(() => new Map<string, AnyRecord>());
   for (const row of transformed) {
     if (wanted(row)) continue;
     const matchNo = asText(row.match_no);
     if (!matchNo) continue;
     try {
-      const existing = await findGameByMatchNo(matchNo, { excludeIds: manualIds });
+      const existing = stored.get(matchNo);
       if (!existing) continue;
       const patch = vmFactsPatch(existing, row);
       if (Object.keys(patch).length === 0) continue;

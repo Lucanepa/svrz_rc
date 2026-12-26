@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { isRowWanted, isVmMarkedRow, vmFactsPatch, mergeIncomingGame, boerseCrewPatch, crewChangeAction, heldGameChange, missingHeldGames, type HeldGameSide, type MissingGamesState } from '../server/gamesSync';
+import { isRowWanted, isVmMarkedRow, vmFactsPatch, mergeIncomingGame, gamesByMatchNo, boerseCrewPatch, crewChangeAction, heldGameChange, missingHeldGames, type HeldGameSide, type MissingGamesState } from '../server/gamesSync';
 import { readFileSync } from 'node:fs';
 
 // The three decisions the games import makes per VolleyManager row, tested on
@@ -384,4 +384,32 @@ test('the watch runs only from the unattended default window, and the reminder p
   expect(server).toMatch(/total: transformed\.length, complete: true/);
   const reminders = server.slice(server.indexOf('async function runMatchReminders'), server.indexOf('async function markRemindersSent'));
   expect(reminders).toMatch(/void pushToCoach\(p\.rcId,/);
+});
+
+test.describe('the stored games the refresh looks up', () => {
+  const rows = [
+    { id: 'new', match_no: '2', match_date: '2026-10-02' },
+    { id: 'test', match_no: '2', match_date: '2026-10-01' },
+    { id: 'a', match_no: '1', match_date: '2026-09-01' },
+  ];
+
+  test('120 numbers cost 3 reads, not 120', async () => {
+    const reads: string[][] = [];
+    const nos = Array.from({ length: 120 }, (_, i) => String(i));
+    await gamesByMatchNo(nos, async (chunk) => { reads.push(chunk); return []; });
+    expect(reads.map((r) => r.length)).toEqual([50, 50, 20]);
+  });
+
+  test('the first row on a number wins, a manual game is skipped, a missing number is absent', async () => {
+    const found = await gamesByMatchNo(['1', '2', '3'], async () => rows, new Set(['new']));
+    expect(found.get('1')?.id).toBe('a');
+    expect(found.get('2')?.id).toBe('test');
+    expect(found.has('3')).toBe(false);
+  });
+
+  test('a repeated number is asked once', async () => {
+    const reads: string[][] = [];
+    await gamesByMatchNo(['1', '1', '', '2'], async (chunk) => { reads.push(chunk); return []; });
+    expect(reads).toEqual([['1', '2']]);
+  });
 });

@@ -104,6 +104,30 @@ export function mergeIncomingGame(
   return merged;
 }
 
+/** Whether writing `incoming` onto the stored row would change nothing: every
+ *  column the write carries (mergeIncomingGame) already holds that value. The
+ *  comparison is strict, so a column the stored row was read without counts as
+ *  changed. A skipped write leaves `updated` alone, which is what the calendar
+ *  feed's LAST-MODIFIED means by it. */
+export function isGameUnchanged(existing: Record<string, unknown>, incoming: Record<string, unknown>): boolean {
+  return Object.entries(mergeIncomingGame(existing, incoming)).every(([key, value]) => existing[key] === value);
+}
+
+/** The stored games by their external id. An id two rows carry is left out:
+ *  which of them is meant is upsertGame's lookup to answer. */
+export function gamesByExternalId<T extends Record<string, unknown>>(rows: T[]): Map<string, T> {
+  const byId = new Map<string, T>();
+  const twice = new Set<string>();
+  for (const row of rows) {
+    const id = text(row.external_id);
+    if (!id) continue;
+    if (byId.has(id)) twice.add(id);
+    byId.set(id, row);
+  }
+  for (const id of twice) byId.delete(id);
+  return byId;
+}
+
 /** What the börse poll writes onto a stored game's whistle slots, from the
  *  convocations its offers carry — only what changed, so a row already right
  *  costs no write. The name is the börse's spelling whenever it differs. The

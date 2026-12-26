@@ -68,6 +68,7 @@ import { fetchGameCenterGames } from './svrzGameCenter.ts';
 import { buildCoacheeIndex, claimNamesSlot, claimNamesRow, coacheeRowNames, registerNumbers, type CoacheeIndex, type CoacheeQuery, type SvMismatch } from './coacheeIndex.ts';
 import { refereeLinkProblem, startingRefereeId, planCoacheeLinks, planRefereeIdBackfill, manualMatchNo, planRegisterWrite, orphanedHandEntry, type BackfillPlan, type LinkProblem, type RegisterWrite } from './dataHygiene.ts';
 import { withGboSummary, GBO_SUMMARY_VERSION } from './gboSummary.ts';
+import { gamesByExternalId, isGameUnchanged } from './gamesSync.ts';
 import { readStoredDoc, writeStoredDoc, type StoredDoc } from './docstore.ts';
 import { presidentNoteEntry, presidentNoteBelongsToAnother, type PresidentNoteEntry } from './presidentNotes.ts';
 import { fullEarlierReport } from './priorReports.ts';
@@ -3129,10 +3130,18 @@ async function runGamesSync(windowInput: { date?: unknown; from?: unknown; to?: 
   // hand-typed test game, and the refresh below must not rewrite one either.
   const manualIds = await getManualGameIds();
 
+  // One read of what is stored, so a fixture that has not changed since the last
+  // hourly run costs neither its lookups nor a rewrite. Everything else goes
+  // through upsertGame, which reads the row afresh.
+  const storedGames = gamesByExternalId(await withCollection(collectionCandidates.games, (c) =>
+    c.getFullList<AnyRecord>({ filter: 'external_id != ""', fields: Object.keys(mapIncomingGame({})).join(',') })));
+
   let imported = 0;
   for (const row of matchedRows) {
     const { _assigned_people: _unused, ...persistable } = row;
-    await upsertGame(mapIncomingGame(persistable), manualIds, coachees);
+    const incoming = mapIncomingGame(persistable);
+    const stored = storedGames.get(incoming.external_id);
+    if (!stored || !isGameUnchanged(stored, incoming)) await upsertGame(incoming, manualIds, coachees);
     imported += 1;
   }
 
@@ -10748,7 +10757,8 @@ app.get('/api/admin/games/sync-status', requireAdminSession, async (_req: Reques
     try { status = rec ? JSON.parse(asText(rec.value)) as GamesSyncStatus : null; } catch { status = null; }
     // The newest game record is the honest cross-check: a status note can be
     // missing (nothing has run since this shipped) while the data is fine, and
-    // it can say "ok" while every game it touched was already up to date.
+    // it can say "ok" while every game was already up to date. The sync leaves
+    // an unchanged game alone, so this is the last real change, not the last run.
     let newestGame = '';
     try {
       // Projected to two columns, so pulling the list to read its head is

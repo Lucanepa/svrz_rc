@@ -32,6 +32,11 @@ import { removeFile, removeRecordFiles, saveFile, storedName } from './files.ts'
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRecord = Record<string, any>;
 
+/** Bumped after every successful create, update and delete: what a read kept
+ *  in memory (server/writeMemo.ts) compares to know a write has happened. */
+let writeEpochCount = 0;
+export const writeEpoch = (): number => writeEpochCount;
+
 export type ListOptions = {
   filter?: string;
   sort?: string;
@@ -487,6 +492,7 @@ export class RecordCollection {
     } catch (error) {
       throw writeError(meta, error, 'create');
     }
+    writeEpochCount += 1;
     try {
       for (const u of uploads) await saveFile(meta.name, id, u.name, u.data);
     } catch (error) {
@@ -519,6 +525,7 @@ export class RecordCollection {
       for (const u of uploads) await removeFile(meta.name, String(id), u.name).catch(() => undefined);
       throw writeError(meta, error, 'update');
     }
+    writeEpochCount += 1;
     for (const field of replacedFiles) {
       await removeFile(meta.name, String(id), String(existing[field])).catch(() => undefined);
     }
@@ -533,6 +540,7 @@ export class RecordCollection {
     } catch (error) {
       throw writeError(meta, error, 'delete');
     }
+    writeEpochCount += 1;
     await removeRecordFiles(meta.name, String(id)).catch(() => undefined);
     return true;
   }

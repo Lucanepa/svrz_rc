@@ -1,6 +1,7 @@
 import express, { Request, Response as ExpressResponse } from 'express';
 import cors from 'cors';
-import { collection as dbCollection, type RecordCollection } from './db/records.ts';
+import { collection as dbCollection, writeEpoch, type RecordCollection } from './db/records.ts';
+import { writeMemo } from './writeMemo.ts';
 import { assertDatabase } from './db/client.ts';
 import { readStoredFile } from './db/files.ts';
 import dotenv from 'dotenv';
@@ -11256,8 +11257,13 @@ function colleagueFeedback(rec: AnyRecord): AnyRecord {
 
 /** Every filed form about the PERSON behind a coachee row — any season, any
  *  coach — the way the forms database folders them. */
+// Every filed form with its game and coachee is one big read; the app asks for
+// it once per coachee (prior goals on launch, the footprint). Kept 30 s and
+// dropped at the next write: see server/writeMemo.ts. Read only, never mutated.
+const loadFormsRowsKept = writeMemo(loadFormsRows, writeEpoch, 30_000);
+
 async function feedbacksAboutCoachee(coachee: AnyRecord): Promise<AnyRecord[]> {
-  const rows = await loadFormsRows();
+  const rows = await loadFormsRowsKept();
   const probe: FormsRow = {
     rec: { id: `probe-${coachee.id}` }, coachee,
     refereeId: asText(coachee.referee_id), name: asText(coachee.full_name),

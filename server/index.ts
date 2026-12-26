@@ -63,7 +63,8 @@ import { withVmLock, tryVmLock, vmLockHeldBy, VmBlockedError } from './vmlock.ts
 import { fetchBoerseOffers, planReconcile, gameHolder, boersePollMustSkip, boerseFailureLevel, boerseRecovered, type BoerseOfferRow } from './boerse.ts';
 import { nudgeStep, dueNudgeStep, matchEndedAt, nudgeAgo, NUDGE_DAY_MS, NUDGE_MAX_DAYS } from './reportNudge.ts';
 import { handedOverIds, pickSwitch, switchExpiry, switchOpen, switchSettlement, type HandOver, type SlotBooking } from './switchRequests.ts';
-import { isVmMarkedRow, isRowWanted, vmFactsPatch, mergeIncomingGame, boerseCrewPatch, heldGameChange, missingHeldGames, CREW_RELEASE_MIN_DAYS, transformGameCenterGame, refereesSeen, type HeldGameChange, type HeldGameSide, type HeldSlot, type MissingGamesState } from './gamesSync.ts';
+import { createSettingsCache } from './settingsCache.ts';
+import { isVmMarkedRow, isRowWanted, vmFactsPatch, mergeIncomingGame, boerseCrewPatch, heldGameChange, missingHeldGames, CREW_RELEASE_MIN_DAYS, transformGameCenterGame, refereesSeen, gamesByMatchNo, type HeldGameChange, type HeldGameSide, type HeldSlot, type MissingGamesState } from './gamesSync.ts';
 import { fetchGameCenterGames } from './svrzGameCenter.ts';
 import { buildCoacheeIndex, claimNamesSlot, claimNamesRow, coacheeRowNames, registerNumbers, type CoacheeIndex, type CoacheeQuery, type SvMismatch } from './coacheeIndex.ts';
 import { refereeLinkProblem, startingRefereeId, planCoacheeLinks, planRefereeIdBackfill, manualMatchNo, planRegisterWrite, orphanedHandEntry, type BackfillPlan, type LinkProblem, type RegisterWrite } from './dataHygiene.ts';
@@ -3143,12 +3144,21 @@ async function runGamesSync(windowInput: { date?: unknown; from?: unknown; to?: 
   // number the stored row lacks. vmFactsPatch says exactly what is touched;
   // nothing is created here.
   let refreshed = 0;
+  // One read per 50 numbers instead of one per row: most of a window is games
+  // nobody here is watching, and each used to cost its own round trip. A read
+  // that fails leaves the map empty — nothing is refreshed this run, as before.
+  const stored = await gamesByMatchNo(
+    transformed.filter((row) => !wanted(row)).map((row) => asText(row.match_no)),
+    (nos) => withCollection(collectionCandidates.games, (games) =>
+      games.getFullList<AnyRecord>({ filter: nos.map((n) => `match_no = "${escapeFilterValue(n)}"`).join(' || '), sort: '-match_date' })),
+    manualIds,
+  ).catch(() => new Map<string, AnyRecord>());
   for (const row of transformed) {
     if (wanted(row)) continue;
     const matchNo = asText(row.match_no);
     if (!matchNo) continue;
     try {
-      const existing = await findGameByMatchNo(matchNo, { excludeIds: manualIds });
+      const existing = stored.get(matchNo);
       if (!existing) continue;
       const patch = vmFactsPatch(existing, row);
       if (Object.keys(patch).length === 0) continue;
@@ -4968,7 +4978,7 @@ app.delete('/api/admin/error-logs/mute-rules/:id', requireLogReader, async (req:
 // as an unset value: several settings are maps that get read, edited and
 // written back whole, so a swallowed read error saves an empty map over the
 // president's notes or the whole starred list.
-async function getSettingRecord(key: string): Promise<AnyRecord | null> {
+async function readSettingRow(key: string): Promise<AnyRecord | null> {
   // Every other data helper opens this way (getActiveRcPeople,
   // listCoacheesWithFallbackSort, getEligibleGames, upsertGame); these two
   // app_settings helpers were the exception, and it cost the daily reminder a
@@ -4988,6 +4998,15 @@ async function getSettingRecord(key: string): Promise<AnyRecord | null> {
     if (isRecordNotFound(error)) return null;
     throw error;
   }
+}
+
+// Cached for 30 s (server/settingsCache.ts): one page load reads a dozen of
+// these, and every handler that asks for manual_games or test_mode asks again.
+// setSetting is the only writer and drops the key, so an edit shows at once;
+// the TTL only covers a row changed by hand in Postgres.
+const settingRows = createSettingsCache<AnyRecord>({ ttlMs: 30_000 });
+async function getSettingRecord(key: string): Promise<AnyRecord | null> {
+  return settingRows.get(key, () => readSettingRow(key));
 }
 
 // Settings that are maps get read, edited and written back whole, so two
@@ -5079,9 +5098,14 @@ function sanitizeMandates(raw: unknown): Record<string, 'half' | number> {
 }
 
 async function setSetting(key: string, value: string): Promise<void> {
-  const existing = await getSettingRecord(key);
-  if (existing) await withCollection(['app_settings'], (c) => c.update(existing.id, { value }));
-  else await withCollection(['app_settings'], (c) => c.create({ key, value }));
+  try {
+    // Uncached: whether the row exists decides update or create.
+    const existing = await readSettingRow(key);
+    if (existing) await withCollection(['app_settings'], (c) => c.update(existing.id, { value }));
+    else await withCollection(['app_settings'], (c) => c.create({ key, value }));
+  } finally {
+    settingRows.invalidate(key);
+  }
 }
 
 // Effective email test mode: admin DB setting wins, else TEST_MODE env var.

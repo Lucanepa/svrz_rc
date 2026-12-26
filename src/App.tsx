@@ -3135,6 +3135,24 @@ export default function App() {
     }
   };
 
+  // The row as the coach asked for it, before the server has answered. Bumping
+  // gamesPatchSeq retires any list read already out: it was read before this.
+  // Returns the row as it was, for rollBackAssignment.
+  const optimisticAssignment = (gameId: string, rcName: string, rcId: string) => {
+    const before = eligibleGames.find((g) => g.id === gameId);
+    gamesPatchSeq.current++;
+    setEligibleGames((prev) => prev.map((g) => g.id === gameId ? { ...g, assignedRc: rcName, assignedRcId: rcId } : g));
+    return before;
+  };
+  // Only this row, and only if it still shows what we put there: a live push may
+  // have named the real holder while the request was out, and that is the truth.
+  const rollBackAssignment = (gameId: string, before: EligibleGame | undefined, rcId: string) => {
+    gamesPatchSeq.current++;
+    setEligibleGames((prev) => prev.map((g) => g.id === gameId && (g.assignedRcId ?? '') === rcId
+      ? { ...g, assignedRc: before?.assignedRc ?? '', assignedRcId: before?.assignedRcId ?? '' }
+      : g));
+  };
+
   // Answers whether the take landed: a late take mails the referees right
   // after, and a mail about a game the server just refused must not go out.
   const applyRcAssignment = async (gameId: string, rcName: string, previous?: { id?: string; name?: string }): Promise<boolean> => {
@@ -3142,9 +3160,15 @@ export default function App() {
       // Both halves: the id is what decides whose the game is, the name is
       // what an API older than the id reads.
       const rcId = rcAuth.rcId ?? '';
-      await assignRcToGame(gameId, { assignedRc: rcName, assignedRcId: rcId });
-      gamesPatchSeq.current++;
-      setEligibleGames((prev) => prev.map((g) => g.id === gameId ? { ...g, assignedRc: rcName, assignedRcId: rcId } : g));
+      // The row shows the take at once; a refusal puts it back (below). The
+      // late-take mail and the planned-games refresh still wait for the answer.
+      const before = optimisticAssignment(gameId, rcName, rcId);
+      try {
+        await assignRcToGame(gameId, { assignedRc: rcName, assignedRcId: rcId });
+      } catch (err) {
+        rollBackAssignment(gameId, before, rcId);
+        throw err;
+      }
       refreshAfterAssignment(previous, { id: rcId, name: rcName });
       return true;
     } catch (err) {
@@ -3545,9 +3569,13 @@ export default function App() {
   const handleUnassignGame = async (gameId: string) => {
     const previous = eligibleGames.find((g) => g.id === gameId);
     try {
-      await assignRcToGame(gameId, { assignedRc: '', assignedRcId: '' });
-      gamesPatchSeq.current++;
-      setEligibleGames((prev) => prev.map((g) => g.id === gameId ? { ...g, assignedRc: '', assignedRcId: '' } : g));
+      const before = optimisticAssignment(gameId, '', '');
+      try {
+        await assignRcToGame(gameId, { assignedRc: '', assignedRcId: '' });
+      } catch (err) {
+        rollBackAssignment(gameId, before, '');
+        throw err;
+      }
       setrcCoachSummaryData((prev) => prev.map((cs) => ({
         ...cs,
         plannedGames: cs.plannedGames.filter((g) => g.gameId !== gameId),

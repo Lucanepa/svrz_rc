@@ -3146,9 +3146,9 @@ export default function App() {
   };
   // Only this row, and only if it still shows what we put there: a live push may
   // have named the real holder while the request was out, and that is the truth.
-  const rollBackAssignment = (gameId: string, before: EligibleGame | undefined, rcName: string, rcId: string) => {
+  const rollBackAssignment = (gameId: string, before: EligibleGame | undefined, rcId: string) => {
     gamesPatchSeq.current++;
-    setEligibleGames((prev) => prev.map((g) => g.id === gameId && g.assignedRc === rcName && (g.assignedRcId ?? '') === rcId
+    setEligibleGames((prev) => prev.map((g) => g.id === gameId && (g.assignedRcId ?? '') === rcId
       ? { ...g, assignedRc: before?.assignedRc ?? '', assignedRcId: before?.assignedRcId ?? '' }
       : g));
   };
@@ -3166,7 +3166,7 @@ export default function App() {
       try {
         await assignRcToGame(gameId, { assignedRc: rcName, assignedRcId: rcId });
       } catch (err) {
-        rollBackAssignment(gameId, before, rcName, rcId);
+        rollBackAssignment(gameId, before, rcId);
         throw err;
       }
       refreshAfterAssignment(previous, { id: rcId, name: rcName });
@@ -3573,7 +3573,7 @@ export default function App() {
       try {
         await assignRcToGame(gameId, { assignedRc: '', assignedRcId: '' });
       } catch (err) {
-        rollBackAssignment(gameId, before, '', '');
+        rollBackAssignment(gameId, before, '');
         throw err;
       }
       setrcCoachSummaryData((prev) => prev.map((cs) => ({

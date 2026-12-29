@@ -215,7 +215,7 @@ test.describe('the SV-Nr. field on a coachee', () => {
     await editRow(page, 'Mueller, Jürg');
     await page.locator('#coachee-sv-c2').fill('Aldo Neu');
     await expect(page.getByTestId('picker-offer')).toHaveCount(0);
-    await expect(page.getByText(/eintippen und „ins Register aufnehmen" wählen|type their SV no\. and choose "add to the register"/)).toBeVisible();
+    await expect(page.getByText(/Neue Person: SV-Nr\. eintippen|New person: type their SV no\./)).toBeVisible();
   });
 
   test('clearing the field unlinks: the save sends an empty number', async ({ page }) => {
@@ -284,7 +284,7 @@ test.describe('the SV-Nr. field on a coachee', () => {
 
     const note = page.getByTestId('coachee-refusal');
     await expect(note).toContainText(/bereits „Rita Zwahlen" zugeordnet/);
-    await expect(note).toContainText(/dieselbe Person|same person/);
+    await expect(note).toContainText(/Gleiche Person|Same person/);
     // The same entry would be refused again: the button waits for a change.
     await expect(addButton).toBeDisabled();
     expect(posts).toBe(1);

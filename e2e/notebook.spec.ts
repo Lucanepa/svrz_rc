@@ -339,7 +339,7 @@ test.describe('Into the form', () => {
     await openFeedbackForm(page);
     await openPad(page);
     await sheet(page).getByRole('button', { name: /^(Übernehmen…|Insert…)$/ }).click();
-    await expect(sheet(page).getByText(/Teil des Feedbacks|part of the feedback/)).toBeVisible();
+    await expect(sheet(page).getByText(/Geht mit dem PDF per E-Mail|Goes to the referee by e-mail with the PDF/)).toBeVisible();
     await sheet(page).getByRole('button', { name: /1 Seite → Bemerkungen \(1\. SR\)|1 page → Remarks \(1\. SR\)/ }).click();
     await expect(page.getByText(/übernommen|inserted/).first()).toBeVisible();
     // The rich fields are contenteditable: ask for the text, not a value.

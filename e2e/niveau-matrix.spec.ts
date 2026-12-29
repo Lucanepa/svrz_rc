@@ -68,7 +68,7 @@ test('an edit is stored as an override of that row alone, and Reset undoes it', 
   // The confirmation is the app's own modal, so it is click, then answer.
   await page.getByRole('button', { name: 'Auf offizielle Tabelle zurücksetzen' }).click();
   await expect(page.getByTestId('confirm-dialog')).toBeVisible();
-  await expect(page.getByTestId('confirm-dialog')).toContainText(/offiziell/i);
+  await expect(page.getByTestId('confirm-dialog')).toContainText(/Abweichungen/);
   await page.getByTestId('confirm-accept').click();
   await expect(page.getByText('Keine Abweichung von der offiziellen Tabelle')).toBeVisible();
   // Polled: the save that carries the reset leaves after the screen has updated.

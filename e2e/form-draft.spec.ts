@@ -353,7 +353,7 @@ test.describe('The device keeps the work', () => {
     await expect(row).toHaveText(`#${GAME.matchNo} · ${DRAFT_LABEL}`);
     await expect(page.getByText('gonefromlist0001')).toHaveCount(0);
     // And it says why there is nothing to resume.
-    await expect(page.getByText(/not in your games list right now|steht gerade nicht in deiner Spielliste/)).toBeVisible();
+    await expect(page.getByText(/Game not in your list|Spiel nicht in deiner Liste/)).toBeVisible();
   });
 });
 
@@ -421,7 +421,7 @@ test.describe('The portable file', () => {
     // that can read it.
     await pickDraftFile(page, draftFile({ minReader: 99 }));
 
-    await expect(errorToast(page)).toContainText(/newer version of the app|neueren Version der App/);
+    await expect(errorToast(page)).toContainText(/newer app version|neueren App-Version/);
 
     // Refused means refused: no form, no stored draft, no row on the list.
     await expect(page.getByRole('heading', { name: /Tips & Tricks|Tipps & Tricks/ })).toHaveCount(0);
@@ -818,7 +818,7 @@ test.describe('A report that has just gone leaves the banner', () => {
     expect((await storedRole(page, '1. SR')).status).toBe('editing');
 
     await sendButton(page).click();
-    await page.getByRole('dialog').getByRole('button', { name: /^(Save|Speichern)$/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /^(Senden|Send)$/ }).click();
     await expect(closedRoleBox(page)).toBeVisible();
     // The line that says the mail went out — and would carry a warning about
     // the copy — has to survive the refetch the send kicks off. The loaders
@@ -869,7 +869,7 @@ test.describe('A report that has just gone leaves the banner', () => {
     expect((await storedRole(page, '1. SR')).status).toBe('editing');
 
     await sendButton(page).click();
-    await page.getByRole('dialog').getByRole('button', { name: /^(Save|Speichern)$/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /^(Senden|Send)$/ }).click();
     // The strip under the locked form takes the store's word for the role —
     // 'queued' — which it can only have once the list was re-read behind the
     // send; fired and forgotten, it read "Feedback submitted".

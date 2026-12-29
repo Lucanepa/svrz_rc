@@ -49,5 +49,5 @@ test('test mode says so instead of claiming a mail went out', async ({ page }) =
   await page.getByRole('button', { name: /Send reminder|Erinnerung senden/ }).click();
   await page.getByRole('button', { name: /^(Send|Senden)$/ }).click();
 
-  await expect(page.getByText(/Test mode is on|Test-Modus ist aktiv/)).toBeVisible();
+  await expect(page.getByText(/Test mode: no e-mail sent|Test-Modus: keine E-Mail/)).toBeVisible();
 });

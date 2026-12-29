@@ -16,7 +16,7 @@ type Lang = 'DE' | 'EN';
 const STR = {
   DE: {
     title: (s: string) => `Budget ${s}`,
-    hint: 'Was die Saison zur Verfügung hat und was davon schon gebunden ist. Geplante und offene Spiele zählen schon mit, so bleibt, womit du noch planen kannst.',
+    hint: 'Geplante und offene Spiele sind schon abgezogen.',
     remaining: 'Verbleibend', over: 'Budget überschritten',
     budget: 'Budget', edit: 'Ändern', save: 'Speichern', cancel: 'Abbrechen', remove: 'Entfernen',
     visits: 'Besuche erledigt', upcoming: 'Besuche geplant & offen', meetings: 'RC-Sitzungen', extras: 'Extras',
@@ -25,14 +25,13 @@ const STR = {
     noExtras: 'Keine',
     addExtra: 'Extra hinzufügen', extraLabel: 'Bezeichnung', extraAmount: 'CHF',
     delExtra: (l: string) => `Extra «${l}» entfernen?`,
-    delExtraBody: 'Der Betrag wird nicht mehr vom Budget abgezogen.',
     paidOut: 'Ausbezahlt', owed: 'Noch auszuzahlen',
     saved: 'Budget gespeichert.',
     legendSpent: 'Gebraucht', legendUpcoming: 'Geplant & offen', legendLeft: 'Frei',
   },
   EN: {
     title: (s: string) => `Budget ${s}`,
-    hint: 'What the season has to spend and how much of it is already committed. Planned and outstanding games count already, so what is left is what you can still plan with.',
+    hint: 'Planned and outstanding games are already deducted.',
     remaining: 'Remaining', over: 'Over budget',
     budget: 'Budget', edit: 'Change', save: 'Save', cancel: 'Cancel', remove: 'Remove',
     visits: 'Visits completed', upcoming: 'Visits planned & outstanding', meetings: 'RC meetings', extras: 'Extras',
@@ -41,7 +40,6 @@ const STR = {
     noExtras: 'None',
     addExtra: 'Add extra', extraLabel: 'Description', extraAmount: 'CHF',
     delExtra: (l: string) => `Remove the extra “${l}”?`,
-    delExtraBody: 'Its amount is no longer taken off the budget.',
     paidOut: 'Paid out', owed: 'Still to pay out',
     saved: 'Budget saved.',
     legendSpent: 'Spent', legendUpcoming: 'Planned & outstanding', legendLeft: 'Left',
@@ -111,7 +109,7 @@ export default function BudgetCard({ lang, season, settingsLoading, rows, cap, v
 
   const removeExtra = async (id: string, label: string) => {
     if (!settings) return;
-    if (!(await confirmDialog({ title: t.delExtra(label), message: t.delExtraBody, confirmLabel: t.remove, tone: 'danger', lang }))) return;
+    if (!(await confirmDialog({ title: t.delExtra(label), confirmLabel: t.remove, tone: 'danger', lang }))) return;
     await save({ ...settings, extras: settings.extras.filter((e) => e.id !== id) });
   };
 

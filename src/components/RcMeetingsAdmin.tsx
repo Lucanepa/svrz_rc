@@ -20,7 +20,7 @@ type Lang = 'DE' | 'EN';
 const STR = {
   DE: {
     title: 'RC-Sitzungen',
-    hint: 'Erscheinen bei allen Referee Coaches auf der Startseite und im Kalender-Abo. Wer teilgenommen hat, hakst du oben pro Coach ab. Das gibt eine Zeile auf der Spesenabrechnung.',
+    hint: 'Teilnahme oben pro Coach abhaken.',
     add: 'RC-Sitzung hinzufügen',
     none: 'Für diese Saison ist noch keine RC-Sitzung erfasst.',
     fTitle: 'Titel', fDate: 'Datum', fStart: 'Beginn', fEnd: 'Ende', fLink: 'Videocall-Link (optional)',
@@ -32,15 +32,15 @@ const STR = {
     badLink: 'Der Link muss mit https:// beginnen.',
     delTitle: (d: string) => `RC-Sitzung vom ${d} löschen?`,
     delBody: (n: number) => n > 0
-      ? `${n} Coach${n === 1 ? '' : 'es'} ${n === 1 ? 'ist' : 'sind'} als Teilnehmer:in erfasst. Die Zeile verschwindet von ${n === 1 ? 'seiner/ihrer' : 'ihren'} Spesenabrechnung${n === 1 ? '' : 'en'}.`
-      : 'Sie verschwindet von der Startseite und aus dem Kalender aller Coaches.',
+      ? `${n} ${n === 1 ? 'Teilnahme verschwindet' : 'Teilnahmen verschwinden'} von der Spesenabrechnung.`
+      : undefined,
     attended: (n: number) => `${n} teilgenommen`,
     noTime: 'ohne Uhrzeit',
     defaultTitle: 'RC-Sitzung',
   },
   EN: {
     title: 'RC meetings',
-    hint: 'Shown to every referee coach on Home and in their calendar feed. Tick who attended per coach above. That puts a line on their expense sheet.',
+    hint: 'Tick attendance per coach above.',
     add: 'Add RC meeting',
     none: 'No RC meeting recorded for this season yet.',
     fTitle: 'Title', fDate: 'Date', fStart: 'Start', fEnd: 'End', fLink: 'Video-call link (optional)',
@@ -52,8 +52,8 @@ const STR = {
     badLink: 'The link must start with https://.',
     delTitle: (d: string) => `Delete the RC meeting of ${d}?`,
     delBody: (n: number) => n > 0
-      ? `${n} coach${n === 1 ? ' is' : 'es are'} recorded as attending. The line disappears from their expense sheet${n === 1 ? '' : 's'}.`
-      : 'It disappears from every coach’s Home and calendar.',
+      ? `${n} ${n === 1 ? 'attendance disappears' : 'attendances disappear'} from the expense sheets.`
+      : undefined,
     attended: (n: number) => `${n} attended`,
     noTime: 'no time set',
     defaultTitle: 'RC meeting',

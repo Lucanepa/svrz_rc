@@ -41,32 +41,32 @@ const STR = {
     nReports: (n: number) => (n === 0 ? 'keine Note' : `${n} Bericht${n === 1 ? '' : 'e'}`),
     nGrades: (n: number) => `${n} Note${n === 1 ? '' : 'n'}`,
     seasonsTitle: 'Deine Saisons im Vergleich',
-    seasonsDesc: 'Jede Zeile ist deine Ø Note in einer Saison, über alle Noten aus deinen Berichten. Wo du in einer Saison beide Rollen hattest, steht darunter die Note als 1. und als 2. SR. A steht links, E rechts; der graue Strich ist C, der Normalfall. Ein hohler Punkt steht für weniger als 3 Berichte.',
+    seasonsDesc: 'Hohler Punkt: weniger als 3 Berichte.',
     seasonsLine: (r: Reading, s: string, p: string) => (r === 'improved'
       ? `Deine Ø Note ${s} ist besser als ${p}.`
       : r === 'worse' ? `Deine Ø Note ${s} ist tiefer als ${p}.` : `Deine Ø Note ${s} ist etwa gleich wie ${p}.`),
     trendTitle: 'Entwicklung',
-    trendDesc: 'Jeder Punkt ist die Ø Note eines Berichts, der älteste links, der neueste rechts. Oben steht A, unten E; die gestrichelte Linie ist C, der Normalfall. Ein hohler Punkt ist ein Bericht mit weniger als 3 Noten.',
+    trendDesc: 'Ø Note pro Bericht. Hohler Punkt: weniger als 3 Noten.',
     trendLine: (r: Reading) => (r === 'improved'
       ? 'Seit deinem ersten Bericht ist deine Ø Note gestiegen.'
       : r === 'worse' ? 'Seit deinem ersten Bericht ist deine Ø Note gesunken.' : 'Seit deinem ersten Bericht ist deine Ø Note etwa gleich geblieben.'),
     distTitle: 'Notenverteilung',
-    distDesc: 'So oft hast du jede Note erhalten, über alle Kriterien deiner Berichte. Ein C− oder C+ zählt hier als C.',
+    distDesc: 'C− und C+ zählen als C.',
     sectionsTitle: 'Ø Note pro Abschnitt',
-    sectionsDesc: (role: string) => `Jeder Punkt ist deine Ø Note in einem Abschnitt des Formulars als ${role}. A steht links, E rechts; der graue Strich ist C, der Normalfall. Ein hohler Punkt steht für weniger als 3 Berichte.`,
+    sectionsDesc: 'Hohler Punkt: weniger als 3 Berichte.',
     criteriaTitle: 'Ø Note pro Kriterium',
-    criteriaDesc: (role: string) => `Jeder Punkt ist deine Ø Note in einem Kriterium des Formulars als ${role}, nach Abschnitt gruppiert. A steht links, E rechts; der graue Strich ist C, der Normalfall. Ein hohler Punkt steht für weniger als 3 Berichte.`,
-    ghostDesc: (s: string) => ` Der graue Ring zeigt deine Ø Note in den Saisons vor ${s}, die Linie den Schritt seither.`,
+    criteriaDesc: 'Hohler Punkt: weniger als 3 Berichte.',
+    ghostDesc: (s: string) => ` Grauer Ring: vor ${s}.`,
     earlier: 'frühere Saisons',
     swTitle: 'Stärken & Baustellen',
-    swDesc: (role: string) => `Jedes Kriterium verglichen mit deiner eigenen Ø Note als ${role}. Markiert wird ein Kriterium erst ab 3 Berichten und mit mindestens einem Drittel Note Abstand.`,
+    swDesc: 'Verglichen mit deiner eigenen Ø Note, ab 3 Berichten.',
     strong: 'Gelingt dir besonders gut',
     weak: 'Daran kannst du arbeiten',
-    swNone: 'Noch nichts markiert: Dafür braucht ein Kriterium Noten aus mindestens 3 Berichten, die sich deutlich von deinem Durchschnitt abheben.',
-    empty: 'Sobald ein Bericht mit Noten abgelegt ist, siehst du hier deine Zahlen.',
-    emptySeason: 'In dieser Saison gibt es noch keinen Bericht mit Noten.',
+    swNone: 'Noch nichts markiert.',
+    empty: 'Noch kein Bericht mit Noten.',
+    emptySeason: 'In dieser Saison noch kein Bericht mit Noten.',
     methodTitle: 'So zählen wir',
-    method: 'Gezählt werden alle deine Berichte ausser Testspielen. Eine Ø Note ist der Durchschnitt aller Noten auf der Skala von E bis A und wird als Buchstabe angezeigt; ein C− oder C+ zählt als C. Eine Saison dauert von September bis April. Die Zahlen kommen nur aus deinen eigenen Berichten. Mit anderen Schiedsrichterinnen und Schiedsrichtern wird nichts verglichen.',
+    method: 'Nur deine eigenen Berichte, ohne Testspiele. Kein Vergleich mit anderen.',
   },
   EN: {
     seasonPick: 'Pick a season',
@@ -85,32 +85,32 @@ const STR = {
     nReports: (n: number) => (n === 0 ? 'no grade' : `${n} report${n === 1 ? '' : 's'}`),
     nGrades: (n: number) => `${n} grade${n === 1 ? '' : 's'}`,
     seasonsTitle: 'Your seasons compared',
-    seasonsDesc: 'Each row is your average grade in one season, over every grade in your reports. Where you had both roles in a season, the grade as 1st and as 2nd referee is shown below it. A is on the left, E on the right; the grey mark is C, the normal case. A hollow dot stands for fewer than 3 reports.',
+    seasonsDesc: 'Hollow dot: fewer than 3 reports.',
     seasonsLine: (r: Reading, s: string, p: string) => (r === 'improved'
       ? `Your average in ${s} is better than in ${p}.`
       : r === 'worse' ? `Your average in ${s} is lower than in ${p}.` : `Your average in ${s} is about the same as in ${p}.`),
     trendTitle: 'Over time',
-    trendDesc: 'Each dot is the average grade of one report, the oldest on the left, the newest on the right. A is at the top, E at the bottom; the dashed line is C, the normal case. A hollow dot is a report with fewer than 3 grades.',
+    trendDesc: 'Average grade per report. Hollow dot: fewer than 3 grades.',
     trendLine: (r: Reading) => (r === 'improved'
       ? 'Since your first report your average has gone up.'
       : r === 'worse' ? 'Since your first report your average has gone down.' : 'Since your first report your average has stayed about the same.'),
     distTitle: 'Grade distribution',
-    distDesc: 'How often you received each grade, over every criterion of your reports. A C− or C+ counts as a C here.',
+    distDesc: 'C− and C+ count as C.',
     sectionsTitle: 'Average per section',
-    sectionsDesc: (role: string) => `Each dot is your average grade in one section of the form as ${role}. A is on the left, E on the right; the grey mark is C, the normal case. A hollow dot stands for fewer than 3 reports.`,
+    sectionsDesc: 'Hollow dot: fewer than 3 reports.',
     criteriaTitle: 'Average per criterion',
-    criteriaDesc: (role: string) => `Each dot is your average grade in one criterion of the form as ${role}, grouped by section. A is on the left, E on the right; the grey mark is C, the normal case. A hollow dot stands for fewer than 3 reports.`,
-    ghostDesc: (s: string) => ` The grey ring shows your average in the seasons before ${s}, and the line the step since.`,
+    criteriaDesc: 'Hollow dot: fewer than 3 reports.',
+    ghostDesc: (s: string) => ` Grey ring: before ${s}.`,
     earlier: 'earlier seasons',
     swTitle: 'Strengths & areas to work on',
-    swDesc: (role: string) => `Each criterion compared with your own average as ${role}. A criterion is marked only from 3 reports on and when it is at least a third of a grade apart.`,
+    swDesc: 'Compared with your own average, from 3 reports on.',
     strong: 'Your strongest',
     weak: 'To work on',
-    swNone: 'Nothing marked yet: a criterion needs grades from at least 3 reports that stand out clearly from your average.',
-    empty: 'As soon as a report with grades is filed, your numbers show here.',
-    emptySeason: 'There is no report with grades in this season yet.',
+    swNone: 'Nothing marked yet.',
+    empty: 'No report with grades yet.',
+    emptySeason: 'No report with grades this season yet.',
     methodTitle: 'How we count',
-    method: 'Every report of yours counts except test games. An average is the mean of all grades on the scale from E to A and is shown as a letter; a C− or C+ counts as a C. A season runs from September to April. The numbers come from your own reports only. Nothing is compared with other referees.',
+    method: 'Your own reports only, without test games. No comparison with others.',
   },
 };
 
@@ -327,13 +327,13 @@ export default function CoacheeFileStats({ entries, lang }: { entries: FileStats
             />
           )}
 
-          <Block title={`${t.sectionsTitle} · ${roleName}`} desc={t.sectionsDesc(roleName) + (ghostOn ? t.ghostDesc(pickedName) : '')} testId="coachee-stats-sections">
+          <Block title={`${t.sectionsTitle} · ${roleName}`} desc={t.sectionsDesc + (ghostOn ? t.ghostDesc(pickedName) : '')} testId="coachee-stats-sections">
             <GradeScale rows={sectionRows} nLabel={t.nReports} />
             {ghostLegend}
           </Block>
 
           {sw && (
-            <Block title={`${t.swTitle} · ${roleName}`} desc={t.swDesc(roleName)} testId="coachee-stats-strengths">
+            <Block title={`${t.swTitle} · ${roleName}`} desc={t.swDesc} testId="coachee-stats-strengths">
               {sw.strong.length === 0 && sw.weak.length === 0 ? (
                 <p className="text-sm text-stone-500">{t.swNone}</p>
               ) : (
@@ -358,7 +358,7 @@ export default function CoacheeFileStats({ entries, lang }: { entries: FileStats
             </Block>
           )}
 
-          <Block title={`${t.criteriaTitle} · ${roleName}`} desc={t.criteriaDesc(roleName) + (ghostOn ? t.ghostDesc(pickedName) : '')} testId="coachee-stats-criteria">
+          <Block title={`${t.criteriaTitle} · ${roleName}`} desc={t.criteriaDesc + (ghostOn ? t.ghostDesc(pickedName) : '')} testId="coachee-stats-criteria">
             <GradeScaleGrid>
               {criteriaGroups.map((g) => (
                 <div key={g.section} className={`${WIDE_SCALE_ROW} mb-4 last:mb-0`}>

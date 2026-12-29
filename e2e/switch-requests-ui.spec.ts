@@ -171,7 +171,7 @@ test('"Tausch angefragt" withdraws the request, after asking', async ({ page }) 
   const pending = page.getByTestId('take-switch-pending');
   await pending.click();
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText(/Carlos Castro .*(e-mail|E-Mail)/);
+  await expect(dialog).toContainText(/Carlos Castro (observes|beobachtet) /);
   // Kept: nothing is sent.
   await dialog.getByRole('button', { name: /^(Keep it|Behalten)$/ }).click();
   expect(posted).toEqual([]);

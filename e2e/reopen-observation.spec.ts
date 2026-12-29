@@ -107,7 +107,7 @@ test('reopening makes it a form again, and sending replaces the record it came f
 
   await page.getByTestId('reopen-observation').click();
   // Honest about what the send will do.
-  await expect(page.getByText(/ersetzt|replaces the filed report/)).toBeVisible();
+  await expect(page.getByText(/ersetzt|replaces the report/)).toBeVisible();
   await expect(tipsBox(page)).toBeEnabled();
   await expect(page.getByRole('button', { name: /Erneut senden|Send again/ })).toBeVisible();
 
@@ -126,7 +126,7 @@ test('reopening makes it a form again, and sending replaces the record it came f
   await rateEverything(page);
 
   await page.getByRole('button', { name: /Erneut senden|Send again/ }).click();
-  await page.getByRole('button', { name: /^(Speichern|Save)$/ }).last().click();
+  await page.getByRole('button', { name: /^(Senden|Send)$/ }).last().click();
 
   await expect.poll(() => posted.length, { timeout: 15000 }).toBe(1);
   // The whole point: the server is told WHICH report this corrects, so it

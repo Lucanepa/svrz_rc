@@ -237,7 +237,7 @@ test.describe('the coachee file page', () => {
     await stats.getByTestId('coachee-stats-seasons').getByRole('button', { name: 'Alle Saisons' }).click();
     await stats.getByTestId('coachee-stats-roles').getByRole('button', { name: '2. SR' }).click();
     await expect(stats.getByTestId('coachee-stats-criterion')).toHaveCount(1);
-    await expect(stats.getByTestId('coachee-stats-method')).toContainText('ausser Testspielen');
+    await expect(stats.getByTestId('coachee-stats-method')).toContainText('ohne Testspiele');
   });
 
   test('statistics without a single grade say so', async ({ page }) => {
@@ -245,7 +245,7 @@ test.describe('the coachee file page', () => {
     await page.route('**/api/coachee-file', (r) => r.fulfill({ json: FILE }));
     await signIn(page, 'EN');
     await page.getByRole('tab', { name: 'Statistics' }).click();
-    await expect(page.getByTestId('coachee-stats-empty')).toHaveText('As soon as a report with grades is filed, your numbers show here.');
+    await expect(page.getByTestId('coachee-stats-empty')).toHaveText('No report with grades yet.');
   });
 
   test('a wrong PIN and a lockout each say so', async ({ page }) => {

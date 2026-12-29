@@ -65,7 +65,7 @@ test('a remembered signature stands in the coach\'s box and goes out with the re
   await expect(rcSig(page)).toHaveAttribute('src', KEPT);
 
   await page.getByRole('button', { name: /Confirm and send|Bestätigen und senden/ }).click();
-  await page.getByRole('button', { name: /^(Speichern|Save)$/ }).last().click();
+  await page.getByRole('button', { name: /^(Senden|Send)$/ }).last().click();
   await expect.poll(() => posted.length, { timeout: 15000 }).toBe(1);
   expect((posted[0].formData as { rcSignature: string }).rcSignature).toBe(KEPT);
 });
@@ -83,7 +83,7 @@ test('taken off a report it stays off, and the report asks for the coach\'s sign
 
   await page.getByRole('button', { name: /Confirm and send|Bestätigen und senden/ }).click();
   await expect(page.getByText(/Referee Coach|Referee-Coach/).filter({ hasText: /signature|Unterschrift/ }).first()).toBeVisible();
-  await expect(page.getByRole('button', { name: /^(Speichern|Save)$/ })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /Send the feedback by email|Feedback per E-Mail senden/ })).toHaveCount(0);
 });
 
 test('over the kept signature the coach\'s button says it signs again; taken off, the kept one is one tap away', async ({ page }) => {

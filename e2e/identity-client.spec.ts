@@ -199,7 +199,7 @@ test.describe('the confirm dialog names the referee the report is about', () => 
 
     await fillWholeForm(page);
     await page.getByRole('button', { name: /Confirm and send|Bestätigen und senden/ }).click();
-    const dialog = page.getByRole('heading', { name: /Save feedback|Feedback speichern/ }).locator('xpath=..');
+    const dialog = page.getByRole('heading', { name: /Send the feedback by email|Feedback per E-Mail senden/ }).locator('xpath=..');
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText(`${second.full_name} <${second.email}>`);
     await expect(dialog).not.toContainText(COACHEE.email);

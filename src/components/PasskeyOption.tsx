@@ -66,7 +66,7 @@ export default function PasskeyOption({ lang, rcId }: { lang: 'DE' | 'EN'; rcId:
         markPasskeyOnDevice(rcId, true, added.credentialId);
         setHere(true);
       }
-      toast.success(de ? 'Eingerichtet. Beim nächsten Mal genügt dein Fingerabdruck oder dein Gesicht.' : 'Set up. Next time your fingerprint or face is enough.');
+      toast.success(de ? 'Eingerichtet.' : 'Set up.');
       await load();
     } catch (error) {
       if (isPasskeyCancel(error)) return;
@@ -92,8 +92,8 @@ export default function PasskeyOption({ lang, rcId }: { lang: 'DE' | 'EN'; rcId:
     const ok = await confirmDialog({
       title: de ? 'Passkey entfernen?' : 'Remove passkey?',
       message: de
-        ? `„${entry.label}“ kann sich danach nicht mehr per Fingerabdruck anmelden. Das Team-Passwort bleibt.`
-        : `"${entry.label}" can no longer sign in with a fingerprint after this. The team password stays.`,
+        ? `„${entry.label}“: danach nur noch mit dem Team-Passwort.`
+        : `"${entry.label}": team password only after this.`,
       confirmLabel: de ? 'Entfernen' : 'Remove',
       cancelLabel: de ? 'Abbrechen' : 'Cancel',
       tone: 'danger',
@@ -124,9 +124,6 @@ export default function PasskeyOption({ lang, rcId }: { lang: 'DE' | 'EN'; rcId:
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="w-full min-h-12 inline-flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
-        title={de
-          ? 'Anmelden mit Fingerabdruck, Gesicht oder Geräte-PIN statt mit dem Team-Passwort.'
-          : 'Sign in with your fingerprint, face or device PIN instead of the team password.'}
       >
         <Fingerprint size={18} />
         <span className="flex-1 text-left">{de ? 'Anmeldung per Fingerabdruck' : 'Fingerprint or face sign-in'}</span>
@@ -195,8 +192,8 @@ export default function PasskeyOption({ lang, rcId }: { lang: 'DE' | 'EN'; rcId:
           )}
           <p className="text-[11px] text-stone-400">
             {de
-              ? 'Dein Fingerabdruck und dein Gesicht verlassen das Gerät nie. Nur auf deinem eigenen Gerät einrichten.'
-              : 'Your fingerprint and your face never leave the device. Only set this up on your own device.'}
+              ? 'Fingerabdruck und Gesicht bleiben auf dem Gerät. Nur auf deinem eigenen einrichten.'
+              : 'Fingerprint and face stay on the device. Only set this up on your own.'}
           </p>
         </div>
       )}

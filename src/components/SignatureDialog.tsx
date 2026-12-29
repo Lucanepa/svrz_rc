@@ -89,7 +89,6 @@ export default function SignatureDialog({ lang, title, initialStrokes, onDraftCh
     const queuedBefore = getConfirmSnapshot();
     const answer = confirmDialog({
       title: de ? 'Unterschrift verwerfen?' : 'Discard the signature?',
-      message: de ? 'Was du gezeichnet hast, wird gelöscht.' : 'What you have drawn is deleted.',
       confirmLabel: de ? 'Verwerfen' : 'Discard',
       cancelLabel: de ? 'Weiter unterschreiben' : 'Keep signing',
       tone: 'danger',
@@ -313,11 +312,11 @@ function RelaySection({ lang, relay }: { lang: 'DE' | 'EN'; relay: SignatureRela
       <p className="mt-3 pt-3 border-t border-stone-200 text-[11px] text-stone-500 text-center">
         {relay.kind === 'demo'
           ? (de
-            ? 'Im Demo-Modus kannst du nur hier unterschreiben. Der QR-Code zum Unterschreiben auf dem Handy braucht den Server.'
-            : 'In the demo you can only sign here. The QR code for signing on a phone needs the server.')
+            ? 'Demo: Unterschreiben geht nur hier.'
+            : 'Demo: you can only sign here.')
           : (de
-            ? 'Unterschreiben auf dem Handy ist gerade nicht möglich (offline). Hier unterschreiben funktioniert.'
-            : 'Signing on a phone isn’t available right now (offline). Signing here works.')}
+            ? 'Offline: Unterschreiben geht nur hier.'
+            : 'Offline: you can only sign here.')}
       </p>
     );
   }

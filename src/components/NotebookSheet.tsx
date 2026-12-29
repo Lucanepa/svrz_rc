@@ -618,7 +618,7 @@ export default function NotebookSheet({ lang, ownerId, pages, status, insert, re
   // says so only where something was typed.
   const clearInk = async () => {
     if (inkPage.strokes.length === 0 || !inkWritable) return;
-    const message = current && hasTyped(current) ? tp.padClearInkMsg : tp.padClearInkMsgNoText;
+    const message = current && hasTyped(current) ? tp.padClearInkMsg : undefined;
     if (inkPage.strokes.length > 3 && !(await confirmDialog({ title: tp.padClearInkTitle, message, tone: 'danger', lang }))) return;
     commitInk({ ...inkPage, strokes: [] });
   };

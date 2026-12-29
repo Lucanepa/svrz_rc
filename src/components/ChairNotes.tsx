@@ -28,7 +28,7 @@ type Tick = '' | 'up' | 'check' | 'down';
 
 const STR = {
   DE: {
-    hint: 'Vertrauliche Notizen der Referee Coaches zu abgeschickten Feedbacks, nur hier sichtbar. Der Schiedsrichter erfährt nichts davon. Neueste Spiele zuerst.',
+    hint: 'Vertraulich, nur hier sichtbar.',
     tabNotes: 'Notizen',
     tabOverview: 'Übersicht pro SR',
     motivation: 'Motivation',
@@ -51,9 +51,9 @@ const STR = {
     emptyFiltered: 'Keine Notiz passt zu diesen Filtern.',
     by: (author: string, rc: string) => `${author} (zu ${rc}s Beobachtung)`,
     srNotes: 'Rückmeldungen aus SR-Spielen (4.4.10)',
-    srNotesHint: 'Hat ein Referee Coach neben einem Coachee gepfiffen, wird statt des Feedbackformulars diese kurze Rückmeldung ausgefüllt. Sie geht nur ans RC-Präsidium und zählt nicht ans Saisonziel.',
+    srNotesHint: 'Nur fürs RC-Präsidium. Zählt nicht ans Saisonziel.',
     srEmpty: 'Noch keine Rückmeldungen.',
-    swapped: '1. und 2. SR wurden getauscht (Ziff. 7.3). Die Rollen oben sind die tatsächlich gepfiffenen. Bei Swiss Volley ist es noch andersherum erfasst.',
+    swapped: '1. und 2. SR getauscht (Ziff. 7.3). Bei Swiss Volley noch andersherum.',
     markRead: 'Als gelesen markieren',
     read: 'Gelesen',
     unread: 'ungelesen',
@@ -64,7 +64,7 @@ const STR = {
     editTags: 'Tags',
     addTag: '+ Tag',
     tagsFor: (name: string) => `Tags für ${name}`,
-    tagsHint: 'Nur du siehst diese Tags und die Notiz. Sie bleiben über die Saisons hinweg stehen.',
+    tagsHint: 'Nur für dich sichtbar, saisonübergreifend.',
     ownTag: 'Eigener Tag',
     addOwn: 'Hinzufügen',
     memo: 'Deine Notiz',
@@ -76,12 +76,11 @@ const STR = {
     season: 'Saison',
     colName: 'Name', colLevel: 'Niveau', colGroup: 'Gruppe', colVisits: 'Besuche', colLast: 'Letzter',
     colMotivation: 'Motivation', colEinstufung: 'Einstufung', colGoal: 'SR-Ziel', colTags: 'Deine Tags', colUnread: 'Ungelesen',
-    overviewHint: 'Eine Zeile pro Coachee der Saison, mit dem letzten Formular. Die Filter oben gelten auch hier.',
     overviewEmpty: 'Keine Coachees passen zu diesen Filtern.',
     loadFailed: 'Konnte nicht geladen werden.',
   },
   EN: {
-    hint: 'Confidential notes referee coaches wrote on feedback they have sent, visible only here. The referee is never told about them. Newest games first.',
+    hint: 'Confidential, visible only here.',
     tabNotes: 'Notes',
     tabOverview: 'Overview per referee',
     motivation: 'Motivation',
@@ -104,9 +103,9 @@ const STR = {
     emptyFiltered: 'No note matches these filters.',
     by: (author: string, rc: string) => `${author} (on ${rc}'s observation)`,
     srNotes: 'Notes from games a coach refereed (4.4.10)',
-    srNotesHint: 'When a referee coach whistled next to a coachee, this short note takes the place of the feedback form. It reaches the RC chair only and never counts toward a season target.',
+    srNotesHint: 'For the RC chair only. Does not count toward the season target.',
     srEmpty: 'No notes yet.',
-    swapped: '1st and 2nd referee were swapped (section 7.3). The roles above are the ones actually whistled. Swiss Volley still has it the other way round.',
+    swapped: '1st and 2nd referee swapped (section 7.3). Swiss Volley still has it the other way round.',
     markRead: 'Mark as read',
     read: 'Read',
     unread: 'unread',
@@ -117,7 +116,7 @@ const STR = {
     editTags: 'Tags',
     addTag: '+ Tag',
     tagsFor: (name: string) => `Tags for ${name}`,
-    tagsHint: 'Only you see these tags and the note. They stay from season to season.',
+    tagsHint: 'Visible only to you, kept across seasons.',
     ownTag: 'Own tag',
     addOwn: 'Add',
     memo: 'Your note',
@@ -129,7 +128,6 @@ const STR = {
     season: 'Season',
     colName: 'Name', colLevel: 'Level', colGroup: 'Group', colVisits: 'Visits', colLast: 'Last',
     colMotivation: 'Motivation', colEinstufung: 'Einstufung', colGoal: 'Goal', colTags: 'Your tags', colUnread: 'Unread',
-    overviewHint: 'One row per coachee of the season, with the latest form. The filters above apply here too.',
     overviewEmpty: 'No coachee matches these filters.',
     loadFailed: 'Could not be loaded.',
   },
@@ -467,7 +465,6 @@ export default function ChairNotes({ lang }: { lang: Lang }) {
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-xs text-stone-500 leading-snug flex-1 min-w-[14rem]">{t.overviewHint}</p>
             <select aria-label={t.season} value={season} onChange={(e) => setSeason(Number(e.target.value))} className="h-8 rounded-lg border border-stone-200 bg-white px-2 text-xs">
               {[currentSeason(), currentSeason() - 1].map((s) => <option key={s} value={s}>{seasonLabel(s)}</option>)}
             </select>

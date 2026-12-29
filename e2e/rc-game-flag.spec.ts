@@ -56,7 +56,7 @@ test('an RC game is not offered: the button is greyed and says why, on every lis
   const take = page.getByRole('button', { name: /Take game|Spiel übernehmen/ }).first();
   await expect(take).toHaveAttribute('aria-disabled', 'true');
   await take.click({ force: true });
-  await expect(page.getByText(/RC game: a referee coach is whistling|RC-Spiel: Hier pfeift ein Referee Coach/).first()).toBeVisible();
+  await expect(page.getByText(/RC game: no observation|RC-Spiel: keine Beobachtung/).first()).toBeVisible();
   expect(assigned).toEqual([]);
 
   // On the Games tab, with the RC filter on.

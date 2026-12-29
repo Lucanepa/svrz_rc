@@ -513,7 +513,7 @@ test.describe('the "Finger too" switch', () => {
     await page.goto('/');
     await openFeedbackForm(page);
     await openSign(page, 'rc');
-    await expect(signatureDialog(page).getByText(/offline/)).toBeVisible();
+    await expect(signatureDialog(page).getByText(/Offline/)).toBeVisible();
     const before = (await pad(page).boundingBox())!;
     await expect(fingerToggle(page)).toHaveCount(0);
     await stroke(page, PEN, line(0.4));
@@ -673,7 +673,7 @@ for (const outcome of ['answers', 'fails'] as const) {
     await openSign(page, 'rc');
     const before = (await pad(page).boundingBox())!;
     release();
-    await expect(signatureDialog(page).getByText(outcome === 'answers' ? /Waiting for signature|Warte auf Unterschrift/ : /offline/)).toBeVisible();
+    await expect(signatureDialog(page).getByText(outcome === 'answers' ? /Waiting for signature|Warte auf Unterschrift/ : /Offline/)).toBeVisible();
     const after = (await pad(page).boundingBox())!;
     // A pen mid-stroke keeps drawing on the same screen line: the pad must not
     // move under it (it jumped 47 px on an iPad and 65 px on a phone).
@@ -711,7 +711,7 @@ test('offline, the dialog does not wait for the phone hand-off: the pad shows at
   // it still tried would reach the route above and be counted.
   await page.evaluate(() => window.dispatchEvent(new Event('offline')));
   await openSign(page, 'rc');
-  await expect(signatureDialog(page).getByText(/offline/)).toBeVisible();
+  await expect(signatureDialog(page).getByText(/Offline/)).toBeVisible();
   expect(started).toEqual([]);
   await mouseStroke(page);
   await saveButton(page).click();

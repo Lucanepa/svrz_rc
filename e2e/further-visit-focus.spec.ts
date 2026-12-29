@@ -90,7 +90,7 @@ test('in the other role the notice says which role the report wanted', async ({ 
   await take(page, FLAGGED_2SR.homeTeam);
   const notice = page.getByTestId('take-notice');
   await expect(notice).toContainText(/already been observed this season|diese Saison bereits beobachtet/);
-  await expect(notice).toContainText(/further visit as 1SR; here as 2SR|weiteren Besuch als 1SR, hier als 2SR/);
+  await expect(notice).toContainText(/Further visit wanted as 1SR, here 2SR|Weiterer Besuch gewünscht als 1SR, hier 2SR/);
   expect(assigned).toHaveLength(0);
 });
 
@@ -109,7 +109,7 @@ test('a report that wanted no further visit still asks before a take', async ({ 
   await take(page, FLAGGED_2SR.homeTeam);
   const notice = page.getByTestId('take-notice');
   await expect(notice).toContainText(/already been observed this season|diese Saison bereits beobachtet/);
-  await expect(notice).not.toContainText(/further visit as|weiteren Besuch als/);
+  await expect(notice).not.toContainText(/Further visit wanted|Weiterer Besuch gewünscht/);
 });
 
 test('the coachee\'s own list keeps the played 2SR game the report was filed on', async ({ page }) => {

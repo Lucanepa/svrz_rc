@@ -198,7 +198,7 @@ test.describe('Attaching documents to a report', () => {
     await expect(enclosures).toContainText(/Spielprotokoll Regional|Regional & junior league match protocol/);
     await expect(enclosures).toContainText(/Sanktionen|Sanctions/);
 
-    await page.getByRole('dialog').getByRole('button', { name: /^(Save|Speichern)$/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /^(Senden|Send)$/ }).click();
     await expect.poll(() => body).not.toBeNull();
     // Catalogue order, whatever order they were ticked in.
     expect(body!.formData!.attachedDocs).toEqual(['spielprotokollRegional', 'sanktionen']);

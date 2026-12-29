@@ -54,7 +54,7 @@ export default function PushOption({ lang }: { lang: 'DE' | 'EN' }) {
     if (state === 'on') {
       const ok = await confirmDialog({
         title: de ? 'Benachrichtigungen ausschalten?' : 'Turn notifications off?',
-        message: de ? 'Auf diesem Gerät kommen dann keine mehr. Die E-Mails bleiben.' : 'This device gets none after that. The e-mails stay.',
+        message: de ? 'Die E-Mails bleiben.' : 'The e-mails stay.',
         confirmLabel: de ? 'Ausschalten' : 'Turn off',
         cancelLabel: de ? 'Abbrechen' : 'Cancel',
         lang,
@@ -103,8 +103,8 @@ export default function PushOption({ lang }: { lang: 'DE' | 'EN' }) {
       onClick={() => void tap()}
       className="w-full min-h-12 inline-flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
       title={de
-        ? 'Spieländerungen und Tauschanfragen als Benachrichtigung auf diesem Gerät, zusätzlich zur E-Mail.'
-        : 'Game changes and switch requests as notifications on this device, besides the e-mail.'}
+        ? 'Spieländerungen und Tauschanfragen'
+        : 'Game changes and switch requests'}
     >
       {busy ? <Loader2 size={18} className="animate-spin" /> : state === 'on' ? <Bell size={18} /> : <BellOff size={18} />}
       <span className="flex-1 text-left">{de ? 'Benachrichtigungen' : 'Notifications'}</span>

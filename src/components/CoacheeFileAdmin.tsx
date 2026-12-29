@@ -28,12 +28,12 @@ const STR = {
     title: 'Coaching-Dossier für Coachees',
     badge: 'Keine E-Mails an Coachees',
     badgeOn: 'PIN-Mail an',
-    hint: 'Coachees sehen unter /dossier alle Berichte, die sie erhalten haben, mit SV-Nr. und persönlichem 6-stelligem PIN. Jede:r mit SV-Nr. erhält beim ersten Bericht automatisch einen PIN.',
+    hint: 'Coachees sehen ihre Berichte unter /dossier, mit SV-Nr. und PIN.',
     mailToggle: 'PIN per E-Mail an Coachees senden',
-    mailOff: 'Aus: Es wird nichts an Coachees versendet, PINs gibst du selbst weiter.',
-    mailOnNote: 'An: Mit jedem neu versendeten Bericht geht eine eigene E-Mail mit Link, SV-Nr. und PIN an die Person, an niemanden sonst. Für frühere Berichte wird nichts versendet.',
+    mailOff: 'Aus: PINs gibst du selbst weiter.',
+    mailOnNote: 'An: Link, SV-Nr. und PIN gehen mit jedem neuen Bericht an die Person.',
     confirmOnTitle: 'PIN-Mail an Coachees einschalten?',
-    confirmOnBody: 'Ab sofort erhält jede:r Schiedsrichter:in mit jedem neuen Bericht eine eigene E-Mail mit dem Link zum Dossier, der SV-Nr. und dem PIN. Für die bisherigen Berichte wird nichts versendet. Im Testmodus geht die E-Mail an die Testadresse.',
+    confirmOnBody: 'Jede:r SR erhält mit dem nächsten Bericht Link, SV-Nr. und PIN per E-Mail.',
     confirmOn: 'Einschalten',
     savedOn: 'PIN-Mail eingeschaltet.',
     savedOff: 'PIN-Mail ausgeschaltet.',
@@ -50,9 +50,9 @@ const STR = {
       `Hallo${name ? ` ${name.split(/\s+/)[0]}` : ''}, alle deine Coaching-Berichte findest du in deinem Coaching-Dossier: ${url}\nSV-Nr.: ${sv}\nPIN: ${pin}\nDer PIN gehört nur dir. Bitte nicht weitergeben.`,
     reset: 'Neuer PIN',
     resetTitle: (who: string) => `Neuen PIN für ${who}?`,
-    resetBody: (mail: boolean) => `Der bisherige PIN gilt sofort nicht mehr, offene Sitzungen enden. ${mail ? 'Der neue PIN geht mit dem nächsten Bericht an die Person, oder du gibst ihn selbst weiter.' : 'Den neuen PIN musst du selbst weitergeben.'}`,
+    resetBody: 'Der bisherige PIN gilt sofort nicht mehr.',
     other: 'Andere SV-Nr.',
-    otherHint: 'Für eine SV-Nr. ohne Bericht: erzeugt einen PIN. Es wird nichts versendet.',
+    otherHint: 'Erzeugt einen PIN, versendet nichts.',
     show: 'PIN anzeigen',
     sv: 'SV-Nr.',
     open: 'Seite öffnen',
@@ -68,12 +68,12 @@ const STR = {
     title: 'Coaching file for coachees',
     badge: 'No e-mails to coachees',
     badgeOn: 'PIN mail on',
-    hint: 'Coachees see every report they received at /dossier, with their SV no. and a personal 6-digit PIN. Everyone with an SV no. gets a PIN automatically with their first report.',
+    hint: 'Coachees see their reports at /dossier, with SV no. and PIN.',
     mailToggle: 'Send the PIN to coachees by e-mail',
-    mailOff: 'Off: nothing is sent to coachees, you pass the PINs on yourself.',
-    mailOnNote: 'On: every newly sent report is followed by an e-mail of its own with the link, SV no. and PIN, to the person and nobody else. Nothing is sent for earlier reports.',
+    mailOff: 'Off: you pass the PINs on yourself.',
+    mailOnNote: 'On: link, SV no. and PIN go to the person with each new report.',
     confirmOnTitle: 'Turn on the PIN mail to coachees?',
-    confirmOnBody: 'From now on every referee gets, with each new report, an e-mail of its own with the link to the file, their SV no. and PIN. Nothing is sent for the reports so far. In test mode the e-mail goes to the test address.',
+    confirmOnBody: 'Every referee gets the link, SV no. and PIN by e-mail with their next report.',
     confirmOn: 'Turn on',
     savedOn: 'PIN mail turned on.',
     savedOff: 'PIN mail turned off.',
@@ -91,9 +91,9 @@ const STR = {
       `Hallo${name ? ` ${name.split(/\s+/)[0]}` : ''}, alle deine Coaching-Berichte findest du in deinem Coaching-Dossier: ${url}\nSV-Nr.: ${sv}\nPIN: ${pin}\nDer PIN gehört nur dir. Bitte nicht weitergeben.`,
     reset: 'New PIN',
     resetTitle: (who: string) => `New PIN for ${who}?`,
-    resetBody: (mail: boolean) => `The old PIN stops working at once and open sessions end. ${mail ? 'The new PIN goes to the person with their next report, or you pass it on yourself.' : 'You have to pass the new PIN on yourself.'}`,
+    resetBody: 'The old PIN stops working at once.',
     other: 'Other SV no.',
-    otherHint: 'For an SV no. without a report: creates a PIN. Nothing is sent.',
+    otherHint: 'Creates a PIN, sends nothing.',
     show: 'Show PIN',
     sv: 'SV no.',
     open: 'Open page',
@@ -236,7 +236,7 @@ export default function CoacheeFileAdmin({ lang }: { lang: Lang }) {
   });
 
   const reset = async (p: CoacheeFilePerson) => {
-    if (!(await confirmDialog({ title: t.resetTitle(p.name || p.sv), message: t.resetBody(!!meta?.enabled), confirmLabel: t.reset, tone: 'danger', lang }))) return;
+    if (!(await confirmDialog({ title: t.resetTitle(p.name || p.sv), message: t.resetBody, confirmLabel: t.reset, tone: 'danger', lang }))) return;
     await run(`reset:${p.sv}`, async () => { await coacheeFilePin(p.sv, true); load(); });
   };
 

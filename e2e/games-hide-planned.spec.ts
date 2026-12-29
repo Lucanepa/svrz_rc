@@ -62,5 +62,5 @@ test('a flagged later game is hidden, an earlier game stays and says why it is g
   // The booking is the coach's own: no switch to ask, so the greyed button
   // says to give the later game back.
   await page.getByRole('button', { name: new RegExp(EARLIER.matchNo) }).first().click();
-  await expect(page.getByTestId('take-booked')).toHaveAttribute('title', /give that one back|Gib jenes Spiel ab/);
+  await expect(page.getByTestId('take-booked')).toHaveAttribute('title', /Give that game back first|Gib zuerst jenes Spiel ab/);
 });

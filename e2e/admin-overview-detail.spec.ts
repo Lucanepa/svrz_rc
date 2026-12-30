@@ -68,7 +68,7 @@ test('a coach\'s row opens into the games behind the counters', async ({ page })
 
   // The outstanding game, under a heading that says what "outstanding" means.
   await expect(page.getByText('VBC Altdorf')).toBeVisible();
-  await expect(page.getByText(/noch zu erledigen|still to be done/)).toBeVisible();
+  await expect(page.getByText(/noch keine Beobachtung erfasst|no observation filed yet/)).toBeVisible();
   // The shared planned game once, naming both coachees; the other one too.
   // (Nina is on the outstanding game as well, hence two of her chips.) The
   // chips are the crew chips Home draws — slot, name, the Coachee mark —

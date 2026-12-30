@@ -273,7 +273,7 @@ test('Übernehmen offers a page by its typed side even while it shows the handwr
   await expect(items.nth(0)).toContainText(/Handschrift wird nicht übernommen|Handwriting is not inserted/);
   await expect(items.nth(0).getByRole('checkbox')).toBeChecked();
   // Handwriting only: listed, greyed, nothing to tick.
-  await expect(items.nth(1)).toContainText(/Nur Handschrift|Handwriting only/);
+  await expect(items.nth(1)).toContainText(/Handschrift kann nicht übernommen werden|Handwriting cannot be inserted/);
   await expect(items.nth(1).getByRole('checkbox')).toHaveCount(0);
   // Enabled first: a click on a button still disabled waited out the whole
   // 30 s action timeout before it said anything.

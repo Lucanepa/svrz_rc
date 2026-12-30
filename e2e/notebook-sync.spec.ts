@@ -178,7 +178,7 @@ test('a refused page is not re-sent until edited; 429 is patience, not a refusal
   await page.goto('/');
   await launcher(page).click();
   await pageBox(page).fill('too big');
-  await expect(sheet(page).getByText(/abgelehnt|refused/)).toBeVisible(SYNC);
+  await expect(sheet(page).getByText(/abgelehnt|Refused/)).toBeVisible(SYNC);
   const after = puts.length;
   // Close and reopen: no new push for a page the server refused.
   await page.keyboard.press('Escape');

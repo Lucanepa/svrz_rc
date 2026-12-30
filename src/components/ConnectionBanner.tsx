@@ -8,12 +8,12 @@ import { getStoredLang, type Lang } from '../lib/prefs';
 // signal, and does not report the app as broken or start the form again.
 const TEXT: Record<Exclude<ConnectionState, 'ok'>, Record<Lang, string>> = {
   slow: {
-    DE: 'Langsames Netz: Der Server antwortet über deine Verbindung gerade kaum. Die App wartet weiter.',
-    EN: 'Slow network: your connection is barely reaching the server. The app keeps waiting.',
+    DE: 'Langsames Netz. Die App wartet weiter.',
+    EN: 'Slow network. The app keeps waiting.',
   },
   stale: {
-    DE: 'Keine Antwort über dein Netz: Du siehst die zuletzt geladenen Daten.',
-    EN: 'No answer over your network: showing the last-loaded data.',
+    DE: 'Keine Antwort: zuletzt geladene Daten.',
+    EN: 'No answer: last-loaded data.',
   },
   unreachable: {
     DE: 'Keine Verbindung zum Server. Bitte WLAN oder Mobilnetz prüfen.',

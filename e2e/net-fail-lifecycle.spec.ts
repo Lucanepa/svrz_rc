@@ -228,7 +228,7 @@ test.describe('the outbox row', () => {
     await openFeedbackForm(page);
     await fillWholeForm(page);
     await page.getByRole('button', { name: /Confirm and send|Bestätigen und senden/ }).click();
-    await page.getByRole('dialog').getByRole('button', { name: /^(Save|Speichern)$/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /^(Senden|Send)$/ }).click();
     // The PDF is built on the main thread before the send is even attempted;
     // on the runner that alone can take longer than the default expect budget.
     await expect(page.getByText(/Being sent, waiting in the queue|Wird gesendet, wartet in der Warteschlange/).first()).toBeVisible({ timeout: 15000 });

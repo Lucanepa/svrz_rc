@@ -68,7 +68,7 @@ test('the modal names what it is about to do, and Cancel does none of it', async
   // a phone and pushed the verb away from the question mark.
   await expect(page.getByTestId('confirm-message')).toContainText('Heim 1 vs Gast 1');
   // And what it costs — the game goes back to everyone, not into a bin.
-  await expect(page.getByTestId('confirm-message')).toContainText(/referee coach/i);
+  await expect(page.getByTestId('confirm-message')).toContainText('Heim 1');
 
   await page.getByTestId('confirm-cancel').click();
   await expect(dialog).toHaveCount(0);

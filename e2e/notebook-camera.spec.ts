@@ -356,7 +356,7 @@ test.describe('The notebook films with an Osmo', () => {
     const asked = await desktopClip(page, 614_270_983);
     const player = await openTheClip(page);
     await expect(player.getByTestId('clip-light')).toHaveAttribute('aria-pressed', 'true');
-    await expect(player.getByTestId('clip-heavy')).toHaveText(/zu schwer für dieses Gerät|too heavy for this device/);
+    await expect(player.getByTestId('clip-heavy')).toHaveText(/Die 720p-Kopie läuft|The 720p copy plays/);
     await expect(player.getByTestId('clip-video')).toHaveAttribute('src', /^blob:/);
     expect(asked).toContain('/clips/clip-4k.proxy.mp4');
     expect(asked).not.toContain('/clips/clip-4k.mp4');
@@ -420,7 +420,7 @@ test.describe('The notebook films with an Osmo', () => {
     await sheet(page).getByTestId('cam-connect').click();
     await expect(sheet(page).getByTestId('cam-state')).toContainText(/^(Pre-Rec ist aus|Pre-Rec is off)/);
     await sheet(page).getByTestId('cam-clip').click();
-    await expect(page.getByText(/^(Pre-Rec ist an der Kamera aus|Pre-Rec is off on the camera)/)).toBeVisible();
+    await expect(page.getByText(/^(Pre-Rec ist aus|Pre-Rec is off): .*10 s/)).toBeVisible();
     expect((await osmoLog(page)).map((l) => l.what)).not.toContain('record-start');
     await expect(pageBox(page)).toHaveText('');
   });

@@ -126,7 +126,7 @@ test("the Feedback-Verlauf lists a colleague's observation with its goals only; 
   // Named by the match number, the way every game on screen is.
   await expect(theirs).toContainText('#77 · C vs D');
   await expect(theirs).toContainText('Beat Brunner');
-  await expect(theirs).toContainText(/nur die Ziele|only the goals/);
+  await expect(theirs).toContainText(/nur Ziele|goals only/);
   await expect(theirs.locator('b')).toHaveText('deutlicher');
   await expect(theirs.getByRole('button')).toHaveCount(0);
   await expect(theirs.getByTestId('history-sent-pdf')).toHaveCount(0);

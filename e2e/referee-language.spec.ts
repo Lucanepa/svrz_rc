@@ -31,7 +31,7 @@ async function sendAndCapture(page: Page): Promise<Record<string, unknown>> {
     json: r.request().method() === 'DELETE' ? { removed: 1 } : { parked: 1 },
   }));
   await page.getByRole('button', { name: /Confirm and send|Bestätigen und senden/ }).click();
-  await page.getByRole('button', { name: /^(Speichern|Save)$/ }).last().click();
+  await page.getByRole('button', { name: /^(Senden|Send)$/ }).last().click();
   await expect.poll(() => posted.length, { timeout: 15000 }).toBe(1);
   return posted[0];
 }

@@ -60,7 +60,7 @@ test('an edited English body travels with the save', async ({ page }) => {
 test('an unknown placeholder in the English half is flagged like one in the German', async ({ page }) => {
   await page.goto('/admin/emails');
   await page.getByTestId('tpl-english-feedback').locator('textarea.tpl-field').nth(1).fill('Hello {{nobody}}');
-  await expect(page.getByText(/bleiben im Versand leer/).first()).toBeVisible();
+  await expect(page.getByText(/sind unbekannt und bleiben leer/).first()).toBeVisible();
 });
 
 // The server side of the same promise, read from the source (rendering a mail

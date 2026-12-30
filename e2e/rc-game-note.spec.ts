@@ -63,8 +63,7 @@ test('the coach is told the Rückmeldung goes to the chair alone, and it is sent
   await openSrGame(page).click();
 
   // The one thing the coach must know before typing: who reads this.
-  await expect(page.getByText(/nur an das RC-Präsidium|to the RC chair alone/)).toBeVisible();
-  await expect(page.getByText(/Weder der Schiedsrichter noch die anderen Referee Coaches|Neither the referee nor the other referee coaches/)).toBeVisible();
+  await expect(page.getByText(/Nur das RC-Präsidium liest sie|Only the RC chair reads it/)).toBeVisible();
 
   await page.getByLabel(/Deine Rückmeldung|Your note/).fill('Sicher geleitet, klare Zeichen.');
   await page.getByRole('button', { name: /^(Senden|Send)$/ }).click();

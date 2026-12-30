@@ -711,7 +711,7 @@ test.describe('The sync engine', () => {
     expect((await storedInk(page))[0]?.page.strokes).toHaveLength(1);
     const firstRefused = pushes.flat().findIndex((w) => w.ink);
     expect(pushes.flat().slice(firstRefused + 1).some((w) => !w.ink && w.text === 'Text bleibt')).toBe(true);
-    await expect(sheet(page).getByText(/abgelehnt \(ink-too-big\)|refused this page \(ink-too-big\)/)).toBeVisible();
+    await expect(sheet(page).getByText(/abgelehnt \(ink-too-big\)|Refused by the server \(ink-too-big\)/)).toBeVisible();
     // Typed on again: the text goes, the refused strokes do not, every time.
     const withInk = pushes.flat().filter((w) => w.ink).length;
     await sideText(page).click();

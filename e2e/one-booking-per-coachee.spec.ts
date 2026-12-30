@@ -38,7 +38,7 @@ test('a coachee booked on another game cannot be taken a second time', async ({ 
   await expect(take).toBeVisible();
   await expect(take).toHaveAttribute('aria-disabled', 'true');
   await take.dispatchEvent('click');
-  await expect(page.getByText(/already has an observation booked|hat schon eine geplante Beobachtung/).first()).toBeVisible();
+  await expect(page.getByText(/is already booked|ist schon geplant/).first()).toBeVisible();
   await expect(page.getByText(/Carlos Castro/).first()).toBeVisible();
   expect(assigned).toHaveLength(0);
 });

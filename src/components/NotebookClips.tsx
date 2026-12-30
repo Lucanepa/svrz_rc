@@ -83,8 +83,8 @@ export function CameraOption({ lang }: { lang: 'DE' | 'EN' }) {
       data-testid="option-camera"
       className="w-full min-h-12 inline-flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
       title={de
-        ? 'Eine Osmo-Action-Kamera über Bluetooth: «Clip» im Notizblock speichert die Sekunden davor (Pre-Rec).'
-        : 'An Osmo Action camera over Bluetooth: "Clip" in the notebook saves the seconds before (Pre-Rec).'}
+        ? 'Osmo-Action-Kamera über Bluetooth'
+        : 'Osmo Action camera over Bluetooth'}
     >
       <Video size={18} />
       <span className="flex-1 text-left">{de ? 'Kamera im Notizblock' : 'Camera in the notebook'}</span>

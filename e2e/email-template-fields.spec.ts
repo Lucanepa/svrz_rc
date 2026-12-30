@@ -55,7 +55,7 @@ test('a placeholder the server does substitute is not flagged as unknown', async
   // {{coachee}} is an alias: not offered as a chip, but it renders — so it must
   // not be marked amber, and the warning must stay away.
   await page.locator('textarea.tpl-field').nth(2).fill('Hallo {{coachee}}');
-  await expect(page.getByText(/bleiben im Versand leer/)).toHaveCount(0);
+  await expect(page.getByText(/sind unbekannt und bleiben leer/)).toHaveCount(0);
   await page.locator('textarea.tpl-field').nth(2).fill('Hallo {{gibtsnicht}}');
-  await expect(page.getByText(/bleiben im Versand leer/).first()).toBeVisible();
+  await expect(page.getByText(/sind unbekannt und bleiben leer/).first()).toBeVisible();
 });

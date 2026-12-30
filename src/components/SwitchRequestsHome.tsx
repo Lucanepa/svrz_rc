@@ -39,8 +39,8 @@ function useAct(lang: Lang, onChanged: () => void) {
       const ok = await confirmDialog({
         title: de ? 'Tausch annehmen?' : 'Accept the switch?',
         message: de
-          ? `${r.requester} beobachtet ${r.coacheeName} am ${when(r.toGame)}. Auf deinem Spiel am ${when(r.fromGame)} wird ${r.coacheeName} freigegeben.`
-          : `${r.requester} observes ${r.coacheeName} on ${when(r.toGame)}. ${r.coacheeName} is released from your game on ${when(r.fromGame)}.`,
+          ? `${r.requester} beobachtet ${r.coacheeName} am ${when(r.toGame)}, statt du am ${when(r.fromGame)}.`
+          : `${r.requester} observes ${r.coacheeName} on ${when(r.toGame)}, instead of you on ${when(r.fromGame)}.`,
         confirmLabel: de ? 'Annehmen' : 'Accept',
         cancelLabel: de ? 'Abbrechen' : 'Cancel',
       });
@@ -52,8 +52,8 @@ function useAct(lang: Lang, onChanged: () => void) {
       const ok = await confirmDialog({
         title: de ? 'Anfrage zurückziehen?' : 'Withdraw the request?',
         message: de
-          ? `${r.holder} beobachtet ${r.coacheeName} dann wie geplant und bekommt eine E-Mail, dass du die Anfrage zurückgezogen hast.`
-          : `${r.holder} then observes ${r.coacheeName} as planned and is told by e-mail that you withdrew the request.`,
+          ? `${r.holder} beobachtet ${r.coacheeName} wie geplant.`
+          : `${r.holder} observes ${r.coacheeName} as planned.`,
         confirmLabel: de ? 'Zurückziehen' : 'Withdraw',
         cancelLabel: de ? 'Behalten' : 'Keep it',
       });
@@ -107,7 +107,7 @@ function IncomingCard({ r, lang, busy, act }: Keyed & { r: SwitchRequestView; la
         <dt className="text-stone-400">{de ? 'Dein Spiel' : 'Your game'}</dt><dd className="text-stone-700">{gameLine(r.fromGame)}</dd>
       </dl>
       <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-stone-400">
-        <Clock size={11} /> {de ? `Antwort bis ${dayTimeLabel(r.expiresAt)}. Ohne Antwort bleibt alles, wie es ist.` : `Answer by ${dayTimeLabel(r.expiresAt)}. Without an answer nothing changes.`}
+        <Clock size={11} /> {de ? `Antwort bis ${dayTimeLabel(r.expiresAt)}` : `Answer by ${dayTimeLabel(r.expiresAt)}`}
       </p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         <button type="button" disabled={busy === r.id} onClick={() => void act(r, 'accept')} className={`${btn} bg-red-600 text-white hover:bg-red-700`}>
@@ -223,8 +223,8 @@ export function SwitchRequestsTab({ lang, onChanged }: { lang: Lang; onChanged: 
         <h2 className="text-base font-semibold text-stone-900">{de ? 'Tauschanfragen' : 'Switch requests'}</h2>
         <p className="mt-1 text-sm text-stone-500">
           {de
-            ? 'Hat ein anderer Coach einen Coachee erst auf einem späteren Spiel gebucht, steht auf dem früheren Spiel „Tausch anfragen". Der andere Coach bekommt eine E-Mail und muss zustimmen; ohne Antwort verfällt die Anfrage nach 48 Stunden, spätestens 3 Stunden vor dem Spiel.'
-            : 'When another coach has booked a coachee only on a later game, the earlier game offers "Request switch". The other coach is mailed and has to agree; without an answer the request lapses after 48 hours, at the latest 3 hours before the game.'}
+            ? 'Antwort innert 48 Stunden, spätestens 3 Stunden vor dem Spiel.'
+            : 'Answer within 48 hours, at the latest 3 hours before the game.'}
         </p>
       </div>
       {toAnswer.length > 0 && (

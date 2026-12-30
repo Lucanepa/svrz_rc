@@ -230,9 +230,7 @@ const UI_STRINGS = {
     priorGoalsMeta: (date: string, role: string, rc: string) => [date, role, rc ? `RC ${rc}` : ''].filter(Boolean).join(' · '),
     priorGoalsOlder: (n: number) => `${n} frühere Beobachtung${n === 1 ? '' : 'en'}`,
     priorGoalsNone: (n: number) => `${n} frühere Beobachtung${n === 1 ? '' : 'en'}, keine Ziele notiert.`,
-    priorGoalsHint: "Was dem/der SR beim letzten Mal mitgegeben wurde: Darauf ist jetzt zu achten.",
     required: "Pflicht",
-    goalPlaceholder: "Ziele werden basierend auf dem gewählten Niveau und den Bemerkungen festgelegt.",
     version: "Stand",
     versionDate: "12. März 2026",
     close: "Schliessen",
@@ -254,11 +252,10 @@ const UI_STRINGS = {
     calendar: "Kalender",
     feedbackHistory: "Feedback-Verlauf",
     sentPdf: "Gesendetes PDF",
-    historyGoalsOnly: "Beobachtung einer Kollegin / eines Kollegen: Sichtbar sind nur die Ziele für nächste Spiele.",
+    historyGoalsOnly: "Von einem anderen RC: nur Ziele sichtbar",
     historyColleague: (rc: string) => `Bericht von ${rc || 'einem anderen RC'} (nur lesen)`,
-    priorWholeHint: "Was beim letzten Besuch festgehalten und mit dem/der SR besprochen wurde. Das ganze Formular mit allen Kriterien öffnest du über den Feedback-Verlauf.",
     priorWants: "Will befördert werden",
-    priorGoalsOnlyNote: "Nur die Ziele: das ganze Formular gibt es bei «Weiterer Besuch: Ja» oder bei Neu-SR / Beförderung aus dieser oder der letzten Saison.",
+    priorGoalsOnlyNote: "Nur die Ziele",
     priorCandidate: "Kandidat:in nächste Saison",
     historyNoGoals: "Keine Ziele notiert.",
     sentPdfFailed: "Das gesendete PDF konnte nicht geladen werden.",
@@ -283,7 +280,7 @@ const UI_STRINGS = {
     saveOkNoEmail: "Feedback gespeichert, aber E-Mail fehlgeschlagen:",
     feedbackLocked: "Feedback eingereicht",
     reopenObservation: "Beobachtung erneut öffnen",
-    reopenHint: "Beim Senden wird der eingereichte Bericht ersetzt, und die E-Mail geht erneut an den Schiedsrichter.",
+    reopenHint: "Senden ersetzt den Bericht. Die E-Mail geht erneut an den Schiedsrichter.",
     sendAgain: "Erneut senden",
     gameClosed: "Dieses Spiel wurde für diese Rolle bereits beobachtet",
     saveError: "Speichern fehlgeschlagen.",
@@ -351,35 +348,34 @@ const UI_STRINGS = {
     draftResume: "Weiterarbeiten",
     draftDiscard: "Verwerfen",
     draftDiscardTitle: "Entwurf verwerfen?",
-    draftDiscardMsg: "Die gespeicherten Eingaben zu diesem Spiel werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    draftDiscardMsg: "Das lässt sich nicht rückgängig machen.",
     draftBadge: "Entwurf",
     draftUnsentBadge: "Nicht gesendet",
     draftQueued: "Wird gesendet, wartet in der Warteschlange.",
     draftFiled: "Bereits eingereicht.",
     draftRoleClosed: "Für diese Rolle wurde bereits ein Bericht eingereicht.",
-    draftGameMissing: "Dieses Spiel steht gerade nicht in deiner Spielliste. Der Entwurf bleibt gespeichert. Sobald die Liste wieder geladen ist, kannst du weiterarbeiten.",
-    draftNoStore: "Dieses Gerät kann keine Entwürfe speichern (privater Modus?). Bitte den Entwurf als Datei sichern, bevor du die Seite schliesst.",
+    draftGameMissing: "Spiel nicht in deiner Liste. Der Entwurf bleibt gespeichert.",
+    draftNoStore: "Dieses Gerät kann keine Entwürfe speichern (privater Modus?). Bitte als Datei sichern.",
     draftImportBadFile: "Das ist keine SVRZ-Entwurfsdatei.",
-    draftImportTooNew: "Diese Datei stammt aus einer neueren Version der App. Bitte die App aktualisieren (Seite neu laden).",
+    draftImportTooNew: "Datei aus einer neueren App-Version. Bitte die Seite neu laden.",
     draftImportBroken: "Die Datei ist beschädigt und konnte nicht gelesen werden.",
     draftImportTooBig: "Die Datei ist zu gross (max. 4 MB).",
     draftImportEmpty: "Dieser Entwurf enthält nichts, was geladen werden könnte.",
     draftImportReplaceTitle: "Vorhandenen Entwurf ersetzen?",
     draftScoreChanged: "Das Spiel trägt inzwischen ein anderes Resultat.",
     draftUseGameScore: "Resultat des Spiels übernehmen",
-    draftOtherTab: "Diese Beobachtung ist in einem anderen Tab geöffnet. Beide Tabs speichern in denselben Entwurf. Arbeite nur in einem weiter, sonst überschreibt der eine den anderen.",
-    parkHint: "So geht die Beobachtung nicht verloren, wenn das Gerät kaputt geht oder verloren geht. Die Unterschriften werden mitgespeichert.",
+    draftOtherTab: "In einem anderen Tab offen. Arbeite nur in einem weiter, sonst wird überschrieben.",
+    parkHint: "Samt Unterschriften",
     parkedAt: "Auf dem Server gesichert",
     sigShareLink: "Link senden",
     sigCopyLink: "Link kopieren",
     sigLinkCopied: "Link kopiert.",
-    sigLinkHint: "Der Link öffnet sich auf dem Handy des Schiedsrichters. Unterschreibt er später, erscheint die Unterschrift, sobald dieses Formular auf diesem Gerät offen ist.",
-    parkFailed: "Die Server-Sicherung hat nicht geklappt. Der Entwurf ist auf diesem Gerät gespeichert.",
+    sigLinkHint: "Später unterschrieben? Dieses Formular hier öffnen.",
+    parkFailed: "Server-Sicherung fehlgeschlagen. Der Entwurf ist auf diesem Gerät.",
     offlineChecking: "Offline-Check…",
     offlineReady: "Offline bereit",
     offlineCheckAgain: "Erneut prüfen",
-    offlineReadyHint: "Alles, was diese Beobachtung ohne Netz braucht, ist auf diesem Gerät.",
-    offlineMissingHint: "Ohne die markierten Punkte lässt sich die Beobachtung ohne Netz nicht fertigstellen oder senden.",
+    offlineMissingHint: "Ohne die markierten Punkte kannst du offline nicht senden.",
   },
   EN: {
     title: "Referee Coaching Feedback",
@@ -419,9 +415,7 @@ const UI_STRINGS = {
     priorGoalsMeta: (date: string, role: string, rc: string) => [date, role, rc ? `RC ${rc}` : ''].filter(Boolean).join(' · '),
     priorGoalsOlder: (n: number) => `${n} earlier observation${n === 1 ? '' : 's'}`,
     priorGoalsNone: (n: number) => `${n} earlier observation${n === 1 ? '' : 's'}, no goals noted.`,
-    priorGoalsHint: "What the referee was given to work on last time: watch for it now.",
     required: "required",
-    goalPlaceholder: "Goals are set based on the selected level and remarks.",
     version: "Version",
     versionDate: "12 March 2026",
     close: "Close",
@@ -443,11 +437,10 @@ const UI_STRINGS = {
     calendar: "Calendar",
     feedbackHistory: "Feedback History",
     sentPdf: "Sent PDF",
-    historyGoalsOnly: "A colleague's observation: only the goals for next games are shown.",
+    historyGoalsOnly: "By another RC: goals only",
     historyColleague: (rc: string) => `Report by ${rc || 'another RC'} (read only)`,
-    priorWholeHint: "What was recorded at the last visit and discussed with the referee. The whole form with every criterion opens from the Feedback history.",
     priorWants: "Wants promotion",
-    priorGoalsOnlyNote: "Goals only: the whole form is shown after \"Further visit: yes\", or for new referees / promotion from this season or the last.",
+    priorGoalsOnlyNote: "Goals only",
     priorCandidate: "Candidate next season",
     historyNoGoals: "No goals noted.",
     sentPdfFailed: "The sent PDF could not be loaded.",
@@ -472,7 +465,7 @@ const UI_STRINGS = {
     saveOkNoEmail: "Feedback saved, but email failed:",
     feedbackLocked: "Feedback submitted",
     reopenObservation: "Reopen observation",
-    reopenHint: "Sending replaces the filed report, and the email goes to the referee again.",
+    reopenHint: "Sending replaces the report and emails the referee again.",
     sendAgain: "Send again",
     gameClosed: "This game has already been observed for this role",
     saveError: "Saving failed.",
@@ -539,35 +532,34 @@ const UI_STRINGS = {
     draftResume: "Resume",
     draftDiscard: "Discard",
     draftDiscardTitle: "Discard draft?",
-    draftDiscardMsg: "The saved entries for this game will be deleted. This cannot be undone.",
+    draftDiscardMsg: "This cannot be undone.",
     draftBadge: "Draft",
     draftUnsentBadge: "Not sent",
     draftQueued: "Being sent, waiting in the queue.",
     draftFiled: "Already submitted.",
     draftRoleClosed: "A report has already been filed for this role.",
-    draftGameMissing: "This game is not in your games list right now. The draft is kept. You can resume once the list has loaded.",
-    draftNoStore: "This device cannot store drafts (private mode?). Please save the draft as a file before you close the page.",
+    draftGameMissing: "Game not in your list. The draft is kept.",
+    draftNoStore: "This device cannot store drafts (private mode?). Please save as a file.",
     draftImportBadFile: "That is not an SVRZ draft file.",
-    draftImportTooNew: "This file was written by a newer version of the app. Please update the app (reload the page).",
+    draftImportTooNew: "File from a newer app version. Please reload the page.",
     draftImportBroken: "The file is damaged and could not be read.",
     draftImportTooBig: "The file is too large (max 4 MB).",
     draftImportEmpty: "This draft contains nothing that could be loaded.",
     draftImportReplaceTitle: "Replace the existing draft?",
     draftScoreChanged: "The game now carries a different result.",
     draftUseGameScore: "Use the game's result",
-    draftOtherTab: "This observation is open in another tab. Both tabs save into the same draft. Carry on in one of them only, or one will overwrite the other.",
-    parkHint: "So the observation survives a lost or broken device. The signatures are stored with it.",
+    draftOtherTab: "Open in another tab. Carry on in one only, or entries get overwritten.",
+    parkHint: "Signatures included",
     parkedAt: "Backed up on the server",
     sigShareLink: "Send link",
     sigCopyLink: "Copy link",
     sigLinkCopied: "Link copied.",
-    sigLinkHint: "The link opens on the referee's phone. If they sign later, the signature appears once this form is open on this device.",
-    parkFailed: "The server backup did not go through. The draft is saved on this device.",
+    sigLinkHint: "Signed later? Open this form here.",
+    parkFailed: "Server backup failed. The draft is on this device.",
     offlineChecking: "Offline check…",
     offlineReady: "Offline ready",
     offlineCheckAgain: "Check again",
-    offlineReadyHint: "Everything this observation needs with no signal is on this device.",
-    offlineMissingHint: "Without the marked items the observation cannot be finished or sent with no signal.",
+    offlineMissingHint: "Without the marked items you cannot send offline.",
   }
 };
 
@@ -976,8 +968,8 @@ function localizeRuntimeError(message: string, lang: FeedbackFormData['lang']): 
   const map: Record<string, { DE: string; EN: string }> = {
     Unauthorized: { DE: 'Nicht autorisiert.', EN: 'Unauthorized.' },
     'Internal server error': {
-      DE: 'Der Server konnte das gerade nicht ausführen. Es liegt nicht an dir, und der Fehler ist gemeldet. Bitte später nochmals versuchen.',
-      EN: 'The server could not do that just now. It is not you, and the error has been reported. Please try again later.',
+      DE: 'Serverfehler, schon gemeldet. Bitte später nochmals versuchen.',
+      EN: 'Server error, already reported. Please try again later.',
     },
     'email and password are required.': { DE: 'E-Mail und Passwort sind erforderlich.', EN: 'Email and password are required.' },
     'Invalid credentials.': { DE: 'Ungültige Anmeldedaten.', EN: 'Invalid credentials.' },
@@ -994,8 +986,8 @@ function localizeRuntimeError(message: string, lang: FeedbackFormData['lang']): 
   // app bug; they are the network, so say that.
   if (isNoResponseMessage(normalized)) {
     return lang === 'DE'
-      ? 'Keine Verbindung zum Server. Das liegt am Netz, nicht an der App. Bitte WLAN oder Mobilnetz prüfen.'
-      : 'No connection to the server. This is the network, not the app. Please check Wi-Fi or mobile data.';
+      ? 'Keine Verbindung zum Server. Bitte WLAN oder Mobilnetz prüfen.'
+      : 'No connection to the server. Please check Wi-Fi or mobile data.';
   }
   return normalized;
 }
@@ -1917,8 +1909,8 @@ export default function App() {
     if (!next && !(await confirmDialog({
       title: de ? 'Unterschrift nicht mehr merken?' : 'Stop remembering your signature?',
       message: de
-        ? 'Die gemerkte Unterschrift wird gelöscht, und neue Formulare beginnen wieder ohne. Bereits gesendete Feedbacks bleiben, wie sie sind.'
-        : 'The remembered signature is deleted, and new forms start without it again. Feedback already sent stays as it is.',
+        ? 'Die gemerkte Unterschrift wird gelöscht.'
+        : 'The remembered signature is deleted.',
       confirmLabel: de ? 'Nicht mehr merken' : 'Stop remembering',
       cancelLabel: de ? 'Abbrechen' : 'Cancel',
       lang: formData.lang,
@@ -1927,8 +1919,8 @@ export default function App() {
     try {
       setSavedRcSig(await setSavedRcSignatureEnabled(next));
       toast.success(next
-        ? (de ? 'Deine Unterschrift wird ab dem nächsten gesendeten Feedback gemerkt.' : 'Your signature is remembered from the next feedback you send.')
-        : (de ? 'Unterschrift gelöscht. Sie wird nicht mehr gemerkt.' : 'Signature deleted. It is no longer remembered.'));
+        ? (de ? 'Unterschrift wird ab dem nächsten Feedback gemerkt.' : 'Signature kept from the next feedback on.')
+        : (de ? 'Unterschrift gelöscht.' : 'Signature deleted.'));
     } catch (error) {
       toast.error(de ? `Konnte nicht gespeichert werden: ${error instanceof Error ? error.message : String(error)}` : `Could not be saved: ${error instanceof Error ? error.message : String(error)}`);
     } finally {
@@ -2087,8 +2079,8 @@ export default function App() {
     const ok = await confirmDialog({
       title: de ? 'Neuen Link erzeugen?' : 'Generate a new link?',
       message: de
-        ? 'Der bisherige Link hört auf zu funktionieren. Kalender, die ihn abonniert haben, aktualisieren sich nicht mehr und müssen neu abonniert werden.'
-        : 'The current one stops working. Calendars subscribed to it will no longer update and have to subscribe again.',
+        ? 'Der bisherige Link funktioniert dann nicht mehr.'
+        : 'The current link stops working.',
       confirmLabel: de ? 'Neu erzeugen' : 'Regenerate',
       cancelLabel: de ? 'Abbrechen' : 'Cancel',
       tone: 'danger',
@@ -2904,8 +2896,8 @@ export default function App() {
         setMyRcGames((rows) => withQueuedNotes(rows, [{ gameId: game.gameId, note: text, rolesSwapped: rcNoteSwapped }]));
         setRcNoteGame(null);
         toast.info(formData.lang === 'DE'
-          ? 'Offline gespeichert. Die Rückmeldung wird gesendet, sobald du wieder online bist.'
-          : 'Saved offline. The feedback will be sent as soon as you are back online.', { lang: formData.lang });
+          ? 'Offline gespeichert. Wird gesendet, sobald du online bist.'
+          : 'Saved offline. It will send when you are back online.', { lang: formData.lang });
       } else {
         setRcNoteError(error instanceof Error ? error.message : String(error));
       }
@@ -3279,8 +3271,8 @@ export default function App() {
   };
 
   const bookedWhy = (b: { name: string; rc: string; date: string }) => (formData.lang === 'DE'
-    ? `${b.name} hat schon eine geplante Beobachtung (${shortDate(b.date)}) durch ${b.rc}. Erst wenn dieser Bericht gesendet oder das Spiel abgegeben ist, kann ein weiteres Spiel übernommen werden.`
-    : `${b.name} already has an observation booked (${shortDate(b.date)}) by ${b.rc}. Another game can be taken once that report is sent or the game is given back.`);
+    ? `${b.name} ist schon geplant: ${shortDate(b.date)}, ${b.rc}.`
+    : `${b.name} is already booked: ${shortDate(b.date)}, ${b.rc}.`);
 
   /**
    * A switch this coach could ask for on a blocked game (asked 2026-10-10):
@@ -3326,12 +3318,12 @@ export default function App() {
       const date = shortDate(booked.game.date);
       if (isMyGame(booked.game, rcAuth, rcKnownIds)) {
         return de
-          ? `Du hast ${name} schon am ${date} geplant. Dieses Spiel ist früher: Gib jenes Spiel ab, dann kannst du dieses übernehmen.`
-          : `You already have ${name} booked on ${date}. This game is earlier: give that one back, then you can take this one.`;
+          ? `Du hast ${name} am ${date} geplant. Gib zuerst jenes Spiel ab.`
+          : `You have ${name} booked on ${date}. Give that game back first.`;
       }
       return de
-        ? `${name} ist am ${date} bei ${booked.rc} geplant. Dieses Spiel ist früher, für eine Tauschanfrage ist es aber zu knapp vor Anpfiff. Frag ${booked.rc} direkt nach der früheren Beobachtung.`
-        : `${name} is booked with ${booked.rc} on ${date}. This game is earlier, but too close to kick-off for a switch request. Ask ${booked.rc} directly for the earlier observation.`;
+        ? `${name} ist am ${date} bei ${booked.rc} geplant. Zu spät für eine Tauschanfrage: Frag ${booked.rc} direkt.`
+        : `${name} is booked with ${booked.rc} on ${date}. Too late for a switch request: ask ${booked.rc} directly.`;
     }
     return null;
   };
@@ -3341,8 +3333,8 @@ export default function App() {
     const ok = await confirmDialog({
       title: de ? 'Tausch anfragen?' : 'Request a switch?',
       message: de
-        ? `${c.name} ist schon am ${shortDate(c.date)} bei ${c.rc} geplant. Du fragst ${c.rc}, ${c.name} an dich zu übergeben, damit du dieses frühere Spiel beobachtest. ${c.rc} muss zustimmen. Bis dahin bleibt alles, wie es ist. Zurückziehen kannst du die Anfrage jederzeit.`
-        : `${c.name} is already planned with ${c.rc} on ${shortDate(c.date)}. You ask ${c.rc} to hand ${c.name} over to you, so you observe this earlier game. ${c.rc} has to agree. Until then nothing changes. You can withdraw the request at any time.`,
+        ? `${c.name} ist am ${shortDate(c.date)} bei ${c.rc} geplant. ${c.rc} muss zustimmen.`
+        : `${c.name} is booked with ${c.rc} on ${shortDate(c.date)}. ${c.rc} has to agree.`,
       confirmLabel: de ? 'Anfrage senden' : 'Send request',
       cancelLabel: de ? 'Abbrechen' : 'Cancel',
     });
@@ -3362,8 +3354,8 @@ export default function App() {
     const ok = await confirmDialog({
       title: de ? 'Anfrage zurückziehen?' : 'Withdraw the request?',
       message: de
-        ? `${pending.holder} beobachtet ${pending.coacheeName} dann wie geplant und bekommt eine E-Mail, dass du die Anfrage zurückgezogen hast.`
-        : `${pending.holder} then observes ${pending.coacheeName} as planned and is told by e-mail that you withdrew the request.`,
+        ? `${pending.holder} beobachtet ${pending.coacheeName} wie geplant.`
+        : `${pending.holder} observes ${pending.coacheeName} as planned.`,
       confirmLabel: de ? 'Zurückziehen' : 'Withdraw',
       cancelLabel: de ? 'Behalten' : 'Keep it',
     });
@@ -3464,8 +3456,8 @@ export default function App() {
    */
   const rcGameButton = (className: string) => {
     const why = formData.lang === 'DE'
-      ? 'RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee. Es gibt keine Beobachtung, sondern eine Rückmeldung des RC (4.4.10).'
-      : 'RC game: a referee coach is whistling next to the coachee. There is no observation here: the coach gives a Rückmeldung instead (4.4.10).';
+      ? 'RC-Spiel: keine Beobachtung, nur eine Rückmeldung des RC (4.4.10).'
+      : 'RC game: no observation, only a Rückmeldung from the RC (4.4.10).';
     return (
       <button
         type="button"
@@ -3546,12 +3538,12 @@ export default function App() {
       const res = await sendGameReminder(notice.gameId);
       if (res.suppressed) {
         toast.info(german
-          ? `${takenText} Test-Modus ist aktiv: Es wurde keine E-Mail versendet.`
-          : `${takenText} Test mode is on: no e-mail was sent.`, { lang });
+          ? `${takenText} Test-Modus: keine E-Mail versendet.`
+          : `${takenText} Test mode: no e-mail sent.`, { lang });
       } else {
         toast.success(german
-          ? `${takenText} Die SR wurden per E-Mail informiert (${res.sent} Empfänger).`
-          : `${takenText} The referees were informed by e-mail (${res.sent} recipient(s)).`, { lang });
+          ? `${takenText} SR per E-Mail informiert (${res.sent}).`
+          : `${takenText} Referees informed by e-mail (${res.sent}).`, { lang });
       }
     } catch (e) {
       const why = localizeRuntimeError(e instanceof Error ? e.message : String(e), formData.lang);
@@ -3705,9 +3697,7 @@ export default function App() {
   const giveBackGame = async (gameId: string, label: string, german: boolean, after?: () => Promise<void>) => {
     const ok = await confirmDialog({
       title: german ? 'Spiel abgeben?' : 'Give game back?',
-      message: german
-        ? `„${label}" ist danach wieder für alle Referee Coaches frei.`
-        : `"${label}" becomes available to every referee coach again.`,
+      message: label,
       confirmLabel: german ? 'Abgeben' : 'Give back',
       cancelLabel: german ? 'Abbrechen' : 'Cancel',
       tone: 'danger',
@@ -3734,8 +3724,8 @@ export default function App() {
     const ok = await confirmDialog({
       title: german ? 'Erinnerung jetzt senden?' : 'Send the reminder now?',
       message: german
-        ? `Die SR von „${label}" erhalten die Erinnerungs-Mail sofort statt automatisch am Vortag um 10:00. Du bekommst sie in Kopie.`
-        : `The referees of "${label}" get the reminder mail straight away instead of automatically at 10:00 the day before. You are copied in.`,
+        ? `${label}: jetzt statt am Vortag um 10:00.`
+        : `${label}: now instead of 10:00 the day before.`,
       confirmLabel: german ? 'Senden' : 'Send',
       lang: german ? 'DE' : 'EN',
     });
@@ -3744,8 +3734,8 @@ export default function App() {
       const res = await sendGameReminder(gameId);
       if (res.suppressed) {
         toast.info(german
-          ? 'Test-Modus ist aktiv: Es wurde keine E-Mail versendet.'
-          : 'Test mode is on: no e-mail was sent.', { lang: german ? 'DE' : 'EN' });
+          ? 'Test-Modus: keine E-Mail versendet.'
+          : 'Test mode: no e-mail sent.', { lang: german ? 'DE' : 'EN' });
       } else {
         toast.success(german
           ? `Erinnerung an ${res.recipients.length} Empfänger gesendet.`
@@ -3792,8 +3782,8 @@ export default function App() {
     // send button greyed out forever with no explanation.
     if (!eligibleGames.some((g) => g.id === game.id)) {
       setBackendNotice(formData.lang === 'DE'
-        ? 'Für dieses Spiel ist keine SR-Beobachtung möglich: Der Coachee ist dort nicht als 1./2. SR eingeteilt.'
-        : 'No referee observation is possible for this game: the coachee is not assigned as 1st/2nd referee.');
+        ? 'Keine Beobachtung möglich: Der Coachee ist hier nicht 1./2. SR.'
+        : 'No observation possible: the coachee is not 1st/2nd referee here.');
       return;
     }
     const isNewGame = game.id !== selectedGameId;
@@ -6069,8 +6059,8 @@ export default function App() {
       const ok = await confirmDialog({
         title: lang === 'DE' ? 'Fremden Entwurf laden?' : 'Load someone else’s draft?',
         message: lang === 'DE'
-          ? `Dieser Entwurf wurde von ${f.author.name || 'einer anderen Person'} geschrieben. Die Unterschriften werden NICHT übernommen: Du unterschreibst selbst, und der Bericht wird unter deinem Namen eingereicht.`
-          : `This draft was written by ${f.author.name || 'another coach'}. The signatures are NOT carried over: you sign it yourself, and the report is filed under your name.`,
+          ? `Von ${f.author.name || 'einer anderen Person'}, ohne Unterschriften. Du reichst ihn unter deinem Namen ein.`
+          : `By ${f.author.name || 'another coach'}, without signatures. You file it under your name.`,
         confirmLabel: lang === 'DE' ? 'Laden' : 'Load',
         cancelLabel: lang === 'DE' ? 'Abbrechen' : 'Cancel',
         tone: 'danger', lang,
@@ -7062,8 +7052,8 @@ export default function App() {
                     className={cn('rounded bg-amber-200/70 px-1 py-px text-[9px] font-bold uppercase tracking-wide', outOfFocus && 'opacity-60')}
                     title={outOfFocus
                       ? (formData.lang === 'DE'
-                        ? `Ausserhalb des Fokus von ${name}${level ? ` (${level})` : ''}${askedElsewhere ? `, weiterer Besuch als ${askedElsewhere} gewünscht` : ''}. Das Spiel steht hier wegen des anderen Coachees oder weil „Alle Spiele" gewählt ist.`
-                        : `Outside ${name}'s focus${level ? ` (${level})` : ''}${askedElsewhere ? `, further visit wanted as ${askedElsewhere}` : ''}. The game is listed for the other coachee, or because "All games" is on.`)
+                        ? `Ausserhalb des Fokus von ${name}${level ? ` (${level})` : ''}${askedElsewhere ? `, weiterer Besuch als ${askedElsewhere} gewünscht` : ''}.`
+                        : `Outside ${name}'s focus${level ? ` (${level})` : ''}${askedElsewhere ? `, further visit wanted as ${askedElsewhere}` : ''}.`)
                       : undefined}
                   >
                     Coachee{level ? ` · ${level}` : ''}{group ? ` · ${group}` : ''}
@@ -7318,9 +7308,6 @@ export default function App() {
                   aria-pressed={savedRcSig.enabled}
                   data-testid="option-keep-signature"
                   className="w-full min-h-12 inline-flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer disabled:opacity-60"
-                  title={formData.lang === 'DE'
-                    ? 'Deine Unterschrift vom letzten gesendeten Feedback steht im nächsten Formular schon drin.'
-                    : 'Your signature from the last feedback you sent is already on the next form.'}
                 >
                   <Signature size={18} />
                   <span className="flex-1 text-left">{formData.lang === 'DE' ? 'Unterschrift merken' : 'Remember my signature'}</span>
@@ -7357,9 +7344,6 @@ export default function App() {
                   }}
                   disabled={isOffline && !offlineReport}
                   className="w-full min-h-12 inline-flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer disabled:cursor-default"
-                  title={formData.lang === 'DE'
-                    ? 'Spiele, Coachees, Formular und PDF auf diesem Gerät speichern, damit alles ohne Netz funktioniert. Feedbacks ohne Netz werden gesendet, sobald das Netz zurück ist.'
-                    : 'Keep games, coachees, the form and the PDF on this device so everything works with no signal. Feedback filed offline is sent once the signal is back.'}
                 >
                   {offlineChecking ? <Loader2 size={18} className="animate-spin" /> : <CloudOff size={18} />}
                   <span className="flex-1 text-left">{formData.lang === 'DE' ? 'Offline verfügbar' : 'Available offline'}</span>
@@ -7388,18 +7372,9 @@ export default function App() {
                       const de = formData.lang === 'DE';
                       const ok = await confirmDialog({
                         title: de ? 'Trotzdem wechseln?' : 'Switch anyway?',
-                        // An unfinished draft is NOT a reason to block a
-                        // hand-off — nothing is stranded, it simply waits for
-                        // its author. Saying so stops the queued-item warning
-                        // from reading as "you are about to lose everything".
-                        message: (de
-                          ? `${outboxPending} Feedback wartet noch auf Übermittlung und kann nur von ${rcAuth.rcName} gesendet werden.`
-                          : `${outboxPending} feedback submission is still waiting to send and can only be sent by ${rcAuth.rcName}.`)
-                          + (drafts.some((d) => d.status === 'editing')
-                            ? (de
-                              ? ` Deine unfertige Beobachtung bleibt gespeichert und ist wieder da, wenn du dich als ${rcAuth.rcName} anmeldest.`
-                              : ` Your unfinished observation stays saved and comes back when you sign in as ${rcAuth.rcName}.`)
-                            : ''),
+                        message: de
+                          ? `Noch nicht gesendet: ${outboxPending} Feedback. Nur ${rcAuth.rcName} kann es senden.`
+                          : `Not sent yet: ${outboxPending} feedback. Only ${rcAuth.rcName} can send it.`,
                         confirmLabel: de ? 'Wechseln' : 'Switch',
                         cancelLabel: de ? 'Abbrechen' : 'Cancel',
                         tone: 'danger',
@@ -7747,17 +7722,8 @@ export default function App() {
             {dualMode && (
               <p className="w-full text-xs text-stone-500">
                 {formData.lang === 'DE'
-                  ? 'Beide Schiedsrichter in einem Besuch: je ein Formular, Wechsel mit dem roten Knopf.'
-                  : 'Both referees on one visit: one form each, switch with the red button.'}
-                {' '}
-                {/* Each half is sent on its own button, when it is finished:
-                    a coach at the hall is done with one referee before the
-                    other, and used to have to hold the first report back. */}
-                <span className="text-stone-400">
-                  {formData.lang === 'DE'
-                    ? 'Je ein Senden pro Schiedsrichter. Was fertig ist, geht raus.'
-                    : 'One send per referee. What is finished goes out.'}
-                </span>
+                  ? 'Je ein Formular und einmal Senden pro SR.'
+                  : 'One form and one send per referee.'}
               </p>
             )}
           </>
@@ -7941,8 +7907,8 @@ export default function App() {
               <div className="mb-3 flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
                 <CloudOff size={14} className="shrink-0" />
                 {formData.lang === 'DE'
-                  ? 'Offline: Du siehst die zuletzt geladenen Daten. Neue Feedbacks werden lokal gespeichert und gesendet, sobald du wieder online bist.'
-                  : 'Offline: showing last-loaded data. New feedback is saved locally and sent once you are back online.'}
+                  ? 'Offline: zuletzt geladene Daten. Feedbacks werden später gesendet.'
+                  : 'Offline: last-loaded data. Feedback is sent later.'}
               </div>
             )}
             {/* Somebody else's unsent observation is sitting on this device. It
@@ -8229,8 +8195,8 @@ export default function App() {
                         onClick={() => void remindFromHome(g.gameId, `${g.teams} (${fmtDate(g.gameDate)})`, de)}
                         aria-label={de ? 'Erinnerung senden' : 'Send reminder'}
                         title={de
-                          ? 'Erinnerungs-Mail jetzt senden (sonst automatisch am Vortag um 10:00)'
-                          : 'Send the reminder mail now (otherwise automatically at 10:00 the day before)'}
+                          ? 'Erinnerungs-Mail jetzt senden'
+                          : 'Send the reminder mail now'}
                         className={cn(HOME_TOOL_BTN, 'border border-stone-300 bg-white text-stone-600 hover:bg-stone-50')}
                       >
                         <Mail size={13} className="shrink-0" />
@@ -8240,7 +8206,7 @@ export default function App() {
                     <button
                       onClick={() => void giveBackFromHome(g.gameId, `${g.teams} (${fmtDate(g.gameDate)})`, de)}
                       aria-label={de ? 'Spiel abgeben' : 'Give game back'}
-                      title={de ? 'Spiel abgeben: Es wird wieder für alle frei' : 'Give the game back: it becomes free for everyone'}
+                      title={de ? 'Spiel abgeben' : 'Give the game back'}
                       className={cn(HOME_TOOL_BTN, inScope
                         ? 'border border-stone-300 bg-white text-stone-600 hover:bg-stone-50'
                         : 'bg-slate-900 text-white hover:bg-slate-800')}
@@ -8262,7 +8228,7 @@ export default function App() {
                           secondReferee: g.crew?.find((r) => r.role === '2. SR')?.name,
                         })}
                         aria-label={de ? 'Kalender-Export' : 'Export to calendar'}
-                        title={de ? 'Kalender-Export: das Spiel als Termin für deinen Kalender' : 'Export to calendar: the game as an event for your calendar'}
+                        title={de ? 'Kalender-Export' : 'Export to calendar'}
                         className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-stone-300 bg-white text-stone-500 transition-colors hover:bg-stone-50"
                       >
                         <CalendarDays size={14} />
@@ -8920,8 +8886,8 @@ export default function App() {
                         icon={<CalendarCheck size={14} />}
                         label={formData.lang === 'DE' ? 'Ohne Geplante' : 'Hide planned'}
                         title={formData.lang === 'DE'
-                          ? 'Coachees ausblenden, für die schon eine Beobachtung geplant ist (Standard). Antippen, um sie zu zeigen.'
-                          : 'Hide coachees who already have an observation booked (default). Tap to show them.'}
+                          ? 'Coachees mit geplanter Beobachtung ausblenden'
+                          : 'Hide coachees with an observation booked'}
                       />
                     )}
                     {(coacheeQuickFilters.starred || coacheeFilterStarred) && (
@@ -8946,8 +8912,8 @@ export default function App() {
                           ? (formData.lang === 'DE' ? 'Alle Spiele' : 'All games')
                           : (formData.lang === 'DE' ? 'Nur im Fokus' : 'In focus only')}
                         title={formData.lang === 'DE'
-                          ? 'Unter jedem Coachee nur Spiele aus seinem Niveau (Standard). Antippen, um alle Spiele zu zeigen.'
-                          : "Under each coachee, only games from their level (default). Tap to show all games."}
+                          ? 'Nur Spiele aus dem Niveau des Coachees'
+                          : "Only games from the coachee’s level"}
                       />
                     )}
                   </div>
@@ -9088,8 +9054,8 @@ export default function App() {
                         onToggle={() => setGameFilterRcGame(!gameFilterRcGame)}
                         dotClass="bg-sky-500"
                         title={formData.lang === 'DE'
-                          ? 'Ein Referee Coach pfeift hier neben einem Coachee. Sonst ausgeblendet, weil solche Spiele nicht zu übernehmen sind.'
-                          : 'A referee coach whistles next to a coachee here. Hidden otherwise, since these are not games to take.'}
+                          ? 'Ein Referee Coach pfeift hier neben einem Coachee.'
+                          : 'A referee coach whistles next to a coachee here.'}
                         label={formData.lang === 'DE' ? 'RC-Spiel' : 'RC Game'}
                       />
                     )}
@@ -9492,8 +9458,8 @@ export default function App() {
                         icon={<CalendarCheck size={14} />}
                         label={formData.lang === 'DE' ? 'Ohne Geplante' : 'Hide planned'}
                         title={formData.lang === 'DE'
-                          ? 'Spiele ausblenden, die nicht übernommen werden können, weil der Coachee schon früher eine Beobachtung geplant hat (Standard). Frühere Spiele bleiben, dort kannst du einen Tausch anfragen. Antippen, um alle zu zeigen.'
-                          : 'Hide games that cannot be taken because the coachee already has an earlier observation booked (default). Earlier games stay, where you can request a switch. Tap to show them all.'}
+                          ? 'Spiele ausblenden, deren Coachee schon früher geplant ist'
+                          : 'Hide games whose coachee is already booked earlier'}
                       />
                     )}
                     {(filterAvailability.starred || gameFilterStarred) && (
@@ -9504,8 +9470,8 @@ export default function App() {
                         icon={<Star size={14} className={cn(gameFilterStarred && 'fill-amber-500 text-amber-500')} />}
                         label={formData.lang === 'DE' ? 'Vorgemerkt' : 'Flagged'}
                         title={formData.lang === 'DE'
-                          ? 'Nur Spiele zeigen, die für eine Beobachtung vorgemerkt sind: bei Swiss Volley als RD-Spiel oder mit RSV-Markierung, oder von Hand.'
-                          : 'Show only games flagged for observation: marked by Swiss Volley as an RD game or with an RSV mark, or by hand.'}
+                          ? 'Nur für eine Beobachtung vorgemerkte Spiele'
+                          : 'Only games flagged for observation'}
                       />
                     )}
                     {(filterAvailability.focus || showAllLevels) && (
@@ -9518,8 +9484,8 @@ export default function App() {
                           ? (formData.lang === 'DE' ? 'Alle Spiele' : 'All games')
                           : (formData.lang === 'DE' ? 'Nur im Fokus' : 'In focus only')}
                         title={formData.lang === 'DE'
-                          ? 'Nur Spiele im Fokus der Coachees, aus ihrem Niveau (Standard). Bei „Beförderung?"/„Beförderung" nur Spiele, die sich dem Niveau eindeutig zuordnen lassen, also kein Cup. Antippen, um alle Spiele zu zeigen.'
-                          : "Only games in the coachees' focus, from their level (default). For \"Promotion?\"/\"Promoted\" only games the level can be read off, so no cup. Tap to show all games."}
+                          ? 'Nur Spiele im Fokus der Coachees'
+                          : "Only games in the coachees' focus"}
                       />
                     )}
                   </div>
@@ -10061,12 +10027,12 @@ export default function App() {
                       <span>
                         {newSrWindow.visited
                           ? (formData.lang === 'DE'
-                            ? 'Neu-SR: Der Besuch in einem der ersten drei Spiele ist erfolgt.'
-                            : 'New referee: the visit within the first three games has happened.')
+                            ? 'Neu-SR: in den ersten drei Spielen besucht.'
+                            : 'New referee: visited within the first three games.')
                           : newSrWindow.done
                             ? (formData.lang === 'DE'
-                              ? 'Neu-SR: Die ersten drei Spiele sind gespielt, ohne Besuch. Ein Besuch ist weiterhin sinnvoll.'
-                              : 'New referee: the first three games have been played without a visit. A visit is still worthwhile.')
+                              ? 'Neu-SR: drei Spiele ohne Besuch.'
+                              : 'New referee: three games without a visit.')
                             : (formData.lang === 'DE'
                               ? `Neu-SR: Besuch in einem der ersten drei Spiele (4.1), ${newSrWindow.played} von ${newSrWindow.firstThree.length} gespielt.`
                               : `New referee: visit within the first three games (4.1), ${newSrWindow.played} of ${newSrWindow.firstThree.length} played.`)}
@@ -10431,7 +10397,7 @@ export default function App() {
                       </li>
                     ))}
                   </ul>
-                  <p className="text-stone-500">{offlineReport.ok ? t.offlineReadyHint : t.offlineMissingHint}</p>
+                  {!offlineReport.ok && <p className="text-stone-500">{t.offlineMissingHint}</p>}
                   <button
                     type="button"
                     onClick={() => void runOfflineReadyCheck()}
@@ -10563,7 +10529,6 @@ export default function App() {
                 <div className="text-sm font-semibold text-stone-800">{t.priorGoalsTitle}</div>
                 {priorGoals.reports && priorGoals.reports.length > 0 ? (
                   <>
-                    <p className="text-[11px] text-stone-500 mt-0.5">{t.priorWholeHint}</p>
                     {(priorGoalsOlderOpen ? priorGoals.reports : priorGoals.reports.slice(0, 1)).map((g) => (
                       <div key={g.id} className="mt-2 pt-2 first:pt-0 border-t first:border-t-0 border-sky-200/70" data-testid="prior-report">
                         <div className="text-[11px] font-medium text-stone-500 tabular-nums">
@@ -10605,7 +10570,6 @@ export default function App() {
                   <p className="text-xs text-stone-600 mt-0.5">{t.priorGoalsNone(priorGoals.observed)}</p>
                 ) : (
                   <>
-                    <p className="text-[11px] text-stone-500 mt-0.5">{t.priorGoalsHint}</p>
                     {(priorGoalsOlderOpen ? priorGoals.prior : priorGoals.prior.slice(0, 1)).map((g) => (
                       <div key={g.id} className="mt-2" data-testid="prior-goal">
                         <div className="text-[11px] font-medium text-stone-500 tabular-nums">
@@ -10999,8 +10963,8 @@ export default function App() {
         </h3>
         <p className="text-xs text-stone-500 mb-3">
           {formData.lang === 'DE'
-            ? 'Diese Tipps werden nicht im offiziellen Feedback gespeichert, sondern nur per E-Mail an den Schiedsrichter gesendet.'
-            : 'These tips will not be saved in the official feedback, but will be sent to the referee via email only.'}
+            ? 'Nur per E-Mail an den Schiedsrichter, nicht im Feedback.'
+            : 'By email to the referee only, not in the feedback.'}
         </p>
         {/* Outside the form card, so the wrapper that goes inert on a filed
             record never covered it: the tips of a report already mailed could
@@ -11061,13 +11025,6 @@ export default function App() {
               <Paperclip size={16} />
               {formData.lang === 'DE' ? 'Dokumente beilegen' : 'Attach documents'}
             </h3>
-            {!formDisabled && (
-              <p className="text-xs text-stone-500 mb-3">
-                {formData.lang === 'DE'
-                  ? 'Die angekreuzten PDFs aus «Nützliche Infos & Dokumente» gehen als Anhang zusammen mit dem Bericht an den Schiedsrichter, etwa das Spielprotokoll, wenn es im Gespräch darum ging.'
-                  : 'The ticked PDFs from “Useful info & documents” go to the referee as attachments alongside the report, for example the match protocol if the debrief was about it.'}
-              </p>
-            )}
             {expanded && (
               <div className="mb-3">
                 <input
@@ -11196,8 +11153,8 @@ export default function App() {
           </h3>
           <p className="text-xs text-stone-500 mb-3">
             {formData.lang === 'DE'
-              ? 'Nur die RC-Vorsitzende sieht diese Notiz. Sie wird weder im Feedback gespeichert noch dem Schiedsrichter gesendet.'
-              : 'Only the RC president sees this note. It is not part of the feedback and is never sent to the referee.'}
+              ? 'Nur die RC-Vorsitzende sieht diese Notiz.'
+              : 'Only the RC president sees this note.'}
           </p>
           {/* The form's own long-form editor: bold, colour, bullets and the
               full-screen view, in the same restricted subset the server
@@ -11347,14 +11304,11 @@ export default function App() {
           <div role="dialog" aria-modal="true" className="bg-white rounded-xl shadow-2xl w-full max-w-sm p-6">
             <h3 className="text-lg font-bold text-stone-900 mb-3">
               {showConfirmModal === 'save'
-                ? (formData.lang === 'DE' ? 'Feedback speichern?' : 'Save feedback?')
+                ? (formData.lang === 'DE' ? 'Feedback per E-Mail senden?' : 'Send the feedback by email?')
                 : (formData.lang === 'DE' ? 'Eingaben zurücksetzen?' : 'Reset inputs?')}
             </h3>
             {showConfirmModal === 'save' ? (
               <div className="text-sm text-stone-600 mb-6 space-y-2">
-                <p>{formData.lang === 'DE'
-                  ? 'Das Feedback wird gespeichert und eine E-Mail mit dem PDF wird gesendet:'
-                  : 'The feedback will be saved and an email with the PDF will be sent:'}</p>
                 {dualMode ? (
                   <div className="bg-stone-50 rounded-lg p-3 text-xs space-y-2">
                     {/* The half this send is about, and no other — the other
@@ -11454,11 +11408,11 @@ export default function App() {
               <p className="text-sm text-stone-600 mb-6">
                 {formData.lang === 'DE'
                   ? (gameHas2SR
-                    ? 'Bewertungen, Bemerkungen, beide Unterschriften und das Formular für die andere Rolle werden gelöscht. Spieldaten (Spiel-Nr., Teams, Datum) bleiben erhalten.'
-                    : 'Bewertungen, Bemerkungen und die Unterschriften werden gelöscht. Spieldaten (Spiel-Nr., Teams, Datum) bleiben erhalten.')
+                    ? 'Bewertungen, Bemerkungen und Unterschriften beider Formulare werden gelöscht.'
+                    : 'Bewertungen, Bemerkungen und Unterschriften werden gelöscht.')
                   : (gameHas2SR
-                    ? 'Ratings, remarks, both signatures and the other referee’s form will be cleared. Game data (match no., teams, date) is kept.'
-                    : 'Ratings, remarks and the signatures will be cleared. Game data (match no., teams, date) is kept.')}
+                    ? 'Ratings, remarks and signatures of both forms will be cleared.'
+                    : 'Ratings, remarks and signatures will be cleared.')}
               </p>
             )}
             <div className="flex justify-end gap-3">
@@ -11485,7 +11439,7 @@ export default function App() {
                 )}
               >
                 {showConfirmModal === 'save'
-                  ? (formData.lang === 'DE' ? 'Speichern' : 'Save')
+                  ? (formData.lang === 'DE' ? 'Senden' : 'Send')
                   : (formData.lang === 'DE' ? 'Zurücksetzen' : 'Reset')}
               </button>
             </div>
@@ -11571,8 +11525,8 @@ export default function App() {
 
             <p className="text-sm text-stone-600 mb-4">
               {formData.lang === 'DE'
-                ? 'Deine übernommenen Spiele – vergangene und künftige – in deinem eigenen Kalender. Der Link bleibt gültig; neu übernommene Spiele erscheinen von selbst.'
-                : 'The games you have taken, past and future, in the calendar you already use. The link stays valid; games you take later show up on their own.'}
+                ? 'Deine übernommenen Spiele, immer aktuell.'
+                : 'The games you have taken, always up to date.'}
             </p>
 
             {icalError && (
@@ -11629,8 +11583,8 @@ export default function App() {
                       </span>
                       <span className="mt-0.5 block text-[11px] leading-snug text-stone-500">
                         {formData.lang === 'DE'
-                          ? 'Standardmässig aus: diese Spiele stehen bereits in deinem normalen Schiedsrichter-Kalender, und zweimal dasselbe im Kalender hilft niemandem.'
-                          : 'Off by default: these games are already in your ordinary referee calendar, and the same evening twice helps nobody.'}
+                          ? 'Meist schon in deinem SR-Kalender.'
+                          : 'Usually already in your referee calendar.'}
                       </span>
                     </span>
                     {icalSrBusy && <Loader2 size={14} className="shrink-0 animate-spin text-stone-400" />}
@@ -11701,18 +11655,13 @@ export default function App() {
                 <div className="rounded-lg bg-stone-50 border border-stone-200 px-3 py-2.5 text-[11px] leading-relaxed text-stone-500 space-y-1.5">
                   <p>
                     {formData.lang === 'DE'
-                      ? 'Wie oft dein Kalender nachschaut, bestimmt dein Kalender-Programm selbst – meist zwischen ein paar Stunden und einmal täglich. Der Link liefert immer den aktuellen Stand.'
-                      : 'Your calendar app decides how often it checks back, usually somewhere between a few hours and once a day. The link always serves the current state.'}
+                      ? 'Die .ics-Datei aktualisiert sich nicht.'
+                      : 'The .ics file does not update itself.'}
                   </p>
                   <p>
                     {formData.lang === 'DE'
-                      ? 'Die heruntergeladene .ics-Datei ist eine Momentaufnahme und aktualisiert sich nicht mehr.'
-                      : 'The downloaded .ics file is a snapshot and never updates itself.'}
-                  </p>
-                  <p>
-                    {formData.lang === 'DE'
-                      ? 'Behalte den Link für dich: Wer ihn hat, sieht deine Spiele.'
-                      : 'Keep the link to yourself: anyone who has it can see your games.'}
+                      ? 'Link nicht teilen: Wer ihn hat, sieht deine Spiele.'
+                      : 'Do not share the link: anyone who has it sees your games.'}
                   </p>
                 </div>
               </div>
@@ -11734,8 +11683,8 @@ export default function App() {
               <h3 className="text-lg font-bold text-stone-900">{formData.lang === 'DE' ? 'Rückmeldung SR-Spiel' : 'SR-Spiel note'}</h3>
               <p className="text-xs text-stone-500 mt-1">
                 {formData.lang === 'DE'
-                  ? 'Für dieses Spiel wird kein Feedbackformular ausgefüllt. Die Rückmeldung geht nur an das RC-Präsidium. Weder der Schiedsrichter noch die anderen Referee Coaches lesen sie.'
-                  : 'No feedback form is filled in for this game. The note goes to the RC chair alone. Neither the referee nor the other referee coaches read it.'}
+                  ? 'Nur das RC-Präsidium liest sie.'
+                  : 'Only the RC chair reads it.'}
               </p>
             </div>
             <dl className="px-5 py-4 grid grid-cols-3 gap-x-3 gap-y-2 text-sm border-b border-stone-200 bg-stone-50/60">
@@ -11773,8 +11722,8 @@ export default function App() {
                     : '1st and 2nd referee were swapped (section 7.3).'}
                   <span className="block text-xs text-stone-500">
                     {formData.lang === 'DE'
-                      ? 'Die Rollen oben werden entsprechend korrigiert und der Tausch dem RC-Präsidium gemeldet, damit er bei Swiss Volley angepasst werden kann.'
-                      : 'The roles above are corrected accordingly and the swap is reported to the RC chair, so it can be fixed at Swiss Volley.'}
+                      ? 'Wird dem RC-Präsidium gemeldet.'
+                      : 'Reported to the RC chair.'}
                   </span>
                 </span>
               </label>
@@ -11791,8 +11740,8 @@ export default function App() {
                 rows={7}
                 autoFocus
                 placeholder={formData.lang === 'DE'
-                  ? 'Was ist dir am Schiedsrichter aufgefallen? Was lief gut, woran soll er oder sie arbeiten?'
-                  : 'What did you notice about the referee? What went well, what should they work on?'}
+                  ? 'Was lief gut? Woran arbeiten?'
+                  : 'What went well? What to work on?'}
                 className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-400"
               />
               {rcNoteError && <p className="text-sm text-red-700 mt-2">{rcNoteError}</p>}
@@ -11860,8 +11809,8 @@ export default function App() {
           // since that is what makes this game the wrong one for it.
           const asked = o.askedRole && o.onRole
             ? (de
-              ? ` Der letzte Bericht wünscht den weiteren Besuch als ${o.askedRole}, hier als ${o.onRole}.`
-              : ` The last report asks for the further visit as ${o.askedRole}; here as ${o.onRole}.`)
+              ? ` Weiterer Besuch gewünscht als ${o.askedRole}, hier ${o.onRole}.`
+              : ` Further visit wanted as ${o.askedRole}, here ${o.onRole}.`)
             : '';
           const filed = o.count > 0
             ? (de
@@ -11891,7 +11840,7 @@ export default function App() {
                 {onlyLate ? <Mail size={18} className="text-amber-500" /> : <Info size={18} className="text-amber-500" />}
                 {onlyLate
                   ? (de ? `Spiel ${self ? 'übernehmen' : 'zuweisen'} und SR informieren?` : `${self ? 'Take' : 'Assign'} the game and inform the SR?`)
-                  : (de ? 'Hinweis' : 'Notice')}
+                  : (de ? `Spiel trotzdem ${self ? 'übernehmen' : 'zuweisen'}?` : `${self ? 'Take' : 'Assign'} the game anyway?`)}
               </h3>
               {takeNotice.clashes.length > 0 && (
                 // Amber for the same day, red when a kick-off is within two
@@ -11934,17 +11883,10 @@ export default function App() {
                 // behind us, so this take carries its own, right now.
                 <p className="mt-3 text-sm text-stone-700" data-testid="take-notice-late">
                   {de
-                    ? <>Die automatische Erinnerung für <span className="font-semibold">{takeNotice.label}</span> (Vortag, 10:00) ist bereits vorbei. Beim Übernehmen werden die SR <span className="font-semibold">sofort per E-Mail</span> über das Coaching informiert{self ? ' (du erhältst eine Kopie)' : ''}.</>
-                    : <>The automatic reminder for <span className="font-semibold">{takeNotice.label}</span> (10:00 the day before) has already passed. On taking it, the referees are informed about the coaching <span className="font-semibold">by e-mail straight away</span>{self ? ' (you are copied in)' : ''}.</>}
+                    ? <><span className="font-semibold">{takeNotice.label}</span>: Die SR erhalten <span className="font-semibold">sofort eine E-Mail</span>.</>
+                    : <><span className="font-semibold">{takeNotice.label}</span>: the referees get <span className="font-semibold">an e-mail straight away</span>.</>}
                 </p>
               )}
-              <p className="mt-3 text-sm text-stone-500">
-                {onlyLate
-                  ? (de ? 'Bist du sicher?' : 'Are you sure?')
-                  : (de
-                    ? `Spiel trotzdem ${self ? 'übernehmen' : 'zuweisen'}?`
-                    : `${self ? 'Take' : 'Assign'} the game anyway?`)}
-              </p>
               <div className="mt-5 flex gap-2">
                 <button
                   onClick={() => setTakeNotice(null)}

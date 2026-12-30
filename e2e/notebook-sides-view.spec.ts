@@ -389,7 +389,8 @@ test.describe('What the page and the dialogs say', () => {
     const clear = sheet(page).getByRole('button', { name: /^(Handschrift leeren|Clear handwriting)$/ });
     await expect(clear).toBeEnabled();
     await clear.click();
-    await expect(page.getByTestId('confirm-message')).toHaveText(/^(Alle Striche auf dieser Seite werden gelöscht\.|Every stroke on this page is removed\.)$/);
+    await expect(page.getByTestId('confirm-dialog')).toBeVisible();
+    await expect(page.getByTestId('confirm-message')).toHaveCount(0);
     await page.getByTestId('confirm-cancel').click();
     await sheet(page).getByRole('button', { name: /^(Ältere Seite|Older page)$/ }).click();
     await expect(clear).toBeEnabled();

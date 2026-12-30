@@ -43,7 +43,7 @@ test.describe('Feedback form UI', () => {
     test('shows email-only disclaimer', async ({ page }) => {
       await expect(
         page.locator('p').filter({
-          hasText: /not be saved in the official feedback|nicht im offiziellen Feedback gespeichert/,
+          hasText: /to the referee only, not in the feedback|an den Schiedsrichter, nicht im Feedback/,
         }),
       ).toBeVisible();
     });
@@ -61,28 +61,28 @@ test.describe('Feedback form UI', () => {
 
     test('an incomplete form is refused instead of sending', async ({ page }) => {
       await sendButton(page).click();
-      await expect(page.getByRole('heading', { name: /Save feedback|Feedback speichern/ })).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: /Send the feedback by email|Feedback per E-Mail senden/ })).toHaveCount(0);
       await expect(page.getByText(/fill in all ratings|alle Bewertungen ausfüllen/)).toBeVisible();
     });
 
     test('send button opens confirmation modal', async ({ page }) => {
       await fillWholeForm(page);
       await sendButton(page).click();
-      await expect(page.getByRole('heading', { name: /Save feedback|Feedback speichern/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Send the feedback by email|Feedback per E-Mail senden/ })).toBeVisible();
     });
 
-    test('confirmation modal mentions email with PDF', async ({ page }) => {
+    test('confirmation modal names the recipient', async ({ page }) => {
       await fillWholeForm(page);
       await sendButton(page).click();
       await expect(
-        page.locator('p').filter({ hasText: /email with the PDF|E-Mail mit dem PDF/ }),
+        page.getByRole('dialog').locator('p').filter({ hasText: /^(To|An):/ }),
       ).toBeVisible();
     });
 
     test('confirmation modal can be cancelled', async ({ page }) => {
       await fillWholeForm(page);
       await sendButton(page).click();
-      const modal = page.getByRole('heading', { name: /Save feedback|Feedback speichern/ });
+      const modal = page.getByRole('heading', { name: /Send the feedback by email|Feedback per E-Mail senden/ });
       await expect(modal).toBeVisible();
       await page.getByRole('button', { name: /^(Cancel|Abbrechen)$/ }).click();
       await expect(modal).not.toBeVisible();
@@ -115,7 +115,7 @@ test.describe('Feedback form UI', () => {
       await page.getByRole('button', { name: /^(Remove|Entfernen)$/ }).nth(1).click();
 
       await sendButton(page).click();
-      await expect(page.getByRole('heading', { name: /Save feedback|Feedback speichern/ })).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: /Send the feedback by email|Feedback per E-Mail senden/ })).toHaveCount(0);
       await expect(page.getByText(/referee coach’s signature|Unterschrift des Referee Coach/)).toBeVisible();
     });
 
@@ -135,7 +135,7 @@ test.describe('Feedback form UI', () => {
       await expect(page.getByText(/^(Signature refused|Unterschrift verweigert)$/)).toBeVisible();
 
       await sendButton(page).click();
-      await expect(page.getByRole('heading', { name: /Save feedback|Feedback speichern/ })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Send the feedback by email|Feedback per E-Mail senden/ })).toBeVisible();
     });
   });
 });

@@ -7386,8 +7386,8 @@ app.put('/api/feedback/:id/president-note', requireRcSession, async (req: Reques
       // ICU build the container's Node ships with.
       const grouped = (sep: string) => String(PRESIDENT_NOTE_MAX).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
       res.status(413).json({ error: say(
-        `Die Notiz ist zu lang (höchstens ${grouped("'")} Zeichen inklusive Formatierung). Bitte kürzen und nochmals speichern. Gespeichert wurde nichts.`,
-        `The note is too long (at most ${grouped(',')} characters including formatting). Please shorten it and save again. Nothing was saved.`,
+        `Die Notiz ist zu lang (höchstens ${grouped("'")} Zeichen inklusive Formatierung). Nicht gespeichert.`,
+        `The note is too long (at most ${grouped(',')} characters including formatting). Not saved.`,
       ) });
       return;
     }
@@ -7437,7 +7437,7 @@ app.put('/api/feedback/:id/president-note', requireRcSession, async (req: Reques
       }
     });
     if (refused) {
-      res.status(409).json({ error: say('Auf diesem Bericht liegt schon die vertrauliche Notiz des Referee Coaches an das RC-Präsidium. Sie kann nur von ihm selbst geändert werden.', 'This report already carries the referee coach\'s confidential note to the RC-Präsidium. Only that coach can change it.') });
+      res.status(409).json({ error: say('Hier gibt es schon eine Notiz des Referee Coaches. Nur er selbst kann sie ändern.', 'This report already has a note from the referee coach. Only that coach can change it.') });
       return;
     }
     res.json({ ok: true, note });
@@ -8486,7 +8486,7 @@ app.put('/api/games/:id/assign-rc', requireRcSession, async (req: Request, res: 
           // coach and cannot be taken. The lists grey the button out; this is
           // for the tap that gets past them.
           if ((await makeRcGameTest())(current)) {
-            return { status: 422, body: { error: say('RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee. Es gibt keine Beobachtung, sondern eine Rückmeldung des RC (4.4.10).', 'RC game: a referee coach whistles next to the coachee. There is no observation, only a Rückmeldung from the RC (4.4.10).') } };
+            return { status: 422, body: { error: say('RC-Spiel: keine Beobachtung, nur eine Rückmeldung des RC (4.4.10).', 'RC game: no observation, only a Rückmeldung from the RC (4.4.10).') } };
           }
           // One open booking per coachee: the lists grey the button out,
           // this is for the screen that was out of date when it was tapped.
@@ -8495,7 +8495,7 @@ app.put('/api/games/:id/assign-rc', requireRcSession, async (req: Request, res: 
           const blocking = await openBookingBlocking(current, { id: rcAuth.rcId, name: rcAuth.name });
           if (blocking) {
             const when = blocking.date ? ` (${fmtDateDe(blocking.date)})` : '';
-            return { status: 409, body: { error: say(`${blocking.name} hat schon eine geplante Beobachtung${when} durch ${blocking.rc || 'einen anderen RC'}. Erst wenn dieser Bericht gesendet oder das Spiel abgegeben ist, kann ein weiteres Spiel übernommen werden.`, `${blocking.name} already has an observation booked${when} by ${blocking.rc || 'another RC'}. Another game can be taken once that report is sent or the game is given back.`) } };
+            return { status: 409, body: { error: say(`${blocking.name} hat schon eine geplante Beobachtung${when} durch ${blocking.rc || 'einen anderen RC'}.`, `${blocking.name} already has an observation booked${when} by ${blocking.rc || 'another RC'}.`) } };
           }
           rcName = rcAuth.name; // write the canonical name from the RC record
           rcId = rcAuth.rcId;
@@ -8505,7 +8505,7 @@ app.put('/api/games/:id/assign-rc', requireRcSession, async (req: Request, res: 
         // console too (a deliberate second look is; that stays allowed here).
         const current = await withCollection(collectionCandidates.games, (collection) => collection.getOne<AnyRecord>(gameId));
         if ((await makeRcGameTest())(current)) {
-          return { status: 422, body: { error: say('RC-Spiel: Hier pfeift ein Referee Coach neben dem Coachee. Es gibt keine Beobachtung, sondern eine Rückmeldung des RC (4.4.10).', 'RC game: a referee coach whistles next to the coachee. There is no observation, only a Rückmeldung from the RC (4.4.10).') } };
+          return { status: 422, body: { error: say('RC-Spiel: keine Beobachtung, nur eine Rückmeldung des RC (4.4.10).', 'RC game: no observation, only a Rückmeldung from the RC (4.4.10).') } };
         }
         // Admin assigning on someone's behalf: the id the picker sent, when it
         // names a coach on the roster — the row is then written under that
@@ -12867,7 +12867,7 @@ app.post('/api/feedback/submit', requireRcSession, async (req: Request, res: Exp
       if (whistleBlocksForm(String(role), refereeSlotQueries(game), coachAsReferee(rcAuth.name, self),
         (slot) => !!coacheeIndex.find(season, slot).row)) {
         res.status(422).json({
-          error: say('Du hast dieses Spiel selbst gepfiffen (SR-Spiel, 4.4.10): Für die Schiedsrichterin oder den Schiedsrichter neben dir gibt es kein Feedbackformular. Bitte auf der Startseite unter «Eigene SR-Spiele» eine Rückmeldung erfassen.', 'You whistled this game yourself (SR game, 4.4.10): there is no feedback form for the referee next to you. Please file a Rückmeldung on Home under "Own SR games".'),
+          error: say('Eigenes SR-Spiel (4.4.10): Bitte auf der Startseite unter «Eigene SR-Spiele» eine Rückmeldung erfassen.', 'Your own SR game (4.4.10): please file a Rückmeldung on Home under "Own SR games".'),
           code: 'sr_spiel',
         });
         return;

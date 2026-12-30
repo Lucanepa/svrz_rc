@@ -127,9 +127,9 @@ test.describe('Fingerprint sign-in', () => {
       const offer = page.getByTestId('passkey-offer');
       await expect(offer).toBeVisible();
       await expect(offer).toContainText('Nächstes Mal mit Fingerabdruck?');
-      await expect(offer).toContainText('nur auf deinem eigenen Gerät');
+      await expect(offer).toContainText('Nur auf deinem eigenen einrichten');
       await offer.getByRole('button', { name: 'Einrichten' }).click();
-      await expect(page.getByText('Eingerichtet. Beim nächsten Mal genügt')).toBeVisible();
+      await expect(page.getByText('Eingerichtet.')).toBeVisible();
       expect(flow.store).toHaveLength(1);
       await expectAppAsRc(page);
 

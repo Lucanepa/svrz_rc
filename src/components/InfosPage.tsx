@@ -42,14 +42,12 @@ const STR = {
   DE: {
     kicker: 'SVRZ · Schiedsrichterwesen',
     title: 'Nützliche Infos & Dokumente',
-    lead: 'Reglemente, Regeln, Leitfäden und Kontakte für Schiedsrichter:innen im SVRZ, an einem Ort.',
     search: 'Dokumente suchen…',
     none: 'Nichts gefunden.',
   },
   EN: {
     kicker: 'SVRZ · Refereeing',
     title: 'Useful info & documents',
-    lead: 'Regulations, rules, guides and contacts for referees in the SVRZ, in one place.',
     search: 'Search documents…',
     none: 'Nothing found.',
   },
@@ -167,8 +165,6 @@ export default function InfosPage() {
             </div>
           </div>
         </header>
-
-        <p className="text-sm sm:text-base leading-relaxed text-stone-600 mb-6">{t.lead}</p>
 
         <div className="relative mb-4">
           <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />

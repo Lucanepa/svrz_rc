@@ -130,8 +130,8 @@ export const DEFAULT_SURVEY_QUESTIONS: SurveyQuestion[] = [
 export const SURVEY_UI = {
   eyebrow: { DE: 'Feedback zu RC-Besuch', EN: 'Feedback on RC visit' },
   intro: {
-    DE: 'Liebe/r SR!\n\nWir sind sehr bemüht, euch kompetent zu unterstützen und zu fördern. Damit dies auch gut gelingt, füll bitte nach einem RC-Besuch dieses Formular aus. Es ist freiwillig, es gibt keine Pflichtfelder. Einsicht hat nur die RC-Vorsitzende. Wenn Handlungsbedarf besteht, kann die RSK miteinbezogen werden.\n\nFür deine Mithilfe sind wir sehr dankbar. Wir wünschen dir eine gute Saison!',
-    EN: 'Dear referee,\n\nWe work hard to support you well, and we can only do that with your input. Please fill in this form after an RC visit. It is voluntary and nothing is required. Only the RC chair can see the responses; if something needs acting on, the RSK may be brought in.\n\nThank you for your help, and have a great season!',
+    DE: 'Freiwillig, keine Pflichtfelder. Einsicht hat nur die RC-Vorsitzende; bei Handlungsbedarf kann die RSK miteinbezogen werden.',
+    EN: 'Voluntary, nothing is required. Only the RC chair can see the responses; if something needs acting on, the RSK may be brought in.',
   },
   visitHeading: { DE: 'Dein Einsatz', EN: 'Your match' },
   fieldReferee: { DE: 'Schiedsrichter:in', EN: 'Referee' },
